@@ -416,6 +416,7 @@ def apply_settings(payload: dict) -> bool:
     smart_split = bool(cur.get("smartSplit", False))
     ss_str = "true" if smart_split else "false"
 
+    anim_style = "slidevert" if layout == "scrolling" else "slide"
     # Live update via hyprctl eval (zero latency)
     lua_code = f"""
 hl.config({{
@@ -442,6 +443,7 @@ hl.config({{
 }})
 hl.workspace_rule({{ workspace = "w[tv1]s[false]", gaps_out = {single_gaps_out} }})
 hl.workspace_rule({{ workspace = "f[1]s[false]", gaps_out = {single_gaps_out} }})
+hl.animation({{ leaf = "workspaces", enabled = true, speed = 5, bezier = "standard", style = "{anim_style}" }})
 return "ok"
 """
     try:
