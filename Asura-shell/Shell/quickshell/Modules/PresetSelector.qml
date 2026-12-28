@@ -17,17 +17,53 @@ Item {
     property string appliedPresetId: ""
     property string appliedPresetName: ""
     property real scrollAccumulator: 0
+    property bool externalSearchBar: false
+    readonly property string activeModeIcon: "palette"
+    readonly property string placeholderText: qsTr("Search themes…")
 
     implicitWidth: 1050
-    implicitHeight: 395
+    implicitHeight: root.externalSearchBar ? 350 : 395
 
     Keys.onEscapePressed: (event) => {
         MenuService.closeAll();
         event.accepted = true;
     }
 
-    function focusSearchInput() {
+    function setExternalQuery(txt) {
+        var next = String(txt || "");
+        if (searchInput && searchInput.text !== next)
+            searchInput.text = next;
+    }
+
+    function clearSearch() {
         if (searchInput)
+            searchInput.text = "";
+    }
+
+    function handleKeyEvent(event) {
+        if (event.key === Qt.Key_Escape) {
+            MenuService.closeAll();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Left || event.key === Qt.Key_Up) {
+            carousel.decrementCurrentIndex();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Right || event.key === Qt.Key_Down) {
+            carousel.incrementCurrentIndex();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+            root.applyCurrentItem();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
+            root.toggleFavoritesFilter();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Control) {
+            root.favoriteCurrentItem();
+            event.accepted = true;
+        }
+    }
+
+    function focusSearchInput() {
+        if (!root.externalSearchBar && searchInput)
             searchInput.forceActiveFocus();
     }
 
@@ -142,7 +178,7 @@ Item {
         interval: 1
         repeat: false
         onTriggered: {
-            if (searchInput)
+            if (!root.externalSearchBar && searchInput)
                 searchInput.forceActiveFocus();
             root.scrollToActivePreset();
         }
@@ -203,10 +239,11 @@ Item {
     Rectangle {
         id: searchContainer
 
+        visible: !root.externalSearchBar
         anchors.top: parent.top
         anchors.horizontalCenter: parent.horizontalCenter
         width: 700
-        height: 45
+        height: root.externalSearchBar ? 0 : 45
         radius: Config.m3PillRadius(height)
         color: searchInput.activeFocus ? Qt.lighter(Colors.m3SurfaceContainerHigh, 1.06) : Colors.m3SurfaceContainerHigh
         opacity: psEntrance.opacity

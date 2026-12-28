@@ -41,7 +41,17 @@ Item {
     property string pendingControlPanelTab: "dashboard"
     property bool hoverMenusEnabled: false
     property bool externalLauncherSearch: false
+    property bool unifiedSearchBar: false
+    readonly property bool _usesExternalSearch: externalLauncherSearch || unifiedSearchBar
+    readonly property bool _showUnifiedSearch: unifiedSearchBar && (displayedMenu === "launcher" || displayedMenu === "wallpaper" || displayedMenu === "presets")
+    readonly property real _unifiedSearchSlotH: _showUnifiedSearch ? 60 : 0
+    readonly property bool _unifiedSearchAtBottom: edge === "bottom"
     readonly property var launcherItem: slotLauncher.loader.item
+    readonly property var wallpaperItem: slotWallpaper.loader.item
+    readonly property var presetsItem: slotPresets.loader.item
+    readonly property var inlineSearchTarget: activeMenuName === "wallpaper"
+        ? wallpaperItem
+        : (activeMenuName === "presets" ? presetsItem : launcherItem)
 
     // Theme colors forwarded to ControlPanel
     property color primary: Colors.cfg.primary
@@ -94,11 +104,13 @@ Item {
             return 1040;
         case "wallpaper":
         case "presets":
-            return 900;
+            return 1050;
         case "launcher":
             return 440;
         case "player":
             return 400;
+        case "power":
+            return 236;
         default:
             return 360;
         }
@@ -117,7 +129,7 @@ Item {
         case "battery":
             return 420;
         case "power":
-            return 380;
+            return 236;
         case "brightness":
             return 210;
         case "controlpanel":
@@ -125,11 +137,11 @@ Item {
             return 460;
         case "wallpaper":
         case "presets":
-            return 360;
+            return (root._usesExternalSearch ? 350 : 395) + (root.unifiedSearchBar ? 60 : 0);
         case "player":
             return 485;
         case "launcher":
-            return 382;
+            return (root._usesExternalSearch ? 318 : 382) + (root.unifiedSearchBar ? 60 : 0);
         default:
             return 400;
         }
@@ -177,7 +189,7 @@ Item {
     readonly property real _measuredH: {
         var ldr = _slotLoaderFor(displayedMenu);
         if (ldr && ldr.item && ldr.item.implicitHeight > 0)
-            return ldr.item.implicitHeight;
+            return ldr.item.implicitHeight + root._unifiedSearchSlotH;
         return fallbackMenuHeight(displayedMenu);
     }
 
@@ -287,9 +299,15 @@ Item {
     function focusActiveMenu() {
         if (!isOpen)
             return;
-        if (activeMenuName === "launcher" && root.externalLauncherSearch)
+        var isSearchMenu = (activeMenuName === "launcher" || activeMenuName === "wallpaper" || activeMenuName === "presets");
+        if (isSearchMenu && root.externalLauncherSearch)
             return;
-        if (activeMenuName === "launcher" || activeMenuName === "wallpaper" || activeMenuName === "presets") {
+        if (isSearchMenu && root.unifiedSearchBar) {
+            if (typeof unifiedSearch !== "undefined" && unifiedSearch)
+                unifiedSearch.focusInput();
+            return;
+        }
+        if (isSearchMenu) {
             var ldr = _slotLoaderFor(activeMenuName);
             if (ldr && ldr.item) {
                 if (typeof ldr.item.focusSearch === "function")
@@ -490,6 +508,24 @@ Item {
                 }
             }
 
+            LauncherSearchBar {
+                id: unifiedSearch
+
+                z: 4
+                visible: root._showUnifiedSearch
+                active: root.isOpen && root._showUnifiedSearch
+                activeView: root.activeMenuName
+                searchTarget: root.inlineSearchTarget
+                primary: root.primary
+                textColor: root.textColor
+                width: Math.max(200, Math.min(parent.width - 24, root.displayedMenu === "launcher" ? (parent.width - 24) : 700))
+                height: 45
+                x: (parent.width - width) * 0.5
+                y: root._unifiedSearchAtBottom ? Math.max(8, parent.height - height - 10) : 10
+
+                onRequestClose: root.requestClose()
+            }
+
             // Dual-slot crossfade loader wrapper: fixed natural size prevents hidden menus from reflowing during morphs!
             component MenuSlot: Item {
                 id: slot
@@ -499,6 +535,7 @@ Item {
                 property bool _everLoaded: false
                 property alias sourceComponent: slotLoader.sourceComponent
                 readonly property alias loader: slotLoader
+                readonly property bool isSearchMenu: menuId === "launcher" || menuId === "wallpaper" || menuId === "presets"
                 readonly property bool selected: root.isOpen && (root.activeMenuName === menuId || (menuId === "controlpanel" && root.activeMenuName === "controlPanel"))
                 readonly property bool isClosingSelf: !root.isOpen && root.showing && (root._lastMenu === menuId || (menuId === "controlpanel" && root._lastMenu === "controlPanel"))
                 readonly property bool wantsVisible: selected || isClosingSelf
@@ -507,6 +544,7 @@ Item {
                 // NEVER reflow their entire layout tree every frame while another popout animates!
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: parent.top
+                anchors.topMargin: (root.unifiedSearchBar && isSearchMenu && !root._unifiedSearchAtBottom) ? root._unifiedSearchSlotH : 0
                 width: slotLoader.width
                 height: slotLoader.height
                 opacity: wantsVisible ? 1.0 : 0.0
@@ -567,7 +605,7 @@ Item {
                 sourceComponent: Component {
                     AppLauncher {
                         isOpen: slotLauncher.selected
-                        externalSearchBar: root.externalLauncherSearch
+                        externalSearchBar: root._usesExternalSearch
                         onRequestWallpaper: root.requestToggleMenu("wallpaper", "center")
                         onRequestPresets: root.requestToggleMenu("presets", "center")
                         onHideLauncher: root.requestClose()
@@ -586,7 +624,9 @@ Item {
                 id: slotWallpaper
                 menuId: "wallpaper"
                 sourceComponent: Component {
-                    WallpaperSelector {}
+                    WallpaperSelector {
+                        externalSearchBar: root._usesExternalSearch
+                    }
                 }
             }
 
@@ -594,7 +634,9 @@ Item {
                 id: slotPresets
                 menuId: "presets"
                 sourceComponent: Component {
-                    PresetSelector {}
+                    PresetSelector {
+                        externalSearchBar: root._usesExternalSearch
+                    }
                 }
             }
 

@@ -33,7 +33,8 @@ PanelWindow {
     property bool mouseInBar: false
     readonly property bool isBarLauncherOwner: AppLauncherState.resolveTargetForScreen(root.screenName).host === "bar"
     readonly property bool isBarIntegratedLauncher: root.activeMenuName === "launcher" && root.isBarLauncherOwner
-    readonly property bool isExternalLauncherOpen: AppLauncherState.launcherVisible && AppLauncherState.activeHostType !== "bar"
+    readonly property bool isBarIntegratedSearch: (root.activeMenuName === "launcher" || root.activeMenuName === "wallpaper" || root.activeMenuName === "presets") && root.isBarLauncherOwner
+    readonly property bool isExternalLauncherOpen: AppLauncherState.launcherVisible && AppLauncherState.activeHostType !== "" && AppLauncherState.activeHostType !== "bar"
     readonly property bool isDefaultLauncher: isBarLauncherOwner
     readonly property bool isMouseOverBar: barHoverHandler.hovered || (typeof iconsSectionHoverHandler !== "undefined" && iconsSectionHoverHandler && iconsSectionHoverHandler.hovered)
     property string activeMenuName: ""
@@ -455,7 +456,7 @@ PanelWindow {
             return 1040;
         case "wallpaper":
         case "presets":
-            return 900;
+            return 1050;
         case "launcher":
             return 440;
         case "player":
@@ -465,8 +466,9 @@ PanelWindow {
         case "bluetooth":
         case "wifi":
         case "battery":
-        case "power":
             return 360;
+        case "power":
+            return 236;
         default:
             return 360;
         }
@@ -485,14 +487,14 @@ PanelWindow {
         case "battery":
             return 420;
         case "power":
-            return 380;
+            return 236;
         case "brightness":
             return 210;
         case "controlpanel":
             return 460;
         case "wallpaper":
         case "presets":
-            return 360;
+            return root.isBarLauncherOwner ? 350 : 395;
         case "player":
             return 485;
         case "launcher":
@@ -970,7 +972,7 @@ PanelWindow {
             return Math.min(440, maxAvail);
         }
         readonly property real _rawLeftCapW: root.hasLeftApplets ? (leftElementsLayout.implicitWidth + 24) : 0
-        readonly property real _rawCenterCapW: root.isBarIntegratedLauncher
+        readonly property real _rawCenterCapW: root.isBarIntegratedSearch
             ? Math.max(centerElementsLayout.implicitWidth + 48, _inlineSearchCapW + 32)
             : (root.hasCenterApplets
                 ? (centerElementsLayout.implicitWidth < 136 ? 200 : centerElementsLayout.implicitWidth + 64)
@@ -1623,9 +1625,9 @@ PanelWindow {
             visible: (mode !== 2 || root.hasCenterApplets) && opacity > 0.005
             anchors.centerIn: parent
             spacing: Config.effectiveBarWidgetSpacing
-            opacity: root.isBarIntegratedLauncher ? 0.0 : 1.0
-            scale: root.isBarIntegratedLauncher ? 0.90 : 1.0
-            enabled: !root.isBarIntegratedLauncher
+            opacity: root.isBarIntegratedSearch ? 0.0 : 1.0
+            scale: root.isBarIntegratedSearch ? 0.90 : 1.0
+            enabled: !root.isBarIntegratedSearch
 
             Behavior on opacity {
                 NumberAnimation { duration: Motion.dur(150); easing.type: Easing.OutCubic }
@@ -1654,23 +1656,28 @@ PanelWindow {
 
         }
 
-        // Bar-integrated liquid search capsule: morphs in place of centerElementsLayout when Launcher attaches to this Bar
-        Rectangle {
+        // Bar-integrated liquid search capsule: morphs in place of centerElementsLayout when Launcher, Wallpaper, or Themes attaches to this Bar
+        LauncherSearchBar {
             id: barInlineSearch
 
-            readonly property var launcherObj: liquidPopoutHost.launcherItem
-            readonly property bool active: root.isBarIntegratedLauncher
+            compact: true
+            active: root.isBarIntegratedSearch
+            activeView: root.activeMenuName
+            searchTarget: liquidPopoutHost.inlineSearchTarget
+            primary: root.primary
+            textBright: root.textBright
+            textColor: root.text
 
             anchors.centerIn: parent
             width: backgroundSurface._inlineSearchCapW
             height: Math.max(24, root.barThickness - 6)
-            radius: Config.m3PillRadius(height)
-            color: barSearchInput.activeFocus ? Qt.lighter(Colors.m3SurfaceContainerHigh, 1.06) : Colors.m3SurfaceContainerHigh
             visible: opacity > 0.005
             opacity: active ? 1.0 : 0.0
             scale: active ? 1.0 : 0.92
             enabled: active
             z: 5
+
+            onRequestClose: root.closeMenus()
 
             Behavior on opacity {
                 NumberAnimation { duration: Motion.dur(160); easing.type: Easing.OutCubic }
@@ -1680,148 +1687,6 @@ PanelWindow {
             }
             Behavior on width {
                 NumberAnimation { duration: Motion.liquidResize; easing.type: Easing.BezierSpline; easing.bezierCurve: Motion.liquidResizeCurve }
-            }
-            Behavior on color {
-                ColorAnimation { duration: 140; easing.type: Easing.OutCubic }
-            }
-
-            onActiveChanged: {
-                if (active) {
-                    barSearchInput.text = "";
-                    if (launcherObj && typeof launcherObj.setExternalQuery === "function")
-                        launcherObj.setExternalQuery("");
-                    Qt.callLater(function() {
-                        if (barInlineSearch.active)
-                            barSearchInput.forceActiveFocus();
-                    });
-                } else {
-                    barSearchInput.text = "";
-                }
-            }
-
-            RowLayout {
-                anchors.fill: parent
-                anchors.leftMargin: 12
-                anchors.rightMargin: 8
-                spacing: 8
-
-                Text {
-                    text: (barInlineSearch.launcherObj && barInlineSearch.launcherObj.activeModeIcon)
-                        ? barInlineSearch.launcherObj.activeModeIcon
-                        : "search"
-                    font.family: "Material Symbols Rounded"
-                    font.pixelSize: Math.max(14, Math.round(barInlineSearch.height * 0.54))
-                    color: root.primary
-                    opacity: barSearchInput.activeFocus ? 0.92 : 0.60
-                    Layout.alignment: Qt.AlignVCenter
-                }
-
-                Item {
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    clip: true
-
-                    Text {
-                        anchors.fill: parent
-                        text: (barInlineSearch.launcherObj && barInlineSearch.launcherObj.placeholderText)
-                            ? barInlineSearch.launcherObj.placeholderText
-                            : qsTr("Search apps…")
-                        color: root.primary
-                        opacity: barSearchInput.text.length === 0 ? 0.45 : 0.0
-                        font.family: "GeistMono Nerd Font Propo"
-                        font.pixelSize: Math.max(12, Math.round(barInlineSearch.height * 0.44))
-                        verticalAlignment: Text.AlignVCenter
-                        visible: opacity > 0.001
-                    }
-
-                    TextInput {
-                        id: barSearchInput
-                        anchors.fill: parent
-                        color: root.textBright
-                        selectionColor: Qt.alpha(root.primary, 0.35)
-                        selectedTextColor: root.textBright
-                        font.family: "Google Sans"
-                        font.pixelSize: Math.max(12, Math.round(barInlineSearch.height * 0.44))
-                        verticalAlignment: TextInput.AlignVCenter
-                        clip: true
-
-                        onTextChanged: {
-                            if (barInlineSearch.active && barInlineSearch.launcherObj && typeof barInlineSearch.launcherObj.setExternalQuery === "function")
-                                barInlineSearch.launcherObj.setExternalQuery(text);
-                        }
-
-                        Keys.onPressed: function(event) {
-                            if (barInlineSearch.launcherObj && typeof barInlineSearch.launcherObj.handleKeyEvent === "function") {
-                                barInlineSearch.launcherObj.handleKeyEvent(event);
-                                if (event.key === Qt.Key_A && (event.modifiers & Qt.ControlModifier))
-                                    barSearchInput.text = "";
-                            } else if (event.key === Qt.Key_Escape) {
-                                root.closeMenus();
-                                event.accepted = true;
-                            }
-                        }
-                    }
-                }
-
-                Rectangle {
-                    Layout.preferredWidth: Math.max(20, barInlineSearch.height - 6)
-                    Layout.preferredHeight: Math.max(20, barInlineSearch.height - 6)
-                    radius: Config.m3PillRadius(width)
-                    visible: barSearchInput.text.length > 0
-                    color: barClearMa.containsMouse ? Qt.alpha(root.primary, 0.16) : "transparent"
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: "close"
-                        font.family: "Material Symbols Rounded"
-                        font.pixelSize: 13
-                        color: root.primary
-                    }
-
-                    MouseArea {
-                        id: barClearMa
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            barSearchInput.text = "";
-                            if (barInlineSearch.launcherObj && typeof barInlineSearch.launcherObj.clearSearch === "function")
-                                barInlineSearch.launcherObj.clearSearch();
-                            barSearchInput.forceActiveFocus();
-                        }
-                    }
-                }
-
-                Rectangle {
-                    Layout.preferredWidth: Math.max(20, barInlineSearch.height - 6)
-                    Layout.preferredHeight: Math.max(20, barInlineSearch.height - 6)
-                    radius: Config.m3PillRadius(width)
-                    readonly property bool isGrid: Boolean(barInlineSearch.launcherObj && barInlineSearch.launcherObj.gridMode)
-                    color: (barGridMa.containsMouse || isGrid) ? Colors.m3SecondaryContainer : "transparent"
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: "apps"
-                        font.family: "Material Symbols Rounded"
-                        font.pixelSize: 14
-                        color: (barGridMa.containsMouse || parent.isGrid) ? Colors.m3OnSecondaryContainer : Qt.alpha(root.text, 0.65)
-                    }
-
-                    MouseArea {
-                        id: barGridMa
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            if (barInlineSearch.launcherObj && typeof barInlineSearch.launcherObj.toggleGridMode === "function") {
-                                barInlineSearch.launcherObj.toggleGridMode();
-                                if (barInlineSearch.launcherObj.gridMode)
-                                    barSearchInput.text = "";
-                            }
-                            barSearchInput.forceActiveFocus();
-                        }
-                    }
-                }
             }
         }
 

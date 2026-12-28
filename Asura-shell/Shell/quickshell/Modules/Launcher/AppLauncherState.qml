@@ -83,11 +83,11 @@ Singleton {
             return;
         if (hostType && activeHostType !== "" && activeHostType !== hostType)
             return;
+        launcherVisible = false;
         activeScreenName = "";
         activeHostType = "";
         activeEdge = "";
         activeView = "launcher";
-        launcherVisible = false;
     }
 
     function toggle() {
@@ -100,11 +100,11 @@ Singleton {
     }
 
     function hide() {
+        launcherVisible = false;
         activeScreenName = "";
         activeHostType = "";
         activeEdge = "";
         activeView = "launcher";
-        launcherVisible = false;
     }
 
     function _handleManagedHostRequest(monitorName, toggleMode, viewName) {
