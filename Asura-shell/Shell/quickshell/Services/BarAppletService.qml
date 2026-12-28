@@ -9,7 +9,7 @@ Singleton {
     id: root
 
     readonly property var defaultLeft: [
-        { "id": "left-1", "type": "launcher", "category": "general_icons", "visible": true },
+        { "id": "left-power", "type": "power", "category": "general_icons", "visible": true, "hasBackground": false },
         { "id": "left-2", "type": "workspaces", "category": "general_icons", "visible": true, "hasBackground": false },
         { "id": "left-cpu", "type": "cpu", "category": "status_capsule", "visible": true },
         { "id": "left-ram", "type": "ram", "category": "status_capsule", "visible": true },
@@ -22,16 +22,17 @@ Singleton {
     ]
 
     readonly property var defaultRight: [
-        { "id": "right-1", "type": "clock", "category": "general_icons", "visible": true, "hasBackground": false },
+        { "id": "right-keyboard", "type": "keyboard", "category": "general_icons", "visible": true, "hasBackground": false },
+        { "id": "right-brightness", "type": "brightness", "category": "status_capsule", "visible": true },
         { "id": "right-3", "type": "volume", "category": "status_capsule", "visible": true, "hasBackground": true },
         { "id": "right-bluetooth", "type": "bluetooth", "category": "status_capsule", "visible": true },
         { "id": "right-wifi", "type": "wifi", "category": "status_capsule", "visible": true },
         { "id": "right-6", "type": "battery", "category": "status_capsule", "visible": true, "hasBackground": true },
-        { "id": "right-7", "type": "power", "category": "general_icons", "visible": true, "hasBackground": false }
+        { "id": "right-1", "type": "clock", "category": "general_icons", "visible": true, "hasBackground": false }
     ]
 
     property var leftApplets: [
-        { "id": "left-1", "type": "launcher", "category": "general_icons", "visible": true },
+        { "id": "left-power", "type": "power", "category": "general_icons", "visible": true, "hasBackground": false },
         { "id": "left-2", "type": "workspaces", "category": "general_icons", "visible": true, "hasBackground": false },
         { "id": "left-cpu", "type": "cpu", "category": "status_capsule", "visible": true },
         { "id": "left-ram", "type": "ram", "category": "status_capsule", "visible": true },
@@ -44,12 +45,13 @@ Singleton {
     ]
 
     property var rightApplets: [
-        { "id": "right-1", "type": "clock", "category": "general_icons", "visible": true, "hasBackground": false },
+        { "id": "right-keyboard", "type": "keyboard", "category": "general_icons", "visible": true, "hasBackground": false },
+        { "id": "right-brightness", "type": "brightness", "category": "status_capsule", "visible": true },
         { "id": "right-3", "type": "volume", "category": "status_capsule", "visible": true, "hasBackground": true },
         { "id": "right-bluetooth", "type": "bluetooth", "category": "status_capsule", "visible": true },
         { "id": "right-wifi", "type": "wifi", "category": "status_capsule", "visible": true },
         { "id": "right-6", "type": "battery", "category": "status_capsule", "visible": true, "hasBackground": true },
-        { "id": "right-7", "type": "power", "category": "general_icons", "visible": true, "hasBackground": false }
+        { "id": "right-1", "type": "clock", "category": "general_icons", "visible": true, "hasBackground": false }
     ]
 
     readonly property var iconMap: ({

@@ -313,16 +313,20 @@ Item {
                                 title: qsTr("Clock Display Format")
                                 icon: "schedule"
                                 extraContent: Rectangle {
-                                    implicitWidth: modalClockPreviewRow.implicitWidth + 14
+                                    Layout.maximumWidth: 210
+                                    implicitWidth: Math.min(210, modalClockPreviewRow.implicitWidth + 14)
                                     implicitHeight: 24
                                     radius: 6
+                                    clip: true
                                     color: Qt.alpha(Colors.cfg.primary, 0.15)
                                     border.color: Qt.alpha(Colors.cfg.primary, 0.4)
                                     border.width: 0
 
                                     RowLayout {
                                         id: modalClockPreviewRow
-                                        anchors.centerIn: parent
+                                        anchors.fill: parent
+                                        anchors.leftMargin: 7
+                                        anchors.rightMargin: 7
                                         spacing: 5
 
                                         Text {
@@ -333,16 +337,21 @@ Item {
                                         }
 
                                         Text {
+                                            Layout.fillWidth: true
+                                            elide: Text.ElideRight
                                             text: {
                                                 var now = new Date();
-                                                var is24 = (Config.cfg && Config.cfg.clock24h);
+                                                var is24 = Boolean(Config.cfg && Config.cfg.clock24h);
+                                                var timeFirst = Boolean(Config.cfg && Config.cfg.clockTimeFirst);
                                                 var t = Qt.formatTime(now, is24 ? "HH:mm" : "hh:mm AP");
                                                 var fmt = (Config.cfg && Config.cfg.clockFormat) ? Config.cfg.clockFormat : "time_calendar";
                                                 if (fmt === "time_only") return t;
-                                                if (fmt === "time_day") return t + " • " + Qt.formatDate(now, "ddd");
-                                                if (fmt === "time_day_month") return t + " • " + Qt.formatDate(now, "dd MMM");
-                                                if (fmt === "time_full") return t + " • " + Qt.formatDate(now, "dddd, dd MMM");
-                                                return t + " • " + Qt.formatDate(now, "ddd, dd/MM");
+                                                var d = "";
+                                                if (fmt === "time_day") d = Qt.formatDate(now, "ddd");
+                                                else if (fmt === "time_day_month") d = Qt.formatDate(now, "dd MMM");
+                                                else if (fmt === "time_full") d = Qt.formatDate(now, "dddd, dd MMM");
+                                                else d = Qt.formatDate(now, "ddd, dd/MM");
+                                                return timeFirst ? (t + " • " + d) : (d + " • " + t);
                                             }
                                             font.pixelSize: 10
                                             font.bold: true
@@ -355,18 +364,56 @@ Item {
 
                             SettingDivider { Layout.fillWidth: true }
 
-                            SettingPills {
-                                model: [
-                                    { id: "time_calendar", label: qsTr("Time & Calendar") },
-                                    { id: "time_only", label: qsTr("Only Time") },
-                                    { id: "time_day", label: qsTr("Time & Day") },
-                                    { id: "time_day_month", label: qsTr("Time, Day & Month") },
-                                    { id: "time_full", label: qsTr("Full Date") }
-                                ]
-                                currentValue: (Config.cfg && Config.cfg.clockFormat) ? Config.cfg.clockFormat : "time_calendar"
-                                onSelected: (val) => {
-                                    Config.cfg.clockFormat = val;
-                                    Config.save();
+                            Flow {
+                                Layout.fillWidth: true
+                                spacing: 6
+
+                                Repeater {
+                                    model: [
+                                        { id: "time_calendar", label: qsTr("Calendar & Time") },
+                                        { id: "time_only", label: qsTr("Only Time") },
+                                        { id: "time_day", label: qsTr("Day & Time") },
+                                        { id: "time_day_month", label: qsTr("Day, Month & Time") },
+                                        { id: "time_full", label: qsTr("Full Date") }
+                                    ]
+
+                                    delegate: Rectangle {
+                                        required property var modelData
+                                        readonly property bool isSelected: ((Config.cfg && Config.cfg.clockFormat) ? Config.cfg.clockFormat : "time_calendar") === modelData.id
+                                        implicitWidth: clkModalPillLbl.implicitWidth + 24
+                                        implicitHeight: 32
+                                        width: implicitWidth
+                                        height: implicitHeight
+                                        radius: Config.m3PillRadius(height)
+                                        color: isSelected
+                                            ? Colors.m3SecondaryContainer
+                                            : (clkModalPillMa.containsMouse ? Qt.lighter(Colors.m3SurfaceContainerHigh, 1.08) : Colors.m3SurfaceContainerHigh)
+                                        scale: clkModalPillMa.pressed ? 0.95 : 1.0
+
+                                        Behavior on color { ColorAnimation { duration: 180; easing.type: Easing.OutCubic } }
+                                        Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+
+                                        Text {
+                                            id: clkModalPillLbl
+                                            anchors.centerIn: parent
+                                            text: modelData.label
+                                            font.pixelSize: 12
+                                            font.bold: isSelected
+                                            font.family: "Google Sans"
+                                            color: isSelected ? Colors.m3OnSecondaryContainer : (clkModalPillMa.containsMouse ? Colors.cfg.textBright : Colors.cfg.textSecondary)
+                                        }
+
+                                        MouseArea {
+                                            id: clkModalPillMa
+                                            anchors.fill: parent
+                                            hoverEnabled: true
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                Config.cfg.clockFormat = modelData.id;
+                                                Config.save();
+                                            }
+                                        }
+                                    }
                                 }
                             }
 
@@ -378,6 +425,22 @@ Item {
                                 checked: Boolean(Config.cfg && Config.cfg.clock24h)
                                 onToggled: (val) => {
                                     Config.cfg.clock24h = val;
+                                    Config.save();
+                                }
+                            }
+
+                            SettingDivider {
+                                Layout.fillWidth: true
+                                visible: ((Config.cfg && Config.cfg.clockFormat) ? Config.cfg.clockFormat : "time_calendar") !== "time_only"
+                            }
+
+                            SettingToggle {
+                                visible: ((Config.cfg && Config.cfg.clockFormat) ? Config.cfg.clockFormat : "time_calendar") !== "time_only"
+                                title: qsTr("Invert Date & Time Order")
+                                description: qsTr("Show time before date (default places time on the right)")
+                                checked: Boolean(Config.cfg && Config.cfg.clockTimeFirst)
+                                onToggled: (val) => {
+                                    Config.cfg.clockTimeFirst = val;
                                     Config.save();
                                 }
                             }

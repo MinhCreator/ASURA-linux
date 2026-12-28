@@ -15,13 +15,15 @@ Item {
     property color surfaceContainer: Colors.m3SurfaceContainer
     property color primary: Colors.cfg.primary
     property color on_primary: Colors.cfg.on_primary
-    property color textColor: Colors.cfg.text
+    property color textColor: Colors.cfg.textBright
+    property color textSecondary: Colors.cfg.textSecondary
     property color secondary: Colors.cfg.secondary
     property color warning: Colors.cfg.warning
+    property color errorColor: Colors.cfg.error
     property color success: Colors.cfg.success
 
-    implicitWidth: 360
-    implicitHeight: 380
+    implicitWidth: 236
+    implicitHeight: Math.max(220, menuColumn.implicitHeight + 16)
     clip: true
 
     function executeAction(cmdArray) {
@@ -45,38 +47,66 @@ Item {
         startScale: 1.0
     }
 
-    component PowerHoldButton: Rectangle {
-        id: btnRoot
+    component MenuDivider: Item {
+        Layout.fillWidth: true
+        implicitHeight: 9
+
+        Rectangle {
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 6
+            anchors.rightMargin: 6
+            height: 1
+            color: Qt.alpha(Colors.cfg.outlineVariant, 0.35)
+        }
+    }
+
+    component PowerMenuRow: Rectangle {
+        id: rowRoot
 
         property string iconText: ""
         property string titleText: ""
-        property color accentColor: Colors.cfg.secondary
+        property bool isCritical: false
         property int fillDuration: 650
         property real fillLevel: 0.0
         property bool isTriggered: false
-        property real popScale: 1.0
+        property real shakeX: 0.0
+        property real holdHintPulse: 0.0
+
+        readonly property color fillAccent: isCritical ? root.errorColor : root.primary
+        readonly property color hoverBg: isCritical
+            ? Qt.alpha(root.errorColor, 0.14)
+            : Colors.m3SurfaceContainerHigh
+        readonly property color progressFill: isCritical
+            ? Qt.alpha(root.errorColor, 0.36)
+            : Qt.alpha(root.primary, 0.28)
+        readonly property color activeGlyphColor: (isCritical && (rowHover.hovered || fillLevel > 0.01))
+            ? root.errorColor
+            : ((rowHover.hovered || fillLevel > 0.01) ? root.textColor : root.textSecondary)
+        readonly property color activeLabelColor: (isCritical && fillLevel > 0.15)
+            ? root.errorColor
+            : root.textColor
 
         signal triggered()
 
         Layout.fillWidth: true
-        Layout.fillHeight: true
-        radius: Config.m3CardRadius
+        implicitHeight: 32
+        radius: Math.min(height * 0.5, Config.m3ItemRadius)
         clip: true
-        scale: popScale
-
-        color: btnHover.hovered ? Qt.alpha(accentColor, 0.16) : Colors.m3SurfaceContainer
+        color: (rowHover.hovered || fillLevel > 0.001) ? hoverBg : "transparent"
 
         Behavior on color {
             ColorAnimation {
-                duration: 150
+                duration: Motion.dur(120)
             }
         }
 
         Rectangle {
-            id: maskShape
+            id: pillMask
 
             anchors.fill: parent
-            radius: btnRoot.radius
+            radius: rowRoot.radius
             color: "white"
             visible: false
         }
@@ -91,93 +121,118 @@ Item {
                 anchors.left: parent.left
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
-                width: parent.width * btnRoot.fillLevel
-                color: Qt.alpha(btnRoot.accentColor, 0.32)
+                width: parent.width * rowRoot.fillLevel
+                color: rowRoot.progressFill
             }
         }
 
         OpacityMask {
             anchors.fill: parent
             source: fillContent
-            maskSource: maskShape
-            visible: btnRoot.fillLevel > 0
+            maskSource: pillMask
+            visible: rowRoot.fillLevel > 0.001
         }
 
         RowLayout {
-            anchors.fill: parent
-            anchors.margins: 10
-            spacing: 8
+            id: contentRow
 
-            Rectangle {
-                implicitWidth: 32
-                implicitHeight: 32
-                radius: 16
-                color: Qt.alpha(btnRoot.accentColor, btnRoot.fillLevel > 0.1 ? 0.45 : 0.2)
+            anchors.fill: parent
+            anchors.leftMargin: 10
+            anchors.rightMargin: 10
+            spacing: 10
+            transform: Translate {
+                x: rowRoot.shakeX
+            }
+
+            Text {
+                Layout.preferredWidth: 18
+                horizontalAlignment: Text.AlignHCenter
+                text: rowRoot.iconText
+                font.pixelSize: 16
+                font.family: "Material Symbols Rounded"
+                color: rowRoot.activeGlyphColor
 
                 Behavior on color {
                     ColorAnimation {
-                        duration: 100
+                        duration: Motion.dur(120)
                     }
-                }
-
-                Text {
-                    anchors.centerIn: parent
-                    text: btnRoot.iconText
-                    font.pixelSize: 16
-                    font.family: "GeistMono Nerd Font Propo"
-                    color: btnRoot.accentColor
                 }
             }
 
-            ColumnLayout {
+            Text {
                 Layout.fillWidth: true
-                spacing: 2
+                text: rowRoot.titleText
+                font.pixelSize: 12
+                font.weight: Font.Medium
+                font.family: "Google Sans"
+                color: rowRoot.activeLabelColor
+                elide: Text.ElideRight
 
-                Text {
-                    text: btnRoot.titleText
-                    font.pixelSize: 11
-                    font.bold: true
-                    font.family: "GeistMono Nerd Font Propo"
-                    color: root.textColor
+                Behavior on color {
+                    ColorAnimation {
+                        duration: Motion.dur(120)
+                    }
                 }
+            }
 
-                Text {
-                    text: btnRoot.fillLevel > 0.01 ? "Hold to confirm..." : "Hold to activate"
-                    font.pixelSize: 9
-                    font.family: "GeistMono Nerd Font Propo"
-                    color: btnRoot.fillLevel > 0.01 ? btnRoot.accentColor : Qt.alpha(root.textColor, 0.45)
-                    opacity: btnHover.hovered || btnRoot.fillLevel > 0 ? 1.0 : 0.65
+            Text {
+                id: holdHint
+
+                text: qsTr("Hold")
+                font.pixelSize: 10
+                font.weight: rowRoot.holdHintPulse > 0.1 ? Font.DemiBold : Font.Normal
+                font.family: "Google Sans"
+                color: rowRoot.holdHintPulse > 0.1
+                    ? rowRoot.fillAccent
+                    : Qt.alpha(root.textSecondary, 0.72)
+                opacity: (rowHover.hovered || rowRoot.fillLevel > 0.001 || rowRoot.holdHintPulse > 0.01)
+                    ? (rowRoot.holdHintPulse > 0.1 ? 1.0 : 0.9)
+                    : 0.0
+
+                Behavior on opacity {
+                    NumberAnimation {
+                        duration: Motion.dur(120)
+                        easing.type: Easing.OutCubic
+                    }
                 }
             }
         }
 
         HoverHandler {
-            id: btnHover
+            id: rowHover
         }
 
         MouseArea {
-            id: btnMouse
+            id: rowMouse
 
             anchors.fill: parent
             hoverEnabled: true
-            cursorShape: btnRoot.isTriggered ? Qt.ArrowCursor : Qt.PointingHandCursor
+            cursorShape: rowRoot.isTriggered ? Qt.ArrowCursor : Qt.PointingHandCursor
 
             onPressed: {
-                if (!btnRoot.isTriggered) {
+                if (!rowRoot.isTriggered) {
+                    shakeAnim.stop();
+                    rowRoot.shakeX = 0.0;
                     drainAnim.stop();
                     fillAnim.start();
                 }
             }
 
             onReleased: {
-                if (!btnRoot.isTriggered && btnRoot.fillLevel < 1.0) {
+                if (!rowRoot.isTriggered && rowRoot.fillLevel < 1.0) {
+                    var wasQuickTap = rowRoot.fillLevel > 0.0 && rowRoot.fillLevel < 0.35;
                     fillAnim.stop();
                     drainAnim.start();
+                    if (wasQuickTap) {
+                        if (!Motion.reduce)
+                            shakeAnim.restart();
+                        hintPulseAnim.restart();
+                    }
                 }
             }
 
             onCanceled: {
-                if (!btnRoot.isTriggered && btnRoot.fillLevel < 1.0) {
+                if (!rowRoot.isTriggered && rowRoot.fillLevel < 1.0) {
                     fillAnim.stop();
                     drainAnim.start();
                 }
@@ -187,16 +242,15 @@ Item {
         NumberAnimation {
             id: fillAnim
 
-            target: btnRoot
+            target: rowRoot
             property: "fillLevel"
             to: 1.0
-            duration: btnRoot.fillDuration * (1.0 - btnRoot.fillLevel)
-            easing.type: Easing.InQuad
+            duration: rowRoot.fillDuration * (1.0 - rowRoot.fillLevel)
+            easing.type: Easing.Linear
 
             onFinished: {
-                btnRoot.isTriggered = true;
-                popAnim.start();
-                btnRoot.triggered();
+                rowRoot.isTriggered = true;
+                rowRoot.triggered();
                 autoResetTimer.restart();
             }
         }
@@ -204,31 +258,29 @@ Item {
         NumberAnimation {
             id: drainAnim
 
-            target: btnRoot
+            target: rowRoot
             property: "fillLevel"
             to: 0.0
-            duration: 180 * btnRoot.fillLevel
+            duration: Motion.dur(180) * rowRoot.fillLevel
             easing.type: Easing.OutQuad
         }
 
         SequentialAnimation {
-            id: popAnim
+            id: shakeAnim
 
-            NumberAnimation {
-                target: btnRoot
-                property: "popScale"
-                to: 1.04
-                duration: 80
-                easing.type: Easing.OutQuad
-            }
+            NumberAnimation { target: rowRoot; property: "shakeX"; to: -4; duration: Motion.dur(35); easing.type: Easing.OutQuad }
+            NumberAnimation { target: rowRoot; property: "shakeX"; to: 4; duration: Motion.dur(45); easing.type: Easing.InOutQuad }
+            NumberAnimation { target: rowRoot; property: "shakeX"; to: -2; duration: Motion.dur(40); easing.type: Easing.InOutQuad }
+            NumberAnimation { target: rowRoot; property: "shakeX"; to: 2; duration: Motion.dur(35); easing.type: Easing.InOutQuad }
+            NumberAnimation { target: rowRoot; property: "shakeX"; to: 0; duration: Motion.dur(30); easing.type: Easing.OutQuad }
+        }
 
-            NumberAnimation {
-                target: btnRoot
-                property: "popScale"
-                to: 1.0
-                duration: 120
-                easing.type: Easing.OutQuad
-            }
+        SequentialAnimation {
+            id: hintPulseAnim
+
+            NumberAnimation { target: rowRoot; property: "holdHintPulse"; to: 1.0; duration: Motion.dur(80); easing.type: Easing.OutQuad }
+            PauseAnimation { duration: Motion.dur(160) }
+            NumberAnimation { target: rowRoot; property: "holdHintPulse"; to: 0.0; duration: Motion.dur(220); easing.type: Easing.OutCubic }
         }
 
         Timer {
@@ -237,70 +289,69 @@ Item {
             interval: 1200
             repeat: false
             onTriggered: {
-                btnRoot.isTriggered = false;
-                btnRoot.fillLevel = 0.0;
+                rowRoot.isTriggered = false;
+                rowRoot.fillLevel = 0.0;
             }
         }
     }
 
     ColumnLayout {
-        anchors.fill: parent
-        anchors.margins: 14
-        spacing: 12
+        id: menuColumn
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.margins: 8
+        spacing: 2
         opacity: powerEntrance.opacity
         scale: powerEntrance.scale
         transform: Translate {
             y: powerEntrance.offsetY
         }
 
-        GridLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            columns: 2
-            columnSpacing: 10
-            rowSpacing: 10
+        // Group 1: Sleep states
+        PowerMenuRow {
+            iconText: "bedtime"
+            titleText: qsTr("Suspend")
+            onTriggered: root.executeAction(["systemctl", "suspend"])
+        }
 
-            PowerHoldButton {
-                iconText: "󰌾"
-                titleText: "Lock"
-                accentColor: Colors.cfg.secondary
-                onTriggered: LockScreenService.lock()
-            }
+        PowerMenuRow {
+            iconText: "ac_unit"
+            titleText: qsTr("Hibernate")
+            onTriggered: root.executeAction(["systemctl", "hibernate"])
+        }
 
-            PowerHoldButton {
-                iconText: "󰤄"
-                titleText: "Suspend"
-                accentColor: Colors.cfg.secondary
-                onTriggered: root.executeAction(["systemctl", "suspend"])
-            }
+        MenuDivider {}
 
-            PowerHoldButton {
-                iconText: "󰒲"
-                titleText: "Hibernate"
-                accentColor: root.primary
-                onTriggered: root.executeAction(["systemctl", "hibernate"])
-            }
+        // Group 2: Critical power actions
+        PowerMenuRow {
+            iconText: "restart_alt"
+            titleText: qsTr("Reboot")
+            isCritical: true
+            onTriggered: root.executeAction(["systemctl", "reboot"])
+        }
 
-            PowerHoldButton {
-                iconText: "󰍃"
-                titleText: "Log Out"
-                accentColor: root.primary
-                onTriggered: root.executeAction(["killall", "Hyprland"])
-            }
+        PowerMenuRow {
+            iconText: "power_settings_new"
+            titleText: qsTr("Shut Down")
+            isCritical: true
+            onTriggered: root.executeAction(["systemctl", "poweroff"])
+        }
 
-            PowerHoldButton {
-                iconText: "󰜉"
-                titleText: "Reboot"
-                accentColor: Colors.cfg.warning
-                onTriggered: root.executeAction(["systemctl", "reboot"])
-            }
+        MenuDivider {}
 
-            PowerHoldButton {
-                iconText: "󰐥"
-                titleText: "Shut Down"
-                accentColor: Colors.cfg.warning
-                onTriggered: root.executeAction(["systemctl", "poweroff"])
-            }
+        // Group 3: Session actions
+        PowerMenuRow {
+            iconText: "lock"
+            titleText: qsTr("Lock")
+            onTriggered: LockScreenService.lock()
+        }
+
+        PowerMenuRow {
+            iconText: "logout"
+            titleText: qsTr("Log Out")
+            onTriggered: root.executeAction(["killall", "Hyprland"])
         }
     }
 }
