@@ -36,7 +36,7 @@ PanelWindow {
     property bool mouseInBar: false
     readonly property bool isBarLauncherOwner: AppLauncherState.resolveTargetForScreen(root.screenName).host === "bar"
     readonly property bool isBarIntegratedLauncher: root.activeMenuName === "launcher" && root.isBarLauncherOwner
-    readonly property bool isExternalLauncherOpen: AppLauncherState.launcherVisible && AppLauncherState.activeHostType !== "bar"
+    readonly property bool isExternalLauncherOpen: AppLauncherState.launcherVisible && AppLauncherState.activeHostType !== "" && AppLauncherState.activeHostType !== "bar"
     readonly property bool isDefaultLauncher: isBarLauncherOwner
     readonly property bool isMouseOverBar: barHoverHandler.hovered || (typeof iconsSectionHoverHandler !== "undefined" && iconsSectionHoverHandler && iconsSectionHoverHandler.hovered)
     property string activeMenuName: ""
@@ -542,8 +542,9 @@ PanelWindow {
         case "bluetooth":
         case "wifi":
         case "battery":
-        case "power":
             return 360;
+        case "power":
+            return 236;
         default:
             return 360;
         }
@@ -562,7 +563,7 @@ PanelWindow {
         case "battery":
             return 420;
         case "power":
-            return 380;
+            return 236;
         case "brightness":
             return 210;
         case "controlpanel":
@@ -1157,7 +1158,7 @@ PanelWindow {
             wall2Rect: {
                 if (!Config.effectiveBarMeltEnabled)
                     return Qt.rect(0, 0, 0, 0);
-                if (verticalLauncherHost.showing)
+                if (verticalLauncherHost.showing && !verticalLauncherHost._sideIntegrated)
                     return Qt.rect(0, parent.height + 1, parent.width, 32);
                 var extra = verticalPopoutHost.hugEnd ? verticalPopoutHost.blobCardRect.width : 0;
                 var w = root.barThickness + 2 + extra;
@@ -1206,7 +1207,9 @@ PanelWindow {
     LiquidPopoutHost {
         id: verticalLauncherHost
 
-        readonly property bool _sideIntegrated: root.isBarLauncherOwner && (root.activeMenuName === "launcher" || (!root.anyMenuOpen && root.lastMenuName === "launcher"))
+        readonly property bool _isCenterMenu: root.activeMenuName === "launcher" || root.activeMenuName === "wallpaper" || root.activeMenuName === "presets"
+        readonly property bool _lastWasCenterMenu: root.lastMenuName === "launcher" || root.lastMenuName === "wallpaper" || root.lastMenuName === "presets"
+        readonly property bool _sideIntegrated: root.isBarLauncherOwner && (_isCenterMenu || (!root.anyMenuOpen && _lastWasCenterMenu))
 
         z: 3
         x: _sideIntegrated ? root.totalBarSlideX : 0
@@ -1225,11 +1228,12 @@ PanelWindow {
         minBound: (_sideIntegrated && root.mode === 0) ? ((parent.height - root.contentSpan) * 0.5) : 0
         maxBound: (_sideIntegrated && root.mode === 0) ? ((parent.height + root.contentSpan) * 0.5) : parent.height
 
-        activeMenuName: (root.activeMenuName === "launcher" && !root.isBarLauncherOwner) ? "" : root.activeMenuName
+        activeMenuName: (_isCenterMenu && !root.isBarLauncherOwner) ? "" : root.activeMenuName
         anchorAlong: -1
         triggerSpan: _sideIntegrated ? 180 : 220
         pendingControlPanelTab: root.pendingControlPanelTab
         hoverMenusEnabled: root.hoverMenusEnabled
+        unifiedSearchBar: true
 
         primary: root.primary
         secondary: root.secondary

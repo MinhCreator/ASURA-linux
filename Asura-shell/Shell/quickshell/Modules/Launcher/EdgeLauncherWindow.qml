@@ -171,8 +171,8 @@ PanelWindow {
             edgeCloseAnim.stop();
             edgeOpenAnim.restart();
             Qt.callLater(function() {
-                if (root.isOpen && launcherContent && typeof launcherContent.focusSearch === "function")
-                    launcherContent.focusSearch();
+                if (root.isOpen && typeof edgeSearchBar !== "undefined" && edgeSearchBar)
+                    edgeSearchBar.focusInput();
             });
         } else {
             hoverOpenTimer.stop();
@@ -190,8 +190,8 @@ PanelWindow {
             MenuService.registerMenuOpen(root);
             edgeOpenAnim.restart();
             Qt.callLater(function() {
-                if (root.isOpen && launcherContent && typeof launcherContent.focusSearch === "function")
-                    launcherContent.focusSearch();
+                if (root.isOpen && typeof edgeSearchBar !== "undefined" && edgeSearchBar)
+                    edgeSearchBar.focusInput();
             });
         }
     }
@@ -224,6 +224,8 @@ PanelWindow {
         ? Math.max(Config.m3ContainerRadius, Math.round(Config.effectiveBarCapsuleRadius * 1.33))
         : Config.m3ContainerRadius
 
+    readonly property real _searchBarSlotH: 60
+    readonly property bool _searchAtBottom: root.edge === "bottom"
     readonly property var _activeOverlayItem: root.activeOverlayView === "wallpaper"
         ? edgeWallpaperLoader.item
         : (root.activeOverlayView === "presets" ? edgePresetsLoader.item : launcherContent)
@@ -235,9 +237,9 @@ PanelWindow {
     )
     readonly property real openH: Math.min(
         Math.max(110, root.monH - 32),
-        (_activeOverlayItem && _activeOverlayItem.implicitHeight > 60)
+        ((_activeOverlayItem && _activeOverlayItem.implicitHeight > 60)
             ? _activeOverlayItem.implicitHeight
-            : ((root.activeOverlayView === "wallpaper" || root.activeOverlayView === "presets") ? 395 : 420)
+            : ((root.activeOverlayView === "wallpaper" || root.activeOverlayView === "presets") ? 350 : 356)) + _searchBarSlotH
     )
     property real liveOpenW: openW
     property real liveOpenH: openH
@@ -353,17 +355,34 @@ PanelWindow {
             }
         }
 
+        LauncherSearchBar {
+            id: edgeSearchBar
+
+            z: 4
+            active: root.isOpen
+            activeView: root.activeOverlayView
+            searchTarget: root._activeOverlayItem
+            width: Math.max(200, Math.min(parent.width - 24, root.activeOverlayView === "launcher" ? (parent.width - 24) : 700))
+            height: 45
+            x: (parent.width - width) * 0.5
+            y: root._searchAtBottom ? Math.max(8, parent.height - height - 10) : 10
+            opacity: Math.max(0.0, Math.min(1.0, (root.prog - 0.14) / 0.52))
+
+            onRequestClose: root.close()
+        }
+
         AppLauncher {
             id: launcherContent
             visible: root.activeOverlayView === "launcher"
             isOpen: root.isOpen && root.activeOverlayView === "launcher"
-            searchAtBottom: root.edge === "bottom"
+            externalSearchBar: true
+            searchAtBottom: root._searchAtBottom
             layer.enabled: root.prog > 0.004 && root.prog < 0.996
             layer.smooth: true
             x: (parent.width - width) * 0.5
-            y: root.edge === "bottom"
-                ? (parent.height - height)
-                : (root.edge === "top" ? 0 : (parent.height - height) * 0.5)
+            y: root._searchAtBottom
+                ? (parent.height - root._searchBarSlotH - height)
+                : root._searchBarSlotH
             opacity: Math.max(0.0, Math.min(1.0, (root.prog - 0.14) / 0.52))
 
             onHideLauncher: root.close()
@@ -388,27 +407,22 @@ PanelWindow {
             active: root.showing && root.activeOverlayView === "wallpaper"
             visible: active
             width: Math.min(root.monW - 32, item ? item.implicitWidth : 1050)
-            height: Math.min(root.monH - 32, item ? item.implicitHeight : 395)
+            height: Math.min(root.monH - root._searchBarSlotH - 32, item ? item.implicitHeight : 350)
             x: (parent.width - width) * 0.5
-            y: root.edge === "bottom"
-                ? (parent.height - height)
-                : (root.edge === "top" ? 0 : (parent.height - height) * 0.5)
+            y: root._searchAtBottom
+                ? (parent.height - root._searchBarSlotH - height)
+                : root._searchBarSlotH
             opacity: Math.max(0.0, Math.min(1.0, (root.prog - 0.14) / 0.52))
 
             onLoaded: {
-                if (root.isOpen && item) {
-                    Qt.callLater(function() {
-                        if (!item) return;
-                        if (typeof item.focusSearchInput === "function")
-                            item.focusSearchInput();
-                        else
-                            item.forceActiveFocus();
-                    });
-                }
+                if (root.isOpen)
+                    Qt.callLater(edgeSearchBar.focusInput);
             }
 
             sourceComponent: Component {
-                WallpaperSelector {}
+                WallpaperSelector {
+                    externalSearchBar: true
+                }
             }
         }
 
@@ -418,26 +432,22 @@ PanelWindow {
             active: root.showing && root.activeOverlayView === "presets"
             visible: active
             width: Math.min(root.monW - 32, item ? item.implicitWidth : 1050)
-            height: Math.min(root.monH - 32, item ? item.implicitHeight : 395)
+            height: Math.min(root.monH - root._searchBarSlotH - 32, item ? item.implicitHeight : 350)
             x: (parent.width - width) * 0.5
-            y: root.edge === "bottom"
-                ? (parent.height - height)
-                : (root.edge === "top" ? 0 : (parent.height - height) * 0.5)
+            y: root._searchAtBottom
+                ? (parent.height - root._searchBarSlotH - height)
+                : root._searchBarSlotH
             opacity: Math.max(0.0, Math.min(1.0, (root.prog - 0.14) / 0.52))
 
             onLoaded: {
-                if (root.isOpen && item) {
-                    Qt.callLater(function() {
-                        if (!item) return;
-                        item.forceActiveFocus();
-                        if (typeof item.focusSearchInput === "function")
-                            item.focusSearchInput();
-                    });
-                }
+                if (root.isOpen)
+                    Qt.callLater(edgeSearchBar.focusInput);
             }
 
             sourceComponent: Component {
-                PresetSelector {}
+                PresetSelector {
+                    externalSearchBar: true
+                }
             }
         }
     }

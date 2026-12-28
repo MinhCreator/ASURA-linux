@@ -28,6 +28,7 @@ Item {
     property var transitionSnapshots: ({})
     property var transitionOrigins: ({})
     property var _pendingApplyJob: null
+    property bool _waitingForDynamicColors: false
 
     // Preset signals
     signal presetsLoaded()
@@ -57,7 +58,7 @@ Item {
         return p.replace(/^file:\/\//, "").replace(/^file:/, "");
     }
 
-    function reloadAppearanceServices() {
+    function reloadAppearanceServices(appliedColorState) {
         if (typeof Config !== "undefined" && typeof Config.reload === "function")
             Config.reload();
         if (typeof Colors !== "undefined" && typeof Colors.reload === "function")
@@ -66,9 +67,9 @@ Item {
             BarAppletService.reload();
         if (typeof WindowService !== "undefined" && typeof WindowService.refresh === "function")
             WindowService.refresh();
+        if (typeof Colors !== "undefined" && typeof Colors.applyTemplates === "function")
+            Colors.applyTemplates(appliedColorState);
         Qt.callLater(function() {
-            if (typeof Colors !== "undefined" && typeof Colors.applyTemplates === "function")
-                Colors.applyTemplates();
             if (typeof Config !== "undefined" && typeof Config.applyWallpaper === "function")
                 Config.applyWallpaper();
             if (typeof BlurService !== "undefined" && typeof BlurService.applyBlur === "function")
@@ -78,7 +79,7 @@ Item {
         });
     }
 
-    function reloadPresetServices(appliedModules) {
+    function reloadPresetServices(appliedModules, appliedColorState) {
         var mods = Array.isArray(appliedModules) ? appliedModules : ["appearance", "display", "power", "input", "apps", "notifications", "shortcuts"];
         if (typeof Config !== "undefined" && typeof Config.reload === "function")
             Config.reload();
@@ -89,6 +90,8 @@ Item {
                 BarAppletService.reload();
             if (typeof WindowService !== "undefined" && typeof WindowService.refresh === "function")
                 WindowService.refresh();
+            if (typeof Colors !== "undefined" && typeof Colors.applyTemplates === "function")
+                Colors.applyTemplates(appliedColorState);
         }
         if (mods.indexOf("display") !== -1) {
             if (typeof MonitorService !== "undefined" && typeof MonitorService.refresh === "function")
@@ -108,8 +111,6 @@ Item {
         }
         if (mods.indexOf("appearance") !== -1) {
             Qt.callLater(function() {
-                if (typeof Colors !== "undefined" && typeof Colors.applyTemplates === "function")
-                    Colors.applyTemplates();
                 if (typeof Config !== "undefined" && typeof Config.applyWallpaper === "function")
                     Config.applyWallpaper();
                 if (typeof BlurService !== "undefined" && typeof BlurService.applyBlur === "function")
@@ -214,11 +215,23 @@ Item {
         applyAfterHoldTimer.stop();
         wipeSettleTimer.stop();
         transitionFailsafeTimer.stop();
+        root._waitingForDynamicColors = false;
         root.transitionActive = false;
         root.transitionPhase = "idle";
         root.transitionSnapshots = ({});
         cleanupSnapProc.command = ["sh", "-c", "rm -f /tmp/asura-theme-snap-*.png"];
         cleanupSnapProc.running = true;
+    }
+
+    Connections {
+        target: Colors
+        function onTemplatesApplied(success) {
+            if (!root._waitingForDynamicColors) return;
+            root._waitingForDynamicColors = false;
+            if (root.transitionActive && root.transitionPhase === "holding") {
+                root._triggerLiquidWipe();
+            }
+        }
     }
 
     function previewThemeTransition() {
@@ -343,9 +356,12 @@ Item {
                                 if (parsed.appliedId) {
                                     root.activePresetId = parsed.appliedId;
                                     root.lastStatusMessage = qsTr("Preset restored successfully");
-                                    root.reloadPresetServices(parsed.appliedModules);
+                                    var waitDyn = Boolean(parsed.appliedColorState && root.transitionActive);
+                                    root._waitingForDynamicColors = waitDyn;
+                                    root.reloadPresetServices(parsed.appliedModules, parsed.appliedColorState);
                                     root.presetApplied(parsed.appliedId, parsed.name || "");
-                                    root._triggerLiquidWipe();
+                                    if (!waitDyn)
+                                        root._triggerLiquidWipe();
                                 } else if (parsed.deletedIds && Array.isArray(parsed.deletedIds)) {
                                     var delSet = {};
                                     for (var di = 0; di < parsed.deletedIds.length; di++)
@@ -397,7 +413,7 @@ Item {
         onExited: {
             root.loading = false;
             root.loadPresets();
-            if (root.transitionActive && root.transitionPhase === "holding" && !wipeSettleTimer.running) {
+            if (root.transitionActive && root.transitionPhase === "holding" && !wipeSettleTimer.running && !root._waitingForDynamicColors) {
                 root._triggerLiquidWipe();
             }
         }
@@ -446,9 +462,12 @@ Item {
                             if (parsed.status === "ok") {
                                 if (parsed.appliedId) {
                                     root.activeThemeId = parsed.appliedId;
-                                    root.reloadAppearanceServices();
+                                    var waitThemeDyn = Boolean(parsed.appliedColorState && root.transitionActive);
+                                    root._waitingForDynamicColors = waitThemeDyn;
+                                    root.reloadAppearanceServices(parsed.appliedColorState);
                                     root.themeApplied(parsed.appliedId, parsed.name || "");
-                                    root._triggerLiquidWipe();
+                                    if (!waitThemeDyn)
+                                        root._triggerLiquidWipe();
                                 } else if (parsed.deletedIds && Array.isArray(parsed.deletedIds)) {
                                     var delSet = {};
                                     for (var di = 0; di < parsed.deletedIds.length; di++)
@@ -496,7 +515,7 @@ Item {
         onExited: {
             root.themesLoading = false;
             root.loadThemes();
-            if (root.transitionActive && root.transitionPhase === "holding" && !wipeSettleTimer.running) {
+            if (root.transitionActive && root.transitionPhase === "holding" && !wipeSettleTimer.running && !root._waitingForDynamicColors) {
                 root._triggerLiquidWipe();
             }
         }

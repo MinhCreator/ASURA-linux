@@ -15,6 +15,43 @@ Item {
     property bool showOnlyFavorites: false
     property string appliedWallpaperUrl: ""
     property real scrollAccumulator: 0
+    property bool externalSearchBar: false
+    readonly property string activeModeIcon: "wallpaper"
+    readonly property string placeholderText: qsTr("Search wallpapers…")
+
+    function setExternalQuery(txt) {
+        var next = String(txt || "");
+        if (searchInput && searchInput.text !== next)
+            searchInput.text = next;
+    }
+
+    function clearSearch() {
+        if (searchInput)
+            searchInput.text = "";
+    }
+
+    function handleKeyEvent(event) {
+        if (event.key === Qt.Key_Escape) {
+            MenuService.closeAll();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Left || event.key === Qt.Key_Up) {
+            carousel.decrementCurrentIndex();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Right || event.key === Qt.Key_Down) {
+            carousel.incrementCurrentIndex();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+            if (carousel && carousel.currentItem && carousel.currentItem.imageUrl)
+                carousel.applyWallpaper(carousel.currentItem.imageUrl);
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
+            root.toggleFavoritesFilter();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Control) {
+            root.favoriteCurrentItem();
+            event.accepted = true;
+        }
+    }
 
     function isFavorite(pathOrName) {
         if (!pathOrName || !Config.cfg || !Config.cfg.favoriteWallpapers)
@@ -102,7 +139,7 @@ Item {
     }
 
     function focusSearchInput() {
-        if (searchInput)
+        if (!root.externalSearchBar && searchInput)
             searchInput.forceActiveFocus();
     }
 
@@ -111,7 +148,7 @@ Item {
         interval: 16
         repeat: false
         onTriggered: {
-            if (root && searchInput)
+            if (root && !root.externalSearchBar && searchInput)
                 searchInput.forceActiveFocus();
             if (root && typeof root.scrollToCurrentWallpaper === "function")
                 root.scrollToCurrentWallpaper();
@@ -119,7 +156,7 @@ Item {
     }
 
     implicitWidth: 1050
-    implicitHeight: 395
+    implicitHeight: root.externalSearchBar ? 350 : 395
     Component.onCompleted: {
         focusAndScrollTimer.restart();
     }
@@ -148,6 +185,7 @@ Item {
     Rectangle {
         id: searchContainer
 
+        visible: !root.externalSearchBar
         anchors.top: parent.top
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.margins: {
@@ -155,7 +193,7 @@ Item {
             10;
         }
         width: 700
-        height: 45
+        height: root.externalSearchBar ? 0 : 45
         radius: Config.m3PillRadius(height)
         color: searchInput.activeFocus ? Qt.lighter(Colors.m3SurfaceContainerHigh, 1.06) : Colors.m3SurfaceContainerHigh
         opacity: wpEntrance.opacity

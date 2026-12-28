@@ -1278,9 +1278,10 @@ FloatingWindow {
     function applyTemplatesNow() {
         applyTemplatesProc.running = false;
         applyTemplatesProc.running = true;
-        if (Config.cfg && Config.cfg.theme)
+        if (Config.cfg && !Config.cfg.colorsAutoGenerate && Config.cfg.theme)
             Colors.loadPalette(Config.cfg.theme);
-
+        else
+            Colors.applyTemplates();
     }
 
     function resetDefaults() {

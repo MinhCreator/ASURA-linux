@@ -1012,13 +1012,25 @@ def apply_item(item_id, selected_modules=None, scope: str = "presets"):
         except Exception as e:
             sys.stderr.write(f"Failed to apply shortcuts settings: {e}\n")
 
+    applied_color_state = None
+    if apply_colors:
+        applied_color_state = {
+            "colorsAutoGenerate": bool(current_cfg.get("colorsAutoGenerate", True)),
+            "theme": str(current_cfg.get("theme", "") or ""),
+            "scheme": str(current_cfg.get("scheme", "tonal-spot") or "tonal-spot"),
+            "isDarkMode": bool(current_cfg.get("isDarkMode", True)),
+            "wallpaper": str(current_cfg.get("wallpaper", "") or ""),
+            "primarySlot": str(primary_slot or current_cfg.get("primarySlot", "base0D") or "base0D"),
+        }
+
     return {
         "status": "ok",
         "scope": scope,
         "appliedId": item_id,
         "name": manifest.get("name", ""),
         "appliedModules": active_modules,
-        "primarySlot": primary_slot if apply_colors else None
+        "primarySlot": primary_slot if apply_colors else None,
+        "appliedColorState": applied_color_state,
     }
 
 

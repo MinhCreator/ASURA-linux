@@ -189,9 +189,11 @@ PanelWindow {
     Rectangle {
         id: card
 
+        readonly property real searchBarSlotH: 60
+
         anchors.centerIn: parent
         width: (activeContent && activeContent.implicitWidth > 0) ? activeContent.implicitWidth : ((currentView === "wallpaper" || currentView === "presets") ? 1050 : Math.round(470 * 1.1))
-        height: (activeContent && activeContent.implicitHeight > 0) ? activeContent.implicitHeight : ((currentView === "wallpaper" || currentView === "presets") ? 395 : Math.round(420 * 1.1))
+        height: ((activeContent && activeContent.implicitHeight > 0) ? activeContent.implicitHeight : ((currentView === "wallpaper" || currentView === "presets") ? 350 : Math.round(356 * 1.1))) + searchBarSlotH
         radius: Config.m3ContainerRadius
         color: Qt.alpha(Colors.m3Surface, Config.effectiveGeneralOpacity)
         clip: true
@@ -223,16 +225,41 @@ PanelWindow {
             anchors.fill: parent
         }
 
+        LauncherSearchBar {
+            id: centerSearchBar
+
+            z: 4
+            active: root.isOpen
+            activeView: root.currentView
+            searchTarget: root.activeContent
+            width: Math.max(200, Math.min(parent.width - 24, root.currentView === "launcher" ? (parent.width - 24) : 700))
+            height: 45
+            anchors.top: parent.top
+            anchors.topMargin: 10
+            anchors.horizontalCenter: parent.horizontalCenter
+
+            onRequestClose: {
+                root.close();
+                MenuService.closeAll();
+            }
+        }
+
         Loader {
             id: launcherLoader
 
             anchors.fill: parent
+            anchors.topMargin: card.searchBarSlotH
             active: root.isOpen && root.currentView === "launcher"
             visible: active
+            onLoaded: {
+                if (root.isOpen)
+                    Qt.callLater(centerSearchBar.focusInput);
+            }
 
             sourceComponent: Component {
                 AppLauncher {
                     isOpen: root.isOpen && root.currentView === "launcher"
+                    externalSearchBar: true
                     maxVisible: 8
 
                     onRequestWallpaper: {
@@ -274,15 +301,17 @@ PanelWindow {
             id: wallpaperLoader
 
             anchors.fill: parent
+            anchors.topMargin: card.searchBarSlotH
             active: root.isOpen && root.currentView === "wallpaper"
             visible: active
             onLoaded: {
-                if (item)
-                    item.forceActiveFocus();
+                if (root.isOpen)
+                    Qt.callLater(centerSearchBar.focusInput);
             }
 
             sourceComponent: Component {
                 WallpaperSelector {
+                    externalSearchBar: true
                 }
             }
         }
@@ -291,18 +320,17 @@ PanelWindow {
             id: presetLoader
 
             anchors.fill: parent
+            anchors.topMargin: card.searchBarSlotH
             active: root.isOpen && root.currentView === "presets"
             visible: active
             onLoaded: {
-                if (item) {
-                    item.forceActiveFocus();
-                    if (typeof item.focusSearchInput === "function")
-                        item.focusSearchInput();
-                }
+                if (root.isOpen)
+                    Qt.callLater(centerSearchBar.focusInput);
             }
 
             sourceComponent: Component {
                 PresetSelector {
+                    externalSearchBar: true
                 }
             }
         }

@@ -380,6 +380,61 @@ class PresetAndThemeIsolationTestCase(unittest.TestCase):
         self.assertIn('target: "theme"', shell_src)
         self.assertIn("asura-theme-transition", rules_src)
 
+    def test_apply_theme_fixed_to_auto_returns_authoritative_color_state(self):
+        wp_path = os.path.join(self.tmp.name, "dynamic_wp.jpg")
+        with open(wp_path, "wb") as f:
+            f.write(b"\xff\xd8\xff\xe0fakejpeg")
+
+        def _write_theme(tid, cfg):
+            folder = os.path.join(pm.THEMES_DIR, tid)
+            os.makedirs(folder, exist_ok=True)
+            payload = {
+                "manifest": {
+                    "id": tid,
+                    "name": tid,
+                    "modules": ["colors", "wallpaper"],
+                    "colorsAutoGenerate": cfg["colorsAutoGenerate"],
+                    "theme": cfg["theme"],
+                    "scheme": cfg["scheme"],
+                    "isDarkMode": cfg["isDarkMode"],
+                    "wallpaper": cfg["wallpaper"],
+                },
+                "modules": ["colors", "wallpaper"],
+                "config": cfg,
+                "colors": {"primary": "#89b4fa", "primarySlot": "base0D"},
+            }
+            pm.write_json_file(os.path.join(folder, "theme.json"), payload)
+
+        _write_theme("fixed_theme", {
+            "colorsAutoGenerate": False,
+            "theme": "catppuccin-mocha",
+            "scheme": "tonal-spot",
+            "isDarkMode": True,
+            "wallpaper": wp_path,
+            "primarySlot": "base0D",
+        })
+        _write_theme("auto_theme", {
+            "colorsAutoGenerate": True,
+            "theme": "catppuccin-mocha",
+            "scheme": "vibrant",
+            "isDarkMode": True,
+            "wallpaper": wp_path,
+            "primarySlot": "base0D",
+        })
+
+        res_fixed = pm.apply_item("fixed_theme", scope="themes")
+        self.assertEqual(res_fixed["status"], "ok")
+        self.assertFalse(res_fixed["appliedColorState"]["colorsAutoGenerate"])
+        self.assertEqual(res_fixed["appliedColorState"]["theme"], "catppuccin-mocha")
+
+        res_auto = pm.apply_item("auto_theme", scope="themes")
+        self.assertEqual(res_auto["status"], "ok")
+        self.assertTrue(res_auto["appliedColorState"]["colorsAutoGenerate"])
+        self.assertEqual(res_auto["appliedColorState"]["scheme"], "vibrant")
+        self.assertEqual(res_auto["appliedColorState"]["wallpaper"], wp_path)
+        cfg_after = pm.read_json_file(self.config_file)
+        self.assertTrue(cfg_after["colorsAutoGenerate"])
+
 
 if __name__ == "__main__":
     unittest.main()

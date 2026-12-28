@@ -123,16 +123,18 @@ Item {
             // CLOCK CONFIGURATION
             ColumnLayout {
                 visible: barInspectorHost.appletType === "clock"
+                Layout.fillWidth: true
                 spacing: 8
 
-                Row {
+                Flow {
+                    Layout.fillWidth: true
                     spacing: 4
 
                     Repeater {
                         model: [
-                            { "id": "time_calendar", "label": qsTr("Time & Cal") },
+                            { "id": "time_calendar", "label": qsTr("Cal & Time") },
                             { "id": "time_only", "label": qsTr("Only Time") },
-                            { "id": "time_day", "label": qsTr("Time & Day") },
+                            { "id": "time_day", "label": qsTr("Day & Time") },
                             { "id": "time_day_month", "label": qsTr("Day & Month") },
                             { "id": "time_full", "label": qsTr("Full Date") }
                         ]
@@ -229,6 +231,52 @@ Item {
                                             }
                                         }
                                     }
+                                }
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        visible: ((Config.cfg && Config.cfg.clockFormat) ? Config.cfg.clockFormat : "time_calendar") !== "time_only"
+                        implicitWidth: clkOrderRow.implicitWidth + 14
+                        implicitHeight: 30
+                        radius: Config.m3PillRadius(implicitHeight)
+                        color: Boolean(Config.cfg && Config.cfg.clockTimeFirst)
+                            ? Colors.m3SecondaryContainer
+                            : (clkOrderMa.containsMouse ? Qt.alpha(Colors.cfg.textBright, 0.08) : Colors.m3SurfaceContainer)
+
+                        Row {
+                            id: clkOrderRow
+                            anchors.centerIn: parent
+                            spacing: 4
+
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: "swap_horiz"
+                                font.family: "Material Symbols Rounded"
+                                font.pixelSize: 14
+                                color: Boolean(Config.cfg && Config.cfg.clockTimeFirst) ? Colors.m3OnSecondaryContainer : Colors.cfg.textSecondary
+                            }
+
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: Boolean(Config.cfg && Config.cfg.clockTimeFirst) ? qsTr("Time • Date") : qsTr("Date • Time")
+                                font.family: "Google Sans"
+                                font.pixelSize: 11
+                                font.weight: Boolean(Config.cfg && Config.cfg.clockTimeFirst) ? Font.DemiBold : Font.Medium
+                                color: Boolean(Config.cfg && Config.cfg.clockTimeFirst) ? Colors.m3OnSecondaryContainer : Colors.cfg.textBright
+                            }
+                        }
+
+                        MouseArea {
+                            id: clkOrderMa
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                if (Config.cfg) {
+                                    Config.cfg.clockTimeFirst = !Boolean(Config.cfg.clockTimeFirst);
+                                    Config.save();
                                 }
                             }
                         }

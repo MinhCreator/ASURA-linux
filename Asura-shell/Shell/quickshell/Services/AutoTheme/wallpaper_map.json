@@ -200,7 +200,7 @@
     "light": "classic-light"
   },
   "equilibrium-gray-dark_02.png": {
-    "dark": "equilibrium-gray-dark",
+    "dark": "jellybeans",
     "light": "summerfruit-light"
   },
   "embers-light_01.jpg": {
@@ -208,7 +208,7 @@
     "light": "charcoal-light"
   },
   "darkviolet_01.png": {
-    "dark": "darkviolet",
+    "dark": "digital-rain",
     "light": "summerfruit-light"
   },
   "da-one-paper_01.png": {
@@ -479,7 +479,7 @@
     "dark": "dracula",
     "light": "sagelight"
   },
-  "spacex-orbit.jpg": {
+  "default_wallpaper.jpg": {
     "dark": "horizon-dark",
     "light": "swamp-light"
   },
@@ -496,7 +496,7 @@
     "light": "embers-light"
   },
   "emil_01.png": {
-    "dark": "twilight",
+    "dark": "ocean",
     "light": "brushtrees"
   },
   "nord_04.png": {
@@ -518,5 +518,53 @@
   "catppuccin-frappe_01.jpg": {
     "dark": "brushtrees-dark",
     "light": "boo-shnickle-light"
+  },
+  "ghostly-gate.jpg": {
+    "dark": "ocean",
+    "light": "shadesmear-light"
+  },
+  "Ashim DSilva.jpg": {
+    "dark": "caroline",
+    "light": "charcoal-light"
+  },
+  "Mr. Lee.jpg": {
+    "dark": "atelier-plateau",
+    "light": "ia-light"
+  },
+  "Photo by SpaceX.jpg": {
+    "dark": "sandcastle",
+    "light": "charcoal-light"
+  },
+  "selenized-dark_04.jpg": {
+    "dark": "eva",
+    "light": "nord-light"
+  },
+  "material.png": {
+    "dark": "dracula",
+    "light": "neovim-light"
+  },
+  "material-light.png": {
+    "dark": "gruber",
+    "light": "rose-pine-dawn"
+  },
+  "edge-dark_01.png": {
+    "dark": "ascendancy",
+    "light": "lichen-chartreuse-light"
+  },
+  "embers_02.png": {
+    "dark": "gruvbox-dark-soft",
+    "light": "embers-light"
+  },
+  "everforest-dark-soft_01.jpg": {
+    "dark": "eva",
+    "light": "silk-light"
+  },
+  "terracotta-dark_01.jpg": {
+    "dark": "mocha",
+    "light": "swamp-light"
+  },
+  "1004017-colorized.png": {
+    "dark": "tokyo-night-terminal-storm",
+    "light": "edge-light"
   }
 }

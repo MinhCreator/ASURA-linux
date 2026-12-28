@@ -18,27 +18,36 @@ Item {
     readonly property real iconScale: (typeof Config !== "undefined" && Config.barIconScale !== undefined) ? Config.barIconScale : 1
     readonly property string clockFormat: (Config.cfg && Config.cfg.clockFormat) ? Config.cfg.clockFormat : "time_calendar"
     readonly property bool clock24h: (Config.cfg && Config.cfg.clock24h !== undefined) ? Config.cfg.clock24h : false
+    readonly property bool clockTimeFirst: Boolean(Config.cfg && Config.cfg.clockTimeFirst)
 
     function updateTime() {
         var now = new Date();
         var timeStr = Qt.formatTime(now, root.clock24h ? "HH:mm" : "hh:mm AP");
+        var dateStr = "";
         switch (root.clockFormat) {
         case "time_only":
-            root.formattedClock = timeStr;
+            dateStr = "";
             break;
         case "time_day":
-            root.formattedClock = timeStr + " • " + Qt.formatDate(now, "ddd");
+            dateStr = Qt.formatDate(now, "ddd");
             break;
         case "time_day_month":
-            root.formattedClock = timeStr + " • " + Qt.formatDate(now, "dd MMM");
+            dateStr = Qt.formatDate(now, "dd MMM");
             break;
         case "time_full":
-            root.formattedClock = timeStr + " • " + Qt.formatDate(now, "dddd, dd MMM");
+            dateStr = Qt.formatDate(now, "dddd, dd MMM");
             break;
         case "time_calendar":
         default:
-            root.formattedClock = timeStr + " • " + Qt.formatDate(now, "ddd, dd/MM");
+            dateStr = Qt.formatDate(now, "ddd, dd/MM");
             break;
+        }
+        if (dateStr === "") {
+            root.formattedClock = timeStr;
+        } else if (root.clockTimeFirst) {
+            root.formattedClock = timeStr + " • " + dateStr;
+        } else {
+            root.formattedClock = dateStr + " • " + timeStr;
         }
 
         root.verticalTimeText = root.clock24h
@@ -158,6 +167,10 @@ Item {
         }
 
         function onClock24hChanged() {
+            root.updateTime();
+        }
+
+        function onClockTimeFirstChanged() {
             root.updateTime();
         }
 

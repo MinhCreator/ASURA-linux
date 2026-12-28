@@ -153,8 +153,8 @@ PanelWindow {
             dockMorphCloseAnim.stop();
             dockMorphOpenAnim.restart();
             Qt.callLater(function() {
-                if (dockWin.launcherOpen && dockLauncherLoader.item && typeof dockLauncherLoader.item.focusSearch === "function")
-                    dockLauncherLoader.item.focusSearch();
+                if (dockWin.launcherOpen && typeof dockSearchBar !== "undefined" && dockSearchBar)
+                    dockSearchBar.focusInput();
             });
         } else {
             if (!dockWin.dockNaturallyVisible)
@@ -517,15 +517,16 @@ PanelWindow {
             z: 1
             clip: true
 
+            readonly property real _searchBarSlotH: 60
             readonly property var _activeOverlayItem: dockWin.activeOverlayView === "wallpaper"
                 ? dockWallpaperLoader.item
                 : (dockWin.activeOverlayView === "presets" ? dockPresetsLoader.item : dockLauncherLoader.item)
             readonly property real _launcherNaturalW: (_activeOverlayItem && _activeOverlayItem.implicitWidth > 60)
                 ? _activeOverlayItem.implicitWidth
                 : ((dockWin.activeOverlayView === "wallpaper" || dockWin.activeOverlayView === "presets") ? 1050 : 517)
-            readonly property real _launcherNaturalH: (_activeOverlayItem && _activeOverlayItem.implicitHeight > 60)
+            readonly property real _launcherNaturalH: ((_activeOverlayItem && _activeOverlayItem.implicitHeight > 60)
                 ? _activeOverlayItem.implicitHeight
-                : ((dockWin.activeOverlayView === "wallpaper" || dockWin.activeOverlayView === "presets") ? 395 : 420)
+                : ((dockWin.activeOverlayView === "wallpaper" || dockWin.activeOverlayView === "presets") ? 350 : 356)) + _searchBarSlotH
             property real _liveLauncherW: _launcherNaturalW
             property real _liveLauncherH: _launcherNaturalH
 
@@ -680,6 +681,10 @@ PanelWindow {
         // Transformed Launcher content clipped smoothly inside the morphing Dock liquid silhouette
         Item {
             id: dockLauncherHost
+
+            readonly property real searchBarSlotH: dockLiquidBg._searchBarSlotH
+            readonly property bool searchAtBottom: dockWin.dockPosition === "bottom"
+
             z: 3
             visible: dockWin.launcherShowing
             enabled: dockWin.launcherOpen
@@ -695,6 +700,22 @@ PanelWindow {
                 acceptedButtons: Qt.AllButtons
             }
 
+            LauncherSearchBar {
+                id: dockSearchBar
+
+                z: 4
+                active: dockWin.launcherOpen
+                activeView: dockWin.activeOverlayView
+                searchTarget: dockLiquidBg._activeOverlayItem
+                width: Math.max(200, Math.min(parent.width - 24, dockWin.activeOverlayView === "launcher" ? (parent.width - 24) : 700))
+                height: 45
+                x: (parent.width - width) * 0.5
+                y: dockLauncherHost.searchAtBottom ? Math.max(8, parent.height - height - 10) : 10
+                opacity: Math.max(0.0, Math.min(1.0, (dockWin.launcherMorphProgress - 0.16) / 0.50))
+
+                onRequestClose: dockWin.close()
+            }
+
             Loader {
                 id: dockLauncherLoader
                 asynchronous: true
@@ -703,22 +724,23 @@ PanelWindow {
                 layer.enabled: dockWin.launcherMorphProgress > 0.004 && dockWin.launcherMorphProgress < 0.996
                 layer.smooth: true
                 width: item ? item.implicitWidth : dockLiquidBg._launcherNaturalW
-                height: item ? item.implicitHeight : dockLiquidBg._launcherNaturalH
+                height: item ? item.implicitHeight : (dockLiquidBg._launcherNaturalH - dockLauncherHost.searchBarSlotH)
                 x: (parent.width - width) * 0.5
-                y: dockWin.dockPosition === "bottom"
-                    ? (parent.height - height)
-                    : (dockWin.dockPosition === "top" ? 0 : (parent.height - height) * 0.5)
+                y: dockLauncherHost.searchAtBottom
+                    ? (parent.height - dockLauncherHost.searchBarSlotH - height)
+                    : dockLauncherHost.searchBarSlotH
                 opacity: Math.max(0.0, Math.min(1.0, (dockWin.launcherMorphProgress - 0.16) / 0.50))
 
                 onLoaded: {
-                    if (dockWin.launcherOpen && dockWin.activeOverlayView === "launcher" && item && typeof item.focusSearch === "function")
-                        Qt.callLater(item.focusSearch);
+                    if (dockWin.launcherOpen && dockWin.activeOverlayView === "launcher")
+                        Qt.callLater(dockSearchBar.focusInput);
                 }
 
                 sourceComponent: Component {
                     AppLauncher {
                         isOpen: dockWin.launcherOpen && dockWin.activeOverlayView === "launcher"
-                        searchAtBottom: dockWin.dockPosition === "bottom"
+                        externalSearchBar: true
+                        searchAtBottom: dockLauncherHost.searchAtBottom
                         onHideLauncher: dockWin.close()
                         onRequestWallpaper: {
                             MenuService.toggleWallpaperRequested(dockWin.screenName);
@@ -743,20 +765,22 @@ PanelWindow {
                 active: dockWin.launcherShowing && dockWin.activeOverlayView === "wallpaper"
                 visible: active
                 width: Math.min(dockWin.width - 32, item ? item.implicitWidth : 1050)
-                height: Math.min(dockWin.height - dockWin.barOffset - 32, item ? item.implicitHeight : 395)
+                height: Math.min(dockWin.height - dockWin.barOffset - dockLauncherHost.searchBarSlotH - 32, item ? item.implicitHeight : 350)
                 x: (parent.width - width) * 0.5
-                y: dockWin.dockPosition === "bottom"
-                    ? (parent.height - height)
-                    : (dockWin.dockPosition === "top" ? 0 : (parent.height - height) * 0.5)
+                y: dockLauncherHost.searchAtBottom
+                    ? (parent.height - dockLauncherHost.searchBarSlotH - height)
+                    : dockLauncherHost.searchBarSlotH
                 opacity: Math.max(0.0, Math.min(1.0, (dockWin.launcherMorphProgress - 0.16) / 0.50))
 
                 onLoaded: {
-                    if (dockWin.launcherOpen && item)
-                        Qt.callLater(function() { if (item) item.forceActiveFocus(); });
+                    if (dockWin.launcherOpen)
+                        Qt.callLater(dockSearchBar.focusInput);
                 }
 
                 sourceComponent: Component {
-                    WallpaperSelector {}
+                    WallpaperSelector {
+                        externalSearchBar: true
+                    }
                 }
             }
 
@@ -765,26 +789,22 @@ PanelWindow {
                 active: dockWin.launcherShowing && dockWin.activeOverlayView === "presets"
                 visible: active
                 width: Math.min(dockWin.width - 32, item ? item.implicitWidth : 1050)
-                height: Math.min(dockWin.height - dockWin.barOffset - 32, item ? item.implicitHeight : 395)
+                height: Math.min(dockWin.height - dockWin.barOffset - dockLauncherHost.searchBarSlotH - 32, item ? item.implicitHeight : 350)
                 x: (parent.width - width) * 0.5
-                y: dockWin.dockPosition === "bottom"
-                    ? (parent.height - height)
-                    : (dockWin.dockPosition === "top" ? 0 : (parent.height - height) * 0.5)
+                y: dockLauncherHost.searchAtBottom
+                    ? (parent.height - dockLauncherHost.searchBarSlotH - height)
+                    : dockLauncherHost.searchBarSlotH
                 opacity: Math.max(0.0, Math.min(1.0, (dockWin.launcherMorphProgress - 0.16) / 0.50))
 
                 onLoaded: {
-                    if (dockWin.launcherOpen && item) {
-                        Qt.callLater(function() {
-                            if (!item) return;
-                            item.forceActiveFocus();
-                            if (typeof item.focusSearchInput === "function")
-                                item.focusSearchInput();
-                        });
-                    }
+                    if (dockWin.launcherOpen)
+                        Qt.callLater(dockSearchBar.focusInput);
                 }
 
                 sourceComponent: Component {
-                    PresetSelector {}
+                    PresetSelector {
+                        externalSearchBar: true
+                    }
                 }
             }
         }
