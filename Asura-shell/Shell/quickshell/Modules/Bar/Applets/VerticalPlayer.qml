@@ -219,13 +219,8 @@ Item {
                             border.width: 1
                         }
 
-                        RotationAnimation on rotation {
-                            running: PlayerService.isPlaying && root.artUrl !== ""
-                            loops: Animation.Infinite
-                            from: 0
-                            to: 360
-                            duration: 8000
-                        }
+                        // Continuous 60 FPS album rotation disabled to avoid full-screen Bar
+                        // repaints and Hyprland re-blurs on every frame while playing audio.
 
                     }
 

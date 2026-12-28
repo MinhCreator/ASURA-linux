@@ -304,8 +304,8 @@ Singleton {
     Timer {
         id: checkTimer
 
-        interval: 1000
-        running: true
+        interval: 5000
+        running: root.activeCount > 0
         repeat: true
         onTriggered: {
             if (root.alarms.length === 0)

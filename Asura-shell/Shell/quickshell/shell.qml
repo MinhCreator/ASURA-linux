@@ -1,4 +1,7 @@
 //@ pragma UseQApplication
+//@ pragma DefaultEnv QSG_RENDER_LOOP=threaded
+//@ pragma DefaultEnv QS_DROP_EXPENSIVE_FONTS=1
+//@ pragma DefaultEnv QT_QUICK_FLICKABLE_WHEEL_DECELERATION=10000
 
 import QtQuick
 import Quickshell
@@ -674,11 +677,53 @@ ShellRoot {
         }
     }
 
+    Variants {
+        model: Quickshell.screens
+
+        UpdateOverlay {
+            required property var modelData
+
+            screen: modelData
+            isPrimaryMonitor: root._matchesTargetMonitor(UpdateService.targetMonitor, modelData)
+        }
+    }
+
+    Variants {
+        model: Quickshell.screens
+
+        ThemeTransitionOverlay {
+            required property var modelData
+            required property int index
+
+            screen: modelData
+            isPrimaryMonitor: index === 0
+        }
+    }
+
+    IpcHandler {
+        target: "theme"
+
+        function preview() {
+            PresetService.previewThemeTransition();
+        }
+    }
+
+    IpcHandler {
+        target: "updater"
+
+        function preview() {
+            UpdateService.previewUpdateScreen();
+        }
+
+        function dismiss() {
+            UpdateService.dismissOverlay();
+        }
+    }
+
     Component.onCompleted: {
         barPosition = Config.barPosition;
         dockPosition = Config.dockPosition;
         _barPositionReady = true;
-        BlurService.applyBlur(Config.cfg.blurEnabled !== false, Config.effectiveBlurStrength);
     }
 }
 

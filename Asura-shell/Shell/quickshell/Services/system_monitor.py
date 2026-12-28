@@ -3,6 +3,7 @@ import json
 import os
 import platform
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -306,23 +307,57 @@ def get_sys_info():
 
     return info
 
-def main():
-    cpu = get_cpu_info()
-    mem = get_mem_info()
-    gpu = get_gpu_info()
-    disk = get_disk_info()
-    top_p = get_top_procs()
-    sys_i = get_sys_info()
-
-    data = {
-        "cpu": cpu,
-        "mem": mem,
-        "gpu": gpu,
-        "disk": disk,
-        "top_procs": top_p,
-        "sys_info": sys_i
+def collect_snapshot():
+    return {
+        "cpu": get_cpu_info(),
+        "mem": get_mem_info(),
+        "gpu": get_gpu_info(),
+        "disk": get_disk_info(),
+        "top_procs": get_top_procs(),
+        "sys_info": get_sys_info()
     }
-    print(json.dumps(data))
+
+
+def run_daemon(interval_sec: float):
+    stop = False
+
+    def _handle_stop(_signum, _frame):
+        nonlocal stop
+        stop = True
+
+    signal.signal(signal.SIGTERM, _handle_stop)
+    signal.signal(signal.SIGINT, _handle_stop)
+
+    interval_sec = max(0.5, min(60.0, float(interval_sec)))
+    while not stop:
+        t0 = time.monotonic()
+        try:
+            payload = json.dumps(collect_snapshot(), separators=(",", ":"))
+            sys.stdout.write(payload + "\n")
+            sys.stdout.flush()
+        except (BrokenPipeError, EOFError):
+            break
+        except Exception:
+            pass
+
+        elapsed = time.monotonic() - t0
+        remaining = interval_sec - elapsed
+        if remaining > 0 and not stop:
+            time.sleep(remaining)
+
+
+def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "--daemon":
+        interval = 2.0
+        if len(sys.argv) >= 3:
+            try:
+                interval = float(sys.argv[2])
+            except ValueError:
+                interval = 2.0
+        run_daemon(interval)
+        return
+
+    print(json.dumps(collect_snapshot()))
 
 if __name__ == "__main__":
     main()

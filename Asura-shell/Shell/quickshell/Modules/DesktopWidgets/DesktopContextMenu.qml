@@ -30,9 +30,10 @@ PanelWindow {
         closeAnim.restart();
     }
 
-    // Keep layer surface mapped with a 0x0 input mask when closed so Hyprland's
-    // layersIn/layersOut popin animation NEVER fires from screen center.
-    visible: true
+    // Unmap the full-screen Overlay surface when closed so Hyprland doesn't
+    // composite/blur an idle full-screen layer. rules.lua sets no_anim = true
+    // for asura-desktop-menu-* so Hyprland's popin animation never fires.
+    visible: ctxWin.windowMapped
     color: "transparent"
     WlrLayershell.namespace: "asura-desktop-menu-" + screenName
     WlrLayershell.layer: WlrLayer.Overlay

@@ -493,7 +493,7 @@ Singleton {
     Timer {
         id: pollTimer
 
-        interval: 3500
+        interval: (root.isScanning || root.connectingSsid !== "" || root.vpnBusy) ? 3500 : 15000
         running: true
         repeat: true
 

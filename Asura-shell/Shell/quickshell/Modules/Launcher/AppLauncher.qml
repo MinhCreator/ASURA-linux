@@ -722,7 +722,7 @@ Item {
     }
 
     function focusSearch() {
-        if (!root.externalSearchBar)
+        if (root.isOpen && !root.externalSearchBar)
             searchInput.forceActiveFocus();
     }
 
@@ -1066,8 +1066,14 @@ Item {
     }
 
     Component.onCompleted: {
+        // Created already open (e.g. lazily/async-loaded inside the bar popout host):
+        // onIsOpenChanged never fires, so run the open-state setup here.
+        if (root.isOpen) {
+            syncLauncherIcons();
+            restartItemsIntro();
+        }
         Qt.callLater(function() {
-            if (!root.externalSearchBar)
+            if (root.isOpen && !root.externalSearchBar)
                 searchInput.forceActiveFocus();
         });
     }
@@ -1083,10 +1089,11 @@ Item {
             scrollOffset = 0;
             restartItemsIntro();
             Qt.callLater(function() {
-                if (!root.externalSearchBar)
+                if (root.isOpen && !root.externalSearchBar)
                     searchInput.forceActiveFocus();
             });
         } else {
+            searchInput.focus = false;
             root.commandSubMode = "";
             root.gridMode = false;
         }
@@ -1134,8 +1141,9 @@ Item {
         id: launcherEntrance
 
         active: root.isOpen && root.visible
-        duration: 300
-        startOffsetY: Math.round(12 * uiScale)
+        duration: 0
+        startOffsetY: 0
+        startScale: 1.0
     }
 
     SequentialAnimation {
@@ -1270,7 +1278,7 @@ Item {
                             boundsBehavior: Flickable.StopAtBounds
                             spacing: 0
                             width: contentWidth
-                            x: root.scrollOffset
+                            x: root.scrollOffset + 2
                             model: charModel
 
                             Behavior on x {
@@ -1362,7 +1370,7 @@ Item {
                                     text: model.char
                                     color: root.primary
                                     font.pixelSize: Math.round(15 * uiScale)
-                                    font.family: "Google Sans"
+                                    font.family: "GeistMono Nerd Font Propo"
                                 }
 
                             }
@@ -1377,7 +1385,7 @@ Item {
                             color: root.primary
                             visible: searchInput.activeFocus && root.isOpen
                             anchors.verticalCenter: parent.verticalCenter
-                            x: root.scrollOffset + (searchInput.cursorPosition * root.charSlotWidth)
+                            x: root.scrollOffset + 2 + (searchInput.cursorPosition * root.charSlotWidth)
 
                             Behavior on x {
                                 NumberAnimation {
@@ -1672,6 +1680,7 @@ Item {
                 model: root.filteredApps
                 clip: true
                 interactive: false
+                cacheBuffer: 240
 
                 Rectangle {
                     id: morphHighlight
@@ -1842,6 +1851,10 @@ Item {
                                     visible: modelData.customIcon !== true && !modelData.paletteData
                                     width: Math.round(32 * uiScale)
                                     height: Math.round(32 * uiScale)
+                                    sourceSize.width: Math.round(32 * uiScale)
+                                    sourceSize.height: Math.round(32 * uiScale)
+                                    asynchronous: true
+                                    cache: true
                                     source: modelData.icon !== "" ? IconService.resolveLauncherIcon(modelData.icon) : ""
                                     smooth: true
                                     mipmap: true
@@ -2020,6 +2033,10 @@ Item {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     width: Math.round(30 * uiScale)
                                     height: Math.round(30 * uiScale)
+                                    sourceSize.width: Math.round(30 * uiScale)
+                                    sourceSize.height: Math.round(30 * uiScale)
+                                    asynchronous: true
+                                    cache: true
                                     source: (modelData && modelData.icon) ? IconService.resolveLauncherIcon(modelData.icon) : ""
                                     smooth: true
                                     mipmap: true

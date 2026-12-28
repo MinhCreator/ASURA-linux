@@ -758,8 +758,8 @@ Singleton {
     Timer {
         id: notificationTimer
 
-        interval: 3000
-        running: true
+        interval: 15000
+        running: root.allTasks.length > 0
         repeat: true
         onTriggered: {
             if (root.allTasks.length === 0)

@@ -3,37 +3,38 @@ import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
 
-PanelWindow {
+Scope {
     id: root
 
     required property var screen
     readonly property int cornerRadius: 20
     readonly property color cornerColor: "#000000"
+    readonly property string screenName: screen ? screen.name : "default"
 
-    WlrLayershell.namespace: "asura-screen-corners-" + (screen ? screen.name : "default")
-    WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-    exclusionMode: ExclusionMode.Ignore
-    color: "transparent"
+    // Use 4 tiny corner surfaces (20x20px each) instead of one full-screen
+    // Overlay PanelWindow so we avoid allocating/compositing a full-screen
+    // ARGB swapchain on every monitor.
 
-    anchors {
-        top: true
-        bottom: true
-        left: true
-        right: true
-    }
+    PanelWindow {
+        screen: root.screen
+        WlrLayershell.namespace: "asura-screen-corners-tl-" + root.screenName
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        exclusionMode: ExclusionMode.Ignore
+        exclusiveZone: 0
+        color: "transparent"
+        implicitWidth: root.cornerRadius
+        implicitHeight: root.cornerRadius
+        mask: Region {}
 
-    Item {
-        anchors.top: parent.top
-        anchors.left: parent.left
-        width: root.cornerRadius
-        height: root.cornerRadius
+        anchors {
+            top: true
+            left: true
+        }
 
         Shape {
             anchors.fill: parent
             preferredRendererType: Shape.CurveRenderer
-            layer.enabled: true
-            layer.smooth: true
 
             ShapePath {
                 strokeWidth: 0
@@ -61,24 +62,30 @@ PanelWindow {
                     x: 0
                     y: 0
                 }
-
             }
-
         }
-
     }
 
-    Item {
-        anchors.top: parent.top
-        anchors.right: parent.right
-        width: root.cornerRadius
-        height: root.cornerRadius
+    PanelWindow {
+        screen: root.screen
+        WlrLayershell.namespace: "asura-screen-corners-tr-" + root.screenName
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        exclusionMode: ExclusionMode.Ignore
+        exclusiveZone: 0
+        color: "transparent"
+        implicitWidth: root.cornerRadius
+        implicitHeight: root.cornerRadius
+        mask: Region {}
+
+        anchors {
+            top: true
+            right: true
+        }
 
         Shape {
             anchors.fill: parent
             preferredRendererType: Shape.CurveRenderer
-            layer.enabled: true
-            layer.smooth: true
 
             ShapePath {
                 strokeWidth: 0
@@ -106,24 +113,30 @@ PanelWindow {
                     x: root.cornerRadius
                     y: 0
                 }
-
             }
-
         }
-
     }
 
-    Item {
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        width: root.cornerRadius
-        height: root.cornerRadius
+    PanelWindow {
+        screen: root.screen
+        WlrLayershell.namespace: "asura-screen-corners-bl-" + root.screenName
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        exclusionMode: ExclusionMode.Ignore
+        exclusiveZone: 0
+        color: "transparent"
+        implicitWidth: root.cornerRadius
+        implicitHeight: root.cornerRadius
+        mask: Region {}
+
+        anchors {
+            bottom: true
+            left: true
+        }
 
         Shape {
             anchors.fill: parent
             preferredRendererType: Shape.CurveRenderer
-            layer.enabled: true
-            layer.smooth: true
 
             ShapePath {
                 strokeWidth: 0
@@ -151,24 +164,30 @@ PanelWindow {
                     x: 0
                     y: root.cornerRadius
                 }
-
             }
-
         }
-
     }
 
-    Item {
-        anchors.bottom: parent.bottom
-        anchors.right: parent.right
-        width: root.cornerRadius
-        height: root.cornerRadius
+    PanelWindow {
+        screen: root.screen
+        WlrLayershell.namespace: "asura-screen-corners-br-" + root.screenName
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        exclusionMode: ExclusionMode.Ignore
+        exclusiveZone: 0
+        color: "transparent"
+        implicitWidth: root.cornerRadius
+        implicitHeight: root.cornerRadius
+        mask: Region {}
+
+        anchors {
+            bottom: true
+            right: true
+        }
 
         Shape {
             anchors.fill: parent
             preferredRendererType: Shape.CurveRenderer
-            layer.enabled: true
-            layer.smooth: true
 
             ShapePath {
                 strokeWidth: 0
@@ -196,15 +215,7 @@ PanelWindow {
                     x: root.cornerRadius
                     y: root.cornerRadius
                 }
-
             }
-
         }
-
     }
-
-    // Empty input mask guarantees zero pointer interception across the entire surface
-    mask: Region {
-    }
-
 }

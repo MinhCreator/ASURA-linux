@@ -41,7 +41,7 @@ Item {
     property string pendingControlPanelTab: "dashboard"
     property bool hoverMenusEnabled: false
     property bool externalLauncherSearch: false
-    readonly property var launcherItem: slotLauncher.item
+    readonly property var launcherItem: slotLauncher.loader.item
 
     // Theme colors forwarded to ControlPanel
     property color primary: Colors.cfg.primary
@@ -254,7 +254,9 @@ Item {
             _heldH = liveH;
             _heldAlong = liveAlong;
             Qt.callLater(focusActiveMenu);
+            focusRetryTimer.restart();
         } else {
+            focusRetryTimer.stop();
             // Latch final resting geometry for monotonic close melt
             _heldW = liveW;
             _heldH = liveH;
@@ -267,7 +269,15 @@ Item {
         if (isOpen) {
             _lastMenu = activeMenuName;
             Qt.callLater(focusActiveMenu);
+            focusRetryTimer.restart();
         }
+    }
+
+    Timer {
+        id: focusRetryTimer
+        interval: 50
+        repeat: false
+        onTriggered: root.focusActiveMenu()
     }
 
     onLiveWChanged: if (isOpen) _heldW = liveW
@@ -281,8 +291,14 @@ Item {
             return;
         if (activeMenuName === "launcher" || activeMenuName === "wallpaper" || activeMenuName === "presets") {
             var ldr = _slotLoaderFor(activeMenuName);
-            if (ldr && ldr.item)
-                ldr.item.forceActiveFocus();
+            if (ldr && ldr.item) {
+                if (typeof ldr.item.focusSearch === "function")
+                    ldr.item.focusSearch();
+                else if (typeof ldr.item.focusSearchInput === "function")
+                    ldr.item.focusSearchInput();
+                else
+                    ldr.item.forceActiveFocus();
+            }
         }
     }
 
@@ -444,6 +460,9 @@ Item {
 
             width: root._bodyOpenW
             height: root._bodyOpenH
+            // Snapshot content to a single GPU texture ONLY during open/close motion; disabled at rest for crisp text
+            layer.enabled: root.prog > 0.004 && root.prog < 0.996
+            layer.smooth: true
 
             readonly property real _pSpring: root.prog <= 1.0
                 ? Math.max(0.0, root.prog)
@@ -505,16 +524,19 @@ Item {
                 Loader {
                     id: slotLoader
 
+                    asynchronous: true
                     width: item && item.implicitWidth > 0 ? Math.min(root._maxOpenW, item.implicitWidth) : root.fallbackMenuWidth(slot.menuId)
                     height: item && item.implicitHeight > 0 ? Math.min(root._maxOpenH, item.implicitHeight) : root.fallbackMenuHeight(slot.menuId)
-                    active: root.acceptsMenu(slot.menuId) && ((slot.persistent && slot._everLoaded) || slot.selected || slot.opacity > 0.005)
+                    active: root.acceptsMenu(slot.menuId) && ((slot.persistent && slot._everLoaded) || slot.selected || slot.isClosingSelf || slot.opacity > 0.005)
                     visible: slot.visible
 
                     onLoaded: {
                         if (slot.persistent)
                             Qt.callLater(function() { slot._everLoaded = true; });
-                        if (slot.selected && (slot.menuId === "launcher" || slot.menuId === "wallpaper" || slot.menuId === "presets") && item)
-                            item.forceActiveFocus();
+                        if (slot.selected && (slot.menuId === "launcher" || slot.menuId === "wallpaper" || slot.menuId === "presets") && item) {
+                            Qt.callLater(root.focusActiveMenu);
+                            focusRetryTimer.restart();
+                        }
                     }
                 }
             }
