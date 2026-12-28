@@ -178,7 +178,7 @@ Singleton {
 
     Timer {
         id: pollTimer
-        interval: 1500
+        interval: 15000
         repeat: true
         running: true
         onTriggered: root.refresh()

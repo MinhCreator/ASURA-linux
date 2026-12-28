@@ -62,8 +62,74 @@ Item {
     signal dataUpdated()
 
     function refresh() {
-        if (!monitorProc.running) {
-            monitorProc.running = true;
+        if (root.shouldRun) {
+            if (!monitorProc.running) {
+                monitorProc.running = true;
+            }
+        } else if (!oneShotProc.running) {
+            oneShotProc.running = true;
+        }
+    }
+
+    function _applyPayload(rawText) {
+        if (!rawText || rawText.trim() === "") return;
+        try {
+            var data = JSON.parse(rawText.trim());
+            if (data.cpu) {
+                root.cpuPercent = data.cpu.percent || 0.0;
+                root.cpuTemp = data.cpu.temp || 0;
+                root.cpuModel = data.cpu.model || "CPU";
+                root.cpuCores = data.cpu.cores || 1;
+
+                var ch = root.cpuHistory.slice(1);
+                ch.push(root.cpuPercent);
+                root.cpuHistory = ch;
+            }
+            if (data.mem) {
+                root.memPercent = data.mem.percent || 0.0;
+                root.memUsedGb = data.mem.used_gb || 0.0;
+                root.memTotalGb = data.mem.total_gb || 0.0;
+                root.swapPercent = data.mem.swap_percent || 0.0;
+
+                var rh = root.ramHistory.slice(1);
+                rh.push(root.memPercent);
+                root.ramHistory = rh;
+            }
+            if (data.gpu) {
+                root.gpuAvailable = data.gpu.available || false;
+                root.gpuName = data.gpu.name || "GPU";
+                root.gpuPercent = data.gpu.percent || 0.0;
+                root.gpuTemp = data.gpu.temp || 0;
+                root.gpuUsedGb = data.gpu.used_gb || 0.0;
+                root.gpuTotalGb = data.gpu.total_gb || 0.0;
+
+                var gh = root.gpuHistory.slice(1);
+                gh.push(root.gpuPercent);
+                root.gpuHistory = gh;
+            }
+            if (data.disk) {
+                root.diskPercent = data.disk.percent || 0.0;
+                root.diskUsedGb = data.disk.used_gb || 0.0;
+                root.diskTotalGb = data.disk.total_gb || 0.0;
+                root.diskFreeGb = data.disk.free_gb || 0.0;
+            }
+            if (data.top_procs) {
+                root.topProcs = data.top_procs;
+            }
+            if (data.sys_info) {
+                root.distroName = data.sys_info.distro || "Linux";
+                root.distroLogo = data.sys_info.logo || "linux";
+                root.kernelVersion = data.sys_info.kernel || "";
+                root.arch = data.sys_info.arch || "";
+                root.hostName = data.sys_info.hostname || "";
+                root.wmVersion = data.sys_info.wm || "";
+                root.packageCount = data.sys_info.packages || "";
+                root.userShell = data.sys_info.shell || "";
+                root.uptimeStr = data.sys_info.uptime || "";
+            }
+            root.dataUpdated();
+        } catch (e) {
+            console.warn("SystemMonitorService parse error:", e);
         }
     }
 
@@ -75,97 +141,46 @@ Item {
     }
 
     Timer {
-        id: pollTimer
-        interval: root.active ? 1500 : 2000
-        repeat: true
-        running: root.shouldRun
-        triggeredOnStart: true
+        id: restartBackoffTimer
+        interval: 2500
+        repeat: false
         onTriggered: {
-            if (!monitorProc.running) {
+            if (root.shouldRun && !monitorProc.running) {
                 monitorProc.running = true;
             }
         }
     }
 
-    onShouldRunChanged: {
-        if (shouldRun) {
-            if (!monitorProc.running) monitorProc.running = true;
-        } else {
-            monitorProc.running = false;
+    Process {
+        id: monitorProc
+        command: ["python3", "-u", root.scriptPath, "--daemon", "2.0"]
+        running: root.shouldRun
+        onExited: {
+            if (root.shouldRun) {
+                restartBackoffTimer.restart();
+            }
+        }
+
+        stdout: SplitParser {
+            splitMarker: "\n"
+            onRead: data => root._applyPayload(data)
         }
     }
 
     Process {
-        id: monitorProc
+        id: oneShotProc
         command: ["python3", root.scriptPath]
         running: false
 
         stdout: StdioCollector {
-            onStreamFinished: {
-                if (!text || text.trim() === "") return;
-                try {
-                    var data = JSON.parse(text.trim());
-                    if (data.cpu) {
-                        root.cpuPercent = data.cpu.percent || 0.0;
-                        root.cpuTemp = data.cpu.temp || 0;
-                        root.cpuModel = data.cpu.model || "CPU";
-                        root.cpuCores = data.cpu.cores || 1;
-
-                        var ch = root.cpuHistory.slice(1);
-                        ch.push(root.cpuPercent);
-                        root.cpuHistory = ch;
-                    }
-                    if (data.mem) {
-                        root.memPercent = data.mem.percent || 0.0;
-                        root.memUsedGb = data.mem.used_gb || 0.0;
-                        root.memTotalGb = data.mem.total_gb || 0.0;
-                        root.swapPercent = data.mem.swap_percent || 0.0;
-
-                        var rh = root.ramHistory.slice(1);
-                        rh.push(root.memPercent);
-                        root.ramHistory = rh;
-                    }
-                    if (data.gpu) {
-                        root.gpuAvailable = data.gpu.available || false;
-                        root.gpuName = data.gpu.name || "GPU";
-                        root.gpuPercent = data.gpu.percent || 0.0;
-                        root.gpuTemp = data.gpu.temp || 0;
-                        root.gpuUsedGb = data.gpu.used_gb || 0.0;
-                        root.gpuTotalGb = data.gpu.total_gb || 0.0;
-
-                        var gh = root.gpuHistory.slice(1);
-                        gh.push(root.gpuPercent);
-                        root.gpuHistory = gh;
-                    }
-                    if (data.disk) {
-                        root.diskPercent = data.disk.percent || 0.0;
-                        root.diskUsedGb = data.disk.used_gb || 0.0;
-                        root.diskTotalGb = data.disk.total_gb || 0.0;
-                        root.diskFreeGb = data.disk.free_gb || 0.0;
-                    }
-                    if (data.top_procs) {
-                        root.topProcs = data.top_procs;
-                    }
-                    if (data.sys_info) {
-                        root.distroName = data.sys_info.distro || "Linux";
-                        root.distroLogo = data.sys_info.logo || "linux";
-                        root.kernelVersion = data.sys_info.kernel || "";
-                        root.arch = data.sys_info.arch || "";
-                        root.hostName = data.sys_info.hostname || "";
-                        root.wmVersion = data.sys_info.wm || "";
-                        root.packageCount = data.sys_info.packages || "";
-                        root.userShell = data.sys_info.shell || "";
-                        root.uptimeStr = data.sys_info.uptime || "";
-                    }
-                    root.dataUpdated();
-                } catch (e) {
-                    console.warn("SystemMonitorService parse error:", e);
-                }
-            }
+            onStreamFinished: root._applyPayload(this.text)
         }
     }
 
     Component.onDestruction: {
+        restartBackoffTimer.stop();
         monitorProc.running = false;
+        monitorProc.kill();
+        oneShotProc.running = false;
     }
 }

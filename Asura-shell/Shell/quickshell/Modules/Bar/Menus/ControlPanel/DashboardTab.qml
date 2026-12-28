@@ -626,7 +626,7 @@ RowLayout {
                             to: 360
                             duration: 8000
                             loops: Animation.Infinite
-                            running: root.isPlaying
+                            running: root.isPlaying && root.visible && root.tabActive
                         }
 
                     }

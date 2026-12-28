@@ -2,6 +2,7 @@ local scheme = require("scheme.current")
 
 hl.config({
     misc = {
+        vfr = true,
         vrr = 0,
         animate_manual_resizes       = false,
         animate_mouse_windowdragging = false,
@@ -22,6 +23,10 @@ hl.config({
         swallow_regex = "^(kitty|foot|alacritty|wezterm|st|footprint)$",
 
         background_color             = "rgb(" .. scheme.surfaceContainer .. ")",
+    },
+
+    render = {
+        direct_scanout = 1,
     },
 
     debug = {

@@ -11,6 +11,7 @@ Item {
     property var widgetOptions: ({})
     property real widgetScale: 1.0
     property bool previewMode: false
+    property bool paused: false
 
     readonly property var resolvedConfig: SysMonConfig.normalizeSysMonOptions(widgetOptions)
     readonly property string sysStyle: resolvedConfig.style
@@ -768,14 +769,21 @@ Item {
         readonly property bool hasCardBg: sysRoot.resolvedConfig.showBackground
         property string expandedId: ""
 
-        // Slow, calm ambient wave phase (runs only when hovered or in active use)
+        HoverHandler {
+            id: matSysHover
+            enabled: matSysView.visible && matSysView.interactive && !sysRoot.paused
+        }
+
+        // Slow, calm ambient wave phase (runs ONLY when hovered or expanded, and paused when occluded)
         property real ambientPhase: 0.7
-        NumberAnimation on ambientPhase {
-            from: 0
-            to: Math.PI * 2
-            duration: 4200
-            loops: Animation.Infinite
-            running: matSysView.visible && !sysRoot.previewMode && matSysView.interactive
+        Timer {
+            interval: 40
+            repeat: true
+            running: matSysView.visible && !sysRoot.previewMode && !sysRoot.paused && matSysView.interactive
+                && (matSysHover.hovered || matSysView.expandedId !== "")
+            onTriggered: {
+                matSysView.ambientPhase = (matSysView.ambientPhase + 0.06) % (Math.PI * 2);
+            }
         }
 
         function isCritical(id) {
@@ -913,9 +921,15 @@ Item {
 
                         property string shapeKind: matShapeTile.modelData
                         property real ratioVal: matShapeTile.exactRatio
-                        Behavior on ratioVal { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
+                        Behavior on ratioVal {
+                            enabled: matSysView.visible && !sysRoot.paused
+                            NumberAnimation { duration: 300; easing.type: Easing.OutCubic }
+                        }
                         property real morph: (matShapeTile.isActive || matShapeTile.isCrit) ? 1.0 : 0.0
-                        Behavior on morph { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
+                        Behavior on morph {
+                            enabled: matSysView.visible && !sysRoot.paused
+                            NumberAnimation { duration: 240; easing.type: Easing.OutCubic }
+                        }
                         property real ph: matSysView.ambientPhase
                         property bool hovered: matTileMa.containsMouse
                         property bool hasCardBg: matSysView.hasCardBg
@@ -923,17 +937,30 @@ Item {
                         property color fillCol: matShapeTile.fillC
                         property color rimCol: matShapeTile.rimC
 
-                        onRatioValChanged: requestPaint()
-                        onMorphChanged: requestPaint()
-                        onPhChanged: requestPaint()
-                        onHoveredChanged: requestPaint()
-                        onHasCardBgChanged: requestPaint()
-                        onBgColChanged: requestPaint()
-                        onFillColChanged: requestPaint()
-                        onRimColChanged: requestPaint()
-                        onShapeKindChanged: requestPaint()
-                        onWidthChanged: requestPaint()
-                        onHeightChanged: requestPaint()
+                        function _safePaint() {
+                            if (matSysView.visible && !sysRoot.paused)
+                                requestPaint();
+                        }
+
+                        onRatioValChanged: _safePaint()
+                        onMorphChanged: _safePaint()
+                        onPhChanged: _safePaint()
+                        onHoveredChanged: _safePaint()
+                        onHasCardBgChanged: _safePaint()
+                        onBgColChanged: _safePaint()
+                        onFillColChanged: _safePaint()
+                        onRimColChanged: _safePaint()
+                        onShapeKindChanged: _safePaint()
+                        onWidthChanged: _safePaint()
+                        onHeightChanged: _safePaint()
+
+                        Connections {
+                            target: sysRoot
+                            function onPausedChanged() {
+                                if (!sysRoot.paused && matSysView.visible)
+                                    matShapeCanvas.requestPaint();
+                            }
+                        }
 
                         function _traceSilhouette(ctx, x0, y0, w, h, kind, morphAmt) {
                             ctx.beginPath();

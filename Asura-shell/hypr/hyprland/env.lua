@@ -21,4 +21,8 @@ hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 
 -- Others
 hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
-hl.env("PATH", (os.getenv("HOME") or "") .. "/.local/bin:" .. (os.getenv("PATH") or ""))
+local local_bin = (os.getenv("HOME") or "") .. "/.local/bin"
+local current_path = os.getenv("PATH") or ""
+if not (":" .. current_path .. ":"):find(":" .. local_bin .. ":", 1, true) then
+    hl.env("PATH", local_bin .. (current_path ~= "" and (":" .. current_path) or ""))
+end

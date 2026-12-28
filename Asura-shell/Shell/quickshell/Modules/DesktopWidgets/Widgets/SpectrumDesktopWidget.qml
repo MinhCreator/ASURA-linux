@@ -13,6 +13,7 @@ Item {
     property var widgetOptions: ({})
     property real widgetScale: 1.0
     property bool previewMode: false
+    property bool paused: false
 
     readonly property var resolvedConfig: SpectrumConfig.normalizeSpectrumOptions(widgetOptions)
     readonly property string specStyle: resolvedConfig.style
@@ -148,12 +149,23 @@ Item {
         specCanvas.requestPaint();
     }
 
-    Component.onCompleted: {
-        _ensureArrays(bandCount);
-        if (!previewMode) {
+    function _syncCavaRegistration() {
+        var want = !previewMode && !paused && visible;
+        if (want && !_registeredConsumer) {
             CavaService.registerConsumer();
             _registeredConsumer = true;
+        } else if (!want && _registeredConsumer) {
+            CavaService.unregisterConsumer();
+            _registeredConsumer = false;
         }
+    }
+
+    onPausedChanged: _syncCavaRegistration()
+    onVisibleChanged: _syncCavaRegistration()
+
+    Component.onCompleted: {
+        _ensureArrays(bandCount);
+        _syncCavaRegistration();
         Qt.callLater(function() { specCanvas.requestPaint(); });
     }
 
@@ -181,12 +193,12 @@ Item {
     on_PriColChanged: specCanvas.requestPaint()
     on_TxtColChanged: specCanvas.requestPaint()
 
-    // 60 FPS reactive frame loop (automatically paused when idle or in static tray preview)
+    // 30 FPS reactive frame loop (automatically paused when idle, occluded, or in static tray preview)
     Timer {
-        interval: 16
-        running: !specRoot.previewMode && specRoot.visible && (specRoot.audioActive || specRoot.demoActive || specRoot.maxEnergy > 0.004)
+        interval: 33
+        running: !specRoot.previewMode && !specRoot.paused && specRoot.visible && (specRoot.audioActive || specRoot.demoActive || specRoot.maxEnergy > 0.004)
         repeat: true
-        onTriggered: specRoot._stepFrame(0.016)
+        onTriggered: specRoot._stepFrame(0.033)
     }
 
     Canvas {

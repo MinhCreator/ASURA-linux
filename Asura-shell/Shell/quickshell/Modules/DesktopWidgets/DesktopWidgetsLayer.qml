@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Asura
 import qs.Services
@@ -13,6 +14,36 @@ PanelWindow {
         || (DesktopWidgetService.diyMonitorName === screenName)
     readonly property real editProgress: isEditMonitor ? DesktopWidgetService.editProgress : 0.0
     readonly property bool isEditingHere: isEditMonitor && DesktopWidgetService.diyModeActive
+
+    // True when a tiled or fullscreen window covers the desktop on this monitor,
+    // allowing widgets on WlrLayer.Bottom to pause animations/Canvas repaints (0% GPU).
+    readonly property bool desktopOccluded: {
+        if (isEditingHere || editProgress > 0.001)
+            return false;
+        var mons = (Hyprland.monitors && Hyprland.monitors.values) ? Hyprland.monitors.values : [];
+        var mon = null;
+        for (var i = 0; i < mons.length; i++) {
+            if (mons[i] && mons[i].name === screenName) {
+                mon = mons[i];
+                break;
+            }
+        }
+        var ws = mon ? mon.activeWorkspace : null;
+        if (!ws || !ws.toplevels || !ws.toplevels.values)
+            return false;
+        var tls = ws.toplevels.values;
+        for (var j = 0; j < tls.length; j++) {
+            var tl = tls[j];
+            if (!tl)
+                continue;
+            var ipc = tl.lastIpcObject;
+            if (!ipc)
+                return true;
+            if (!ipc.floating || ipc.fullscreen)
+                return true;
+        }
+        return false;
+    }
 
     readonly property real monW: width > 0 ? width : (screen ? screen.width : 1920)
     readonly property real monH: height > 0 ? height : (screen ? screen.height : 1080)
@@ -337,6 +368,7 @@ PanelWindow {
                         canvasHeight: layerWin.monH
                         canvasContainer: desktopCanvas
                         editable: layerWin.isEditingHere
+                        paused: layerWin.desktopOccluded
                         selected: layerWin.isEditingHere && DesktopWidgetService.selectedWidgetId === modelData
                         uiCompensation: 1.0 / Math.max(0.45, layerWin.editTransform.scale)
                         layoutMetrics: DesktopWidgetService.layoutMetricsFor(layerWin.screenName)

@@ -13,6 +13,7 @@ Item {
     property var widgetOptions: ({})
     property real widgetScale: 1.0
     property bool previewMode: false
+    property bool paused: false
 
     readonly property var resolvedConfig: MediaConfig.normalizeMediaOptions(widgetOptions)
     readonly property string mediaStyle: resolvedConfig.style
@@ -182,9 +183,14 @@ Item {
     onPlayerChanged: _syncPosition()
     Component.onCompleted: _syncPosition()
 
+    onPausedChanged: {
+        if (!paused)
+            _syncPosition();
+    }
+
     Timer {
         interval: 800
-        running: !mediaRoot.previewMode && mediaRoot.visible && mediaRoot.isPlaying
+        running: !mediaRoot.previewMode && !mediaRoot.paused && mediaRoot.visible && mediaRoot.isPlaying
         repeat: true
         onTriggered: {
             if (mediaRoot.player) {
@@ -557,7 +563,7 @@ Item {
                     to: 360
                     duration: 8500
                     loops: Animation.Infinite
-                    running: (mediaRoot && mediaRoot.visible && mediaRoot.isPlaying && !mediaRoot.previewMode) ? true : false
+                    running: (mediaRoot && mediaRoot.visible && spinGroup.visible && !mediaRoot.paused && mediaRoot.isPlaying && !mediaRoot.previewMode) ? true : false
                 }
 
                 Canvas {
@@ -816,24 +822,23 @@ Item {
             Behavior on currentAmp { NumberAnimation { duration: 420; easing.type: Easing.OutCubic } }
 
             property real wavePhase: 0.75
-            NumberAnimation {
-                target: waveTrack
-                property: "wavePhase"
-                running: !mediaRoot.previewMode && mediaRoot.visible && (mediaRoot.isPlaying || waveTrack.currentAmp > 0.05)
-                loops: Animation.Infinite
-                from: 0
-                to: Math.PI * 2
-                duration: 1400
-                easing.type: Easing.Linear
+            Timer {
+                interval: 40
+                repeat: true
+                running: !mediaRoot.previewMode && !mediaRoot.paused && mediaRoot.visible && wavyRoot.visible
+                    && (mediaRoot.isPlaying || waveTrack.currentAmp > 0.05)
+                onTriggered: {
+                    waveTrack.wavePhase = (waveTrack.wavePhase + 0.18) % (Math.PI * 2);
+                }
             }
 
             property real dragFrac: 0
             readonly property bool isDragging: waveMa.pressed
             readonly property real effFrac: isDragging ? dragFrac : mediaRoot.progressRatio
 
-            onWavePhaseChanged: wavyCanvas.requestPaint()
-            onCurrentAmpChanged: wavyCanvas.requestPaint()
-            onEffFracChanged: wavyCanvas.requestPaint()
+            onWavePhaseChanged: if (wavyRoot.visible && !mediaRoot.paused) wavyCanvas.requestPaint()
+            onCurrentAmpChanged: if (wavyRoot.visible && !mediaRoot.paused) wavyCanvas.requestPaint()
+            onEffFracChanged: if (wavyRoot.visible && !mediaRoot.paused) wavyCanvas.requestPaint()
 
             Canvas {
                 id: wavyCanvas

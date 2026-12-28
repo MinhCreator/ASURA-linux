@@ -11,6 +11,7 @@ Item {
     required property real canvasHeight
     property var canvasContainer: parent
     property bool editable: false
+    property bool paused: false
     property bool selected: false
     property real uiCompensation: 1.0
     property var layoutMetrics: ({})
@@ -340,6 +341,8 @@ Item {
                 item.widgetMode = Qt.binding(function() { return itemRoot.widgetMode; });
                 item.widgetOptions = Qt.binding(function() { return itemRoot.widgetOptions; });
                 item.widgetScale = Qt.binding(function() { return widgetLoader.layoutScale; });
+                if (item.hasOwnProperty("paused"))
+                    item.paused = Qt.binding(function() { return itemRoot.paused; });
             }
         }
     }

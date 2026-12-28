@@ -58,13 +58,6 @@ Singleton {
         return p.replace(/^file:\/\//, "").replace(/^file:/, "");
     }
 
-    readonly property string previewScriptPath: {
-        var p = (typeof Quickshell.shellPath === "function")
-            ? Quickshell.shellPath("Services/window_preview_helper.py").toString()
-            : (Quickshell.env("HOME") + "/.local/share/asura/Shell/quickshell/Services/window_preview_helper.py");
-        return p.replace(/^file:\/\//, "").replace(/^file:/, "");
-    }
-
     function updateFromClassAndTitle(klass, title) {
         if (!klass && !title) {
             root.activeClass = "";
@@ -117,12 +110,6 @@ Singleton {
         }
     }
 
-    Process {
-        id: previewDaemonProc
-        command: ["python3", root.previewScriptPath, "daemon"]
-        running: true
-    }
-
     Component.onCompleted: {
         activeWinProc.running = true;
     }
@@ -130,7 +117,5 @@ Singleton {
     Component.onDestruction: {
         hyprEventsProc.running = false;
         hyprEventsProc.kill();
-        previewDaemonProc.running = false;
-        previewDaemonProc.kill();
     }
 }

@@ -11,6 +11,7 @@ Item {
     property var widgetOptions: ({})
     property real widgetScale: 1.0
     property bool previewMode: false
+    property bool paused: false
 
     readonly property var resolvedConfig: BatteryConfig.normalizeBatteryOptions(widgetOptions)
     readonly property string batStyle: resolvedConfig.style
@@ -115,14 +116,22 @@ Item {
         return list;
     }
 
-    // Continuous smooth wave phase when charging (used by Liquid & Material styles)
+    HoverHandler {
+        id: batRootHover
+        enabled: batRoot.interactive && !batRoot.paused
+    }
+
+    // Throttled wave phase when charging & hovered (20 FPS instead of 60 FPS 24/7)
     property real wavePhase: 0.6
-    NumberAnimation on wavePhase {
-        from: 0
-        to: Math.PI * 2
-        duration: 2400
-        loops: Animation.Infinite
-        running: !batRoot.previewMode && batRoot.visible && batRoot.isCharging && (batRoot.batStyle === "liquid" || batRoot.batStyle === "material")
+    Timer {
+        interval: 50
+        repeat: true
+        running: !batRoot.previewMode && !batRoot.paused && batRoot.visible && batRoot.isCharging
+            && (batRoot.batStyle === "liquid" || batRoot.batStyle === "material")
+            && batRootHover.hovered
+        onTriggered: {
+            batRoot.wavePhase = (batRoot.wavePhase + 0.13) % (Math.PI * 2);
+        }
     }
 
     // Reusable clickable Power Profile pill
@@ -249,14 +258,14 @@ Item {
                     property bool vert: batRoot.isVertical
                     property color acc: batRoot.hostSemanticAccent
                     property color fg: batRoot.inkPrimary
-                    onPctChanged: requestPaint()
-                    onPhChanged: requestPaint()
-                    onChgChanged: requestPaint()
-                    onVertChanged: requestPaint()
-                    onAccChanged: requestPaint()
-                    onFgChanged: requestPaint()
-                    onWidthChanged: requestPaint()
-                    onHeightChanged: requestPaint()
+                    onPctChanged: if (visible) requestPaint()
+                    onPhChanged: if (visible && !batRoot.paused) requestPaint()
+                    onChgChanged: if (visible) requestPaint()
+                    onVertChanged: if (visible) requestPaint()
+                    onAccChanged: if (visible) requestPaint()
+                    onFgChanged: if (visible) requestPaint()
+                    onWidthChanged: if (visible) requestPaint()
+                    onHeightChanged: if (visible) requestPaint()
 
                     function _roundRectPath(ctx, x, y, w, h, r) {
                         var rr = Math.min(r, Math.min(w, h) * 0.5);
@@ -1002,21 +1011,24 @@ Item {
                     renderTarget: Canvas.Image
 
                     property real pctVal: batRoot.hasHostBattery ? batRoot.hostPercent : 100
-                    Behavior on pctVal { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
+                    Behavior on pctVal {
+                        enabled: visible && !batRoot.paused
+                        NumberAnimation { duration: 350; easing.type: Easing.OutCubic }
+                    }
                     property real ph: batRoot.wavePhase
                     property bool chg: batRoot.isCharging
                     property color bgCol: matBatView.cookieBgCol
                     property color fillCol: matBatView.cookieFillCol
                     property color rimCol: matBatView.crestBgCol
 
-                    onPctValChanged: requestPaint()
-                    onPhChanged: requestPaint()
-                    onChgChanged: requestPaint()
-                    onBgColChanged: requestPaint()
-                    onFillColChanged: requestPaint()
-                    onRimColChanged: requestPaint()
-                    onWidthChanged: requestPaint()
-                    onHeightChanged: requestPaint()
+                    onPctValChanged: if (visible) requestPaint()
+                    onPhChanged: if (visible && !batRoot.paused) requestPaint()
+                    onChgChanged: if (visible) requestPaint()
+                    onBgColChanged: if (visible) requestPaint()
+                    onFillColChanged: if (visible) requestPaint()
+                    onRimColChanged: if (visible) requestPaint()
+                    onWidthChanged: if (visible) requestPaint()
+                    onHeightChanged: if (visible) requestPaint()
 
                     function _traceBlossom(ctx, w, h, pad) {
                         var cx = w * 0.5, cy = h * 0.5;

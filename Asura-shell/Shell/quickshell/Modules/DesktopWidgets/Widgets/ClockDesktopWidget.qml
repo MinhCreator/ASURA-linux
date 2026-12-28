@@ -12,6 +12,7 @@ Item {
     property var widgetOptions: ({})
     property real widgetScale: 1.0
     property bool previewMode: false
+    property bool paused: false
 
     readonly property var resolvedConfig: ClockConfig.normalizeClockOptions(
         widgetOptions,
@@ -139,9 +140,14 @@ Item {
     onInkAccentChanged: _repaintActiveCanvas()
     Component.onCompleted: _refreshClock()
 
+    onPausedChanged: {
+        if (!paused)
+            _refreshClock();
+    }
+
     Timer {
         interval: clockRoot.previewMode ? 15000 : 1000
-        running: (clockRoot && clockRoot.visible) ? true : false
+        running: (clockRoot && clockRoot.visible && !clockRoot.paused) ? true : false
         repeat: true
         triggeredOnStart: true
         onTriggered: clockRoot._refreshClock()
@@ -390,7 +396,7 @@ Item {
                     onWidthChanged: requestPaint()
                     onHeightChanged: requestPaint()
 
-                    layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
+                    layer.enabled: materialCanvas.visible && GraphicsInfo.api !== GraphicsInfo.Software
                     layer.smooth: true
                     layer.effect: MultiEffect {
                         shadowEnabled: true
@@ -1111,7 +1117,7 @@ Item {
                     onWidthChanged: requestPaint()
                     onHeightChanged: requestPaint()
 
-                    layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
+                    layer.enabled: blossomCanvas.visible && GraphicsInfo.api !== GraphicsInfo.Software
                     layer.smooth: true
                     layer.effect: MultiEffect {
                         shadowEnabled: true

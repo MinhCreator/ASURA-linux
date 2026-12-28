@@ -724,7 +724,6 @@ ShellRoot {
         barPosition = Config.barPosition;
         dockPosition = Config.dockPosition;
         _barPositionReady = true;
-        BlurService.applyBlur(Config.cfg.blurEnabled !== false, Config.effectiveBlurStrength);
     }
 }
 
