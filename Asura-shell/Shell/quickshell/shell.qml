@@ -693,10 +693,9 @@ ShellRoot {
 
         ThemeTransitionOverlay {
             required property var modelData
-            required property int index
 
             screen: modelData
-            isPrimaryMonitor: index === 0
+            isPrimaryMonitor: Quickshell.screens.length === 0 || modelData === Quickshell.screens[0]
         }
     }
 

@@ -20,14 +20,26 @@ Singleton {
     property var wallpaperMap: ({
     })
     property string primarySlot: "base0D"
-    readonly property string palettesJsonPath: (typeof Quickshell.shellPath === "function") ? Quickshell.shellPath("Asura/palettes/palettes.json") : (Quickshell.env("HOME") + "/.config/quickshell/Asura/palettes/palettes.json")
+    readonly property string palettesJsonPath: {
+        var p = (typeof Quickshell.shellPath === "function") ? Quickshell.shellPath("Asura/palettes/palettes.json").toString() : (Quickshell.env("HOME") + "/.config/quickshell/Asura/palettes/palettes.json");
+        return p.replace(/^file:\/\//, "").replace(/^file:/, "");
+    }
     readonly property string wallpaperMapPath: Quickshell.env("HOME") + "/.config/asura/data/wallpaper_map.json"
-    readonly property string mapperScriptPath: (typeof Quickshell.shellPath === "function") ? Quickshell.shellPath("Services/AutoTheme/main.py") : (Quickshell.env("HOME") + "/.config/quickshell/Services/AutoTheme/main.py")
-    readonly property string dynamicScriptPath: (typeof Quickshell.shellPath === "function") ? Quickshell.shellPath("scripts/colors/switchwall.sh") : (Quickshell.env("HOME") + "/.config/quickshell/scripts/colors/switchwall.sh")
+    readonly property string mapperScriptPath: {
+        var p = (typeof Quickshell.shellPath === "function") ? Quickshell.shellPath("Services/AutoTheme/main.py").toString() : (Quickshell.env("HOME") + "/.config/quickshell/Services/AutoTheme/main.py");
+        return p.replace(/^file:\/\//, "").replace(/^file:/, "");
+    }
+    readonly property string dynamicScriptPath: {
+        var p = (typeof Quickshell.shellPath === "function") ? Quickshell.shellPath("scripts/colors/switchwall.sh").toString() : (Quickshell.env("HOME") + "/.config/quickshell/scripts/colors/switchwall.sh");
+        return p.replace(/^file:\/\//, "").replace(/^file:/, "");
+    }
+    property bool _pendingTemplatesApplied: false
     readonly property var availableCategories: ["all", "blue", "cyan", "purple", "green", "red", "yellow", "orange", "monochrome"]
     readonly property var availablePalettes: root.allPalettesList
     readonly property string pinnedPalettesPath: Quickshell.env("HOME") + "/.config/asura/data/pinned_palettes.json"
     property var pinnedPalettes: []
+
+    signal templatesApplied(bool success)
 
     function _colorLum(hexColor) {
         if (!hexColor)
@@ -162,15 +174,95 @@ Singleton {
         savePinnedProc.running = true;
     }
 
+    function _clearOptionalM3Tokens() {
+        adapter.primary_container = "";
+        adapter.on_primary_container = "";
+        adapter.secondary_container = "";
+        adapter.on_secondary_container = "";
+        adapter.surface_container_lowest = "";
+        adapter.surface_container_low = "";
+        adapter.surface_container = "";
+        adapter.surface_container_high = "";
+        adapter.surface_container_highest = "";
+        adapter.surface_bright = "";
+        adapter.on_surface = "";
+        adapter.on_surface_variant = "";
+        adapter.outline_variant = "";
+    }
+
+    function applyColorMap(data) {
+        if (!data || typeof data !== "object")
+            return;
+
+        if (data.base00) adapter.base00 = String(data.base00);
+        if (data.base01) adapter.base01 = String(data.base01);
+        if (data.base02) adapter.base02 = String(data.base02);
+        if (data.base03) adapter.base03 = String(data.base03);
+        if (data.base04) adapter.base04 = String(data.base04);
+        if (data.base05) adapter.base05 = String(data.base05);
+        if (data.base06) adapter.base06 = String(data.base06);
+        if (data.base07) adapter.base07 = String(data.base07);
+        if (data.base08) adapter.base08 = String(data.base08);
+        if (data.base09) adapter.base09 = String(data.base09);
+        if (data.base0A) adapter.base0A = String(data.base0A);
+        if (data.base0B) adapter.base0B = String(data.base0B);
+        if (data.base0C) adapter.base0C = String(data.base0C);
+        if (data.base0D) adapter.base0D = String(data.base0D);
+        if (data.base0E) adapter.base0E = String(data.base0E);
+        if (data.base0F) adapter.base0F = String(data.base0F);
+
+        adapter.background = String(data.background || adapter.base00);
+        adapter.surface = String(data.surface || adapter.base01);
+        adapter.surfaceContainer = String(data.surfaceContainer || adapter.base02);
+        adapter.surfaceVariant = String(data.surfaceVariant || adapter.base03);
+        adapter.border = String(data.border || adapter.base03);
+        adapter.text = String(data.text || adapter.base05);
+        adapter.textSecondary = String(data.textSecondary || adapter.base04);
+        adapter.textBright = String(data.textBright || adapter.base06);
+        adapter.secondary = String(data.secondary || adapter.base0E);
+        adapter.tertiary = String(data.tertiary || adapter.base0C);
+        adapter.warning = String(data.warning || adapter.base08);
+        adapter.error = String(data.error || adapter.base08);
+        adapter.success = String(data.success || adapter.base0B);
+        adapter.shadow = String(data.shadow || "#000000");
+
+        var slot = (data.primarySlot && String(data.primarySlot) !== "") ? String(data.primarySlot) : (root.primarySlot || "base0D");
+        root.primarySlot = slot;
+        adapter.primarySlot = slot;
+        var resolvedPrimary = (data.primary && String(data.primary) !== "")
+            ? String(data.primary)
+            : String((adapter[slot] !== undefined && adapter[slot] !== "") ? adapter[slot] : adapter.base0D);
+        adapter.primary = resolvedPrimary;
+        adapter.on_primary = (data.on_primary && String(data.on_primary) !== "")
+            ? String(data.on_primary)
+            : root.getContrastColor(resolvedPrimary);
+
+        adapter.primary_container = data.primary_container ? String(data.primary_container) : "";
+        adapter.on_primary_container = data.on_primary_container ? String(data.on_primary_container) : "";
+        adapter.secondary_container = data.secondary_container ? String(data.secondary_container) : "";
+        adapter.on_secondary_container = data.on_secondary_container ? String(data.on_secondary_container) : "";
+        adapter.surface_container_lowest = data.surface_container_lowest ? String(data.surface_container_lowest) : "";
+        adapter.surface_container_low = data.surface_container_low ? String(data.surface_container_low) : "";
+        adapter.surface_container = data.surface_container ? String(data.surface_container) : "";
+        adapter.surface_container_high = data.surface_container_high ? String(data.surface_container_high) : "";
+        adapter.surface_container_highest = data.surface_container_highest ? String(data.surface_container_highest) : "";
+        adapter.surface_bright = data.surface_bright ? String(data.surface_bright) : "";
+        adapter.on_surface = data.on_surface ? String(data.on_surface) : "";
+        adapter.on_surface_variant = data.on_surface_variant ? String(data.on_surface_variant) : "";
+        adapter.outline_variant = data.outline_variant ? String(data.outline_variant) : "";
+
+        root.ready = true;
+    }
+
     function reload() {
         if (saveTimer.running) {
             saveTimer.stop();
         }
         root.reloading = true;
-        file.reload();
-        Qt.callLater(function() {
-            root.reloading = false;
-        });
+        file.watchChanges = false;
+        file.watchChanges = true;
+        reloadColorsProc.running = false;
+        reloadColorsProc.running = true;
     }
 
     function setPrimarySlot(slotKey) {
@@ -191,16 +283,40 @@ Singleton {
         applyTemplatesTimer.restart();
     }
 
-    function applyTemplates() {
-        var isAuto = (Config.ready && Config.cfg) ? Config.cfg.colorsAutoGenerate : false;
-        var curTheme = (!isAuto && Config.ready && Config.cfg && Config.cfg.theme) ? Config.cfg.theme : "";
-        var wall = (Config.ready && Config.cfg && Config.cfg.wallpaper) ? Config.cfg.wallpaper : "";
-        var cleanWall = wall ? wall.toString().replace("file://", "") : "";
-        var isDarkVal = (Config.ready && Config.cfg) ? Config.cfg.isDarkMode : root.isDarkMode;
+    function applyTemplates(overrideState) {
+        var hasOverride = (overrideState && typeof overrideState === "object");
+        var isAuto = hasOverride && overrideState.colorsAutoGenerate !== undefined
+            ? Boolean(overrideState.colorsAutoGenerate)
+            : ((Config.ready && Config.cfg) ? Boolean(Config.cfg.colorsAutoGenerate) : false);
+        var rawTheme = hasOverride && overrideState.theme !== undefined
+            ? String(overrideState.theme || "")
+            : ((Config.ready && Config.cfg && Config.cfg.theme) ? String(Config.cfg.theme) : "");
+        var curTheme = !isAuto ? rawTheme : "";
+        var wall = hasOverride && overrideState.wallpaper !== undefined && overrideState.wallpaper !== ""
+            ? String(overrideState.wallpaper)
+            : ((Config.ready && Config.cfg && Config.cfg.wallpaper) ? String(Config.cfg.wallpaper) : "");
+        var cleanWall = wall ? wall.replace(/^file:\/\//, "").replace(/^file:/, "") : "";
+        if (cleanWall.indexOf("~/") === 0) {
+            cleanWall = Quickshell.env("HOME") + cleanWall.substring(1);
+        }
+        var isDarkVal = hasOverride && overrideState.isDarkMode !== undefined
+            ? Boolean(overrideState.isDarkMode)
+            : ((Config.ready && Config.cfg) ? Boolean(Config.cfg.isDarkMode) : root.isDarkMode);
         var modeArg = isDarkVal ? "dark" : "light";
-        var selectedScheme = ((Config.ready && Config.cfg) ? Config.cfg.scheme : "tonal-spot") || "tonal-spot";
+        var selectedScheme = (hasOverride && overrideState.scheme)
+            ? String(overrideState.scheme)
+            : (((Config.ready && Config.cfg) ? Config.cfg.scheme : "tonal-spot") || "tonal-spot");
         var schemeArg = selectedScheme.indexOf("scheme-") === 0 ? selectedScheme.replace("scheme-", "") : selectedScheme;
-        var slotKey = root.primarySlot || (Config.ready && Config.cfg && Config.cfg.primarySlot) || "base0D";
+        var slotKey = (hasOverride && overrideState.primarySlot)
+            ? String(overrideState.primarySlot)
+            : (root.primarySlot || (Config.ready && Config.cfg && Config.cfg.primarySlot) || "base0D");
+
+        if (isAuto) {
+            if (saveTimer.running)
+                saveTimer.stop();
+            if (fallbackThemeProc.running)
+                fallbackThemeProc.running = false;
+        }
 
         var cmd = ["/usr/bin/bash", root.dynamicScriptPath];
         if (curTheme) {
@@ -230,6 +346,7 @@ Singleton {
         if (!pal)
             return ;
 
+        _clearOptionalM3Tokens();
         adapter.base00 = pal.base00 || adapter.base00;
         adapter.base01 = pal.base01 || adapter.base01;
         adapter.base02 = pal.base02 || adapter.base02;
@@ -287,6 +404,8 @@ Singleton {
 
     function loadPalette(paletteId) {
         if (!paletteId)
+            return ;
+        if (typeof Config !== "undefined" && Config.reloading)
             return ;
 
         if (root.allPalettes && root.allPalettes[paletteId]) {
@@ -430,6 +549,7 @@ Singleton {
         }
         onLoaded: {
             root.ready = true;
+            root.reloading = false;
             if (adapter.primarySlot && adapter.primarySlot !== "") {
                 root.primarySlot = adapter.primarySlot;
                 if (adapter[adapter.primarySlot] !== undefined) {
@@ -437,8 +557,17 @@ Singleton {
                     adapter.on_primary = root.getContrastColor(adapter.primary);
                 }
             }
+            if (root._pendingTemplatesApplied) {
+                root._pendingTemplatesApplied = false;
+                root.templatesApplied(true);
+            }
         }
         onLoadFailed: (error) => {
+            root.reloading = false;
+            if (root._pendingTemplatesApplied) {
+                root._pendingTemplatesApplied = false;
+                root.templatesApplied(false);
+            }
             if (error === FileViewError.FileNotFound)
                 writeAdapter();
             else
@@ -646,14 +775,59 @@ Singleton {
     }
 
     Process {
+        id: reloadColorsProc
+
+        command: ["cat", Quickshell.env("HOME") + "/.config/asura/colors.json"]
+        running: false
+
+        stdout: StdioCollector {
+            onStreamFinished: {
+                var raw = (this.text || text || "").trim();
+                var ok = false;
+                if (raw.length > 0) {
+                    try {
+                        var parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === "object") {
+                            root.applyColorMap(parsed);
+                            ok = true;
+                        }
+                    } catch (e) {
+                        console.warn("[Colors] Failed to parse colors.json on reload:", e);
+                    }
+                }
+                root.reloading = false;
+                if (root._pendingTemplatesApplied) {
+                    root._pendingTemplatesApplied = false;
+                    root.templatesApplied(ok);
+                }
+            }
+        }
+
+        onExited: (exitCode) => {
+            if (exitCode !== 0) {
+                root.reloading = false;
+                if (root._pendingTemplatesApplied) {
+                    root._pendingTemplatesApplied = false;
+                    root.templatesApplied(false);
+                }
+            }
+        }
+    }
+
+    Process {
         id: dynamicColorsProc
 
         command: []
         running: false
         onExited: (exitCode, exitStatus) => {
-            if (exitCode === 0)
-                file.reload();
-
+            if (exitCode === 0) {
+                root._pendingTemplatesApplied = true;
+                root.reload();
+            } else {
+                console.warn("[Colors] switchwall.sh exited with code:", exitCode);
+                root._pendingTemplatesApplied = false;
+                root.templatesApplied(false);
+            }
         }
     }
 
@@ -677,6 +851,8 @@ Singleton {
 
         stdout: StdioCollector {
             onStreamFinished: {
+                if (Config.ready && Config.cfg && Config.cfg.colorsAutoGenerate)
+                    return ;
                 var raw = this.text ? this.text.trim() : "";
                 if (!raw)
                     return ;

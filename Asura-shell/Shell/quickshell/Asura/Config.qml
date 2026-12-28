@@ -208,11 +208,18 @@ Singleton {
         if (saveDebounceTimer.running)
             saveDebounceTimer.stop();
 
+        reloadingResetTimer.stop();
         root.reloading = true;
+        file.watchChanges = false;
         file.reload();
-        Qt.callLater(function() {
-            root.reloading = false;
-        });
+        file.watchChanges = true;
+    }
+
+    Timer {
+        id: reloadingResetTimer
+        interval: 80
+        repeat: false
+        onTriggered: root.reloading = false
     }
 
     Component.onCompleted: {
@@ -241,7 +248,11 @@ Singleton {
         preload: true
         blockLoading: true
         onFileChanged: reload()
+        onLoaded: {
+            reloadingResetTimer.restart();
+        }
         onLoadFailed: (error) => {
+            reloadingResetTimer.restart();
             if (error === FileViewError.FileNotFound)
                 file.writeAdapter();
             else
@@ -284,13 +295,13 @@ Singleton {
             property string dockPosition: "bottom"
             property string dockVisibilityMode: "dodge"
             property string dockMonitorMode: "primary"
-            property bool dockShowLauncher: false
+            property bool dockShowLauncher: true
             property string dockLauncherPosition: "start"
             property bool dockShowRunningUnpinned: true
             property bool dockMagnification: true
             property int dockIconSize: 44
             property int dockSpacing: 8
-            property int dockEdgeMargin: 0
+            property int dockEdgeMargin: 10
             property bool dockFollowsGeneralOpacity: true
             property real dockOpacity: 0.9
             property bool dockFollowsGeneralRadius: true
@@ -314,6 +325,7 @@ Singleton {
             })
             property string clockFormat: "time_calendar"
             property bool clock24h: false
+            property bool clockTimeFirst: false
             property bool weekStartsOnMonday: false
             property bool hardwareHidePercent: false
             property bool hardwareShowAbsolute: false
@@ -363,12 +375,17 @@ Singleton {
             property var customKeybinds: []
 
             onIsDarkModeChanged: {
-                if (root.ready && adapter.colorsAutoGenerate && adapter.wallpaper)
+                if (root.ready && !root.reloading && adapter.colorsAutoGenerate && adapter.wallpaper)
                     Colors.generateDynamicColors(adapter.wallpaper, adapter.isDarkMode, adapter.scheme);
 
             }
             onSchemeChanged: {
-                if (root.ready && adapter.colorsAutoGenerate && adapter.wallpaper)
+                if (root.ready && !root.reloading && adapter.colorsAutoGenerate && adapter.wallpaper)
+                    Colors.generateDynamicColors(adapter.wallpaper, adapter.isDarkMode, adapter.scheme);
+
+            }
+            onColorsAutoGenerateChanged: {
+                if (root.ready && !root.reloading && adapter.colorsAutoGenerate && adapter.wallpaper)
                     Colors.generateDynamicColors(adapter.wallpaper, adapter.isDarkMode, adapter.scheme);
 
             }
