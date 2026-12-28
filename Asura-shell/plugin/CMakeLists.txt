@@ -19,14 +19,14 @@ set(FRAG_QSB "${GEN_SHADER_DIR}/liquid_blob.frag.qsb")
 
 add_custom_command(
     OUTPUT "${VERT_QSB}"
-    COMMAND "${QSB_EXECUTABLE}" --glsl "100es,120,150" --hlsl 50 --msl 12 -o "${VERT_QSB}" "${CMAKE_CURRENT_SOURCE_DIR}/shaders/liquid_blob.vert"
+    COMMAND "${QSB_EXECUTABLE}" --batchable --glsl "100es,120,150,330" --hlsl 50 --msl 12 -o "${VERT_QSB}" "${CMAKE_CURRENT_SOURCE_DIR}/shaders/liquid_blob.vert"
     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/shaders/liquid_blob.vert"
     COMMENT "Compiling liquid_blob.vert -> .qsb"
 )
 
 add_custom_command(
     OUTPUT "${FRAG_QSB}"
-    COMMAND "${QSB_EXECUTABLE}" --glsl "100es,120,150" --hlsl 50 --msl 12 -o "${FRAG_QSB}" "${CMAKE_CURRENT_SOURCE_DIR}/shaders/liquid_blob.frag"
+    COMMAND "${QSB_EXECUTABLE}" --glsl "100es,120,150,330" --hlsl 50 --msl 12 -o "${FRAG_QSB}" "${CMAKE_CURRENT_SOURCE_DIR}/shaders/liquid_blob.frag"
     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/shaders/liquid_blob.frag"
     COMMENT "Compiling liquid_blob.frag -> .qsb"
 )
