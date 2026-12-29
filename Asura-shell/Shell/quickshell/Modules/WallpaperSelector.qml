@@ -17,7 +17,7 @@ Item {
     property real scrollAccumulator: 0
     property bool externalSearchBar: false
     readonly property string activeModeIcon: "wallpaper"
-    readonly property string placeholderText: qsTr("Search wallpapers…")
+    readonly property string placeholderText: I18n.tr("Search wallpapers…")
 
     function setExternalQuery(txt) {
         var next = String(txt || "");
@@ -293,7 +293,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Search wallpapers…")
+                    text: I18n.tr("Search wallpapers…")
                     color: root.primary
                     opacity: 0.35
                     font.pixelSize: 15
@@ -374,7 +374,7 @@ Item {
             }
 
             Text {
-                text: qsTr("Wallpaper Applied")
+                text: I18n.tr("Wallpaper Applied")
                 font.pixelSize: 12
                 font.bold: true
                 color: Colors.cfg.textBright || "white"
@@ -537,7 +537,7 @@ Item {
         Text {
             anchors.centerIn: parent
             visible: root.showOnlyFavorites && imageFolderModel.count === 0
-            text: qsTr("No favorite wallpapers yet\nPress 'Ctrl' to favorite a wallpaper")
+            text: I18n.tr("No favorite wallpapers yet\nPress 'Ctrl' to favorite a wallpaper")
             horizontalAlignment: Text.AlignHCenter
             font.pixelSize: 15
             color: root.primary
@@ -991,7 +991,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Navigate")
+                    text: I18n.tr("Navigate")
                     font.pixelSize: 11
                     color: Colors.cfg.textSecondary
                 }
@@ -1020,7 +1020,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Apply")
+                    text: I18n.tr("Apply")
                     font.pixelSize: 11
                     color: Colors.cfg.textSecondary
                 }
@@ -1059,7 +1059,7 @@ Item {
                     }
 
                     Text {
-                        text: qsTr("Favorite")
+                        text: I18n.tr("Favorite")
                         font.pixelSize: 11
                         color: Colors.cfg.textSecondary
                     }
@@ -1107,7 +1107,7 @@ Item {
                         }
 
                         Text {
-                            text: root.showOnlyFavorites ? qsTr("Favorites (Active)") : qsTr("Filter Favorites")
+                            text: root.showOnlyFavorites ? I18n.tr("Favorites (Active)") : I18n.tr("Filter Favorites")
                             font.pixelSize: 11
                             font.bold: root.showOnlyFavorites
                             color: root.showOnlyFavorites ? root.primary : Colors.cfg.textSecondary
@@ -1147,7 +1147,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Close")
+                    text: I18n.tr("Close")
                     font.pixelSize: 11
                     color: Colors.cfg.textSecondary
                 }

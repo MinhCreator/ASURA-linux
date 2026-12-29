@@ -128,6 +128,8 @@ Item {
             return 440;
         case "battery":
             return 420;
+        case "clock":
+            return 468;
         case "power":
             return 236;
         case "brightness":
@@ -168,6 +170,8 @@ Item {
             return slotBattery.loader;
         case "power":
             return slotPower.loader;
+        case "clock":
+            return slotClock.loader;
         case "volume":
             return slotVolume.loader;
         case "brightness":
@@ -682,6 +686,15 @@ Item {
                 persistent: true
                 sourceComponent: Component {
                     BarPowerMenu {}
+                }
+            }
+
+            MenuSlot {
+                id: slotClock
+                menuId: "clock"
+                persistent: true
+                sourceComponent: Component {
+                    ClockMenu {}
                 }
             }
 

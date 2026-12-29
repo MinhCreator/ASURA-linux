@@ -19,6 +19,11 @@ Item {
     readonly property string clockFormat: (Config.cfg && Config.cfg.clockFormat) ? Config.cfg.clockFormat : "time_calendar"
     readonly property bool clock24h: (Config.cfg && Config.cfg.clock24h !== undefined) ? Config.cfg.clock24h : false
     readonly property bool clockTimeFirst: Boolean(Config.cfg && Config.cfg.clockTimeFirst)
+    readonly property bool isHovered: hoverHandler.hovered
+    property alias hovered: root.isHovered
+    property alias opened: root.isHovered
+
+    signal clicked()
 
     function updateTime() {
         var now = new Date();
@@ -29,17 +34,17 @@ Item {
             dateStr = "";
             break;
         case "time_day":
-            dateStr = Qt.formatDate(now, "ddd");
+            dateStr = I18n.formatDate(now, "ddd");
             break;
         case "time_day_month":
-            dateStr = Qt.formatDate(now, "dd MMM");
+            dateStr = I18n.formatDate(now, "dd MMM");
             break;
         case "time_full":
-            dateStr = Qt.formatDate(now, "dddd, dd MMM");
+            dateStr = I18n.formatDate(now, "dddd, dd MMM");
             break;
         case "time_calendar":
         default:
-            dateStr = Qt.formatDate(now, "ddd, dd/MM");
+            dateStr = I18n.formatDate(now, "ddd, dd/MM");
             break;
         }
         if (dateStr === "") {
@@ -54,7 +59,7 @@ Item {
             ? Qt.formatTime(now, "HH\nmm")
             : Qt.formatTime(now, "hh\nmm AP").split(" ")[0];
         root.verticalPeriodText = root.clock24h ? "" : Qt.formatTime(now, "AP");
-        var shortDay = Qt.formatDate(now, "ddd").slice(0, 2);
+        var shortDay = I18n.formatDate(now, "ddd").slice(0, 2);
         switch (root.clockFormat) {
         case "time_only":
             root.verticalDateText = "";
@@ -63,24 +68,54 @@ Item {
             root.verticalDateText = shortDay;
             break;
         case "time_day_month":
-            root.verticalDateText = Qt.formatDate(now, "dd\nMMM");
+            root.verticalDateText = I18n.formatDate(now, "dd\nMMM");
             break;
         case "time_full":
-            root.verticalDateText = shortDay + "\n" + Qt.formatDate(now, "dd\nMMM");
+            root.verticalDateText = shortDay + "\n" + I18n.formatDate(now, "dd\nMMM");
             break;
         case "time_calendar":
         default:
-            root.verticalDateText = shortDay + "\n" + Qt.formatDate(now, "dd\nMM");
+            root.verticalDateText = shortDay + "\n" + I18n.formatDate(now, "dd\nMM");
             break;
         }
     }
 
-    implicitWidth: root.isVertical ? verticalColumn.implicitWidth : horizontalText.implicitWidth
-    implicitHeight: root.isVertical ? verticalColumn.implicitHeight : horizontalText.implicitHeight
+    implicitWidth: root.isVertical
+        ? Math.max(Math.round(28 * root.iconScale), verticalColumn.implicitWidth + Math.round(6 * root.iconScale))
+        : (horizontalText.implicitWidth + Math.round(16 * root.iconScale))
+    implicitHeight: root.isVertical
+        ? (verticalColumn.implicitHeight + Math.round(10 * root.iconScale))
+        : Math.max(Math.round(24 * root.iconScale), horizontalText.implicitHeight + Math.round(6 * root.iconScale))
     Layout.preferredWidth: implicitWidth
     Layout.preferredHeight: implicitHeight
     Layout.alignment: root.isVertical ? Qt.AlignHCenter : Qt.AlignVCenter
     onIsVerticalChanged: root.updateTime()
+
+    HoverHandler {
+        id: hoverHandler
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
+        onClicked: root.clicked()
+    }
+
+    Rectangle {
+        id: hoverPill
+
+        anchors.fill: parent
+        radius: Config.barInnerRadius(Math.min(width, height))
+        color: Colors.m3SurfaceContainerHigh
+        opacity: root.isHovered ? 0.85 : 0.0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 160
+                easing.type: Easing.OutCubic
+            }
+        }
+    }
 
     Text {
         id: horizontalText
@@ -91,9 +126,9 @@ Item {
         font.pixelSize: Math.round(15 * root.iconScale)
         font.weight: 500
         lineHeight: 1
-        horizontalAlignment: Text.AlignLeft
+        horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        text: "    " + root.formattedClock + "  "
+        text: root.formattedClock
         color: root.textColor
     }
 
@@ -175,6 +210,14 @@ Item {
         }
 
         target: Config.cfg
+    }
+
+    Connections {
+        function onRevisionChanged() {
+            root.updateTime();
+        }
+
+        target: I18n
     }
 
 }

@@ -103,7 +103,7 @@ Item {
                         Layout.fillWidth: true
 
                         Text {
-                            text: activeCat ? qsTr("Choose %1").arg(activeCat.title) : qsTr("Choose Application")
+                            text: activeCat ? I18n.tr("Choose %1").arg(activeCat.title) : I18n.tr("Choose Application")
                             font.family: "Google Sans"
                             font.pixelSize: 15
                             font.bold: true
@@ -111,7 +111,7 @@ Item {
                         }
 
                         Text {
-                            text: activeCat ? (activeCat.desc || qsTr("Select an installed application or type a custom command")) : ""
+                            text: activeCat ? (activeCat.desc || I18n.tr("Select an installed application or type a custom command")) : ""
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             color: root.textMuted
@@ -124,7 +124,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Available Applications:")
+                    text: I18n.tr("Available Applications:")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.bold: true
@@ -248,7 +248,7 @@ Item {
                                 onClicked: {
                                     if (activeCat && defaultAppsTab) {
                                         DefaultAppsService.setApp(activeCat.key, modelData.cmd);
-                                        defaultAppsTab.statusMessage = qsTr("Default %1 set to %2").arg(activeCat.title).arg(modelData.name);
+                                        defaultAppsTab.statusMessage = I18n.tr("Default %1 set to %2").arg(activeCat.title).arg(modelData.name);
                                         defaultAppsTab.statusClearTimer.restart();
                                         defaultAppsTab.closeAppPicker();
                                     }
@@ -263,7 +263,7 @@ Item {
                         visible: (!activeCat || !activeCat.options || activeCat.options.length === 0)
 
                         Text {
-                            text: qsTr("No detected preset applications for this category.")
+                            text: I18n.tr("No detected preset applications for this category.")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             color: root.textMuted
@@ -282,7 +282,7 @@ Item {
                     spacing: 8
 
                     Text {
-                        text: qsTr("Custom Command or Executable:")
+                        text: I18n.tr("Custom Command or Executable:")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.bold: true
@@ -331,7 +331,7 @@ Item {
 
                                     Text {
                                         anchors.fill: parent
-                                        text: qsTr("Type custom command (e.g. kitty -e yazi)...")
+                                        text: I18n.tr("Type custom command (e.g. kitty -e yazi)...")
                                         color: root.textMuted
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
@@ -343,14 +343,14 @@ Item {
                         }
 
                         SettingButton {
-                            text: qsTr("Apply")
+                            text: I18n.tr("Apply")
                             variant: "primary"
                             compact: true
                             onClicked: {
                                 var val = customInput.text.trim();
                                 if (val && activeCat && defaultAppsTab) {
                                     DefaultAppsService.setApp(activeCat.key, val);
-                                    defaultAppsTab.statusMessage = qsTr("Updated %1 to '%2'").arg(activeCat.title).arg(val);
+                                    defaultAppsTab.statusMessage = I18n.tr("Updated %1 to '%2'").arg(activeCat.title).arg(val);
                                     defaultAppsTab.statusClearTimer.restart();
                                     defaultAppsTab.closeAppPicker();
                                 }
@@ -365,7 +365,7 @@ Item {
                                 var val = customInput.text.trim();
                                 if (val && defaultAppsTab) {
                                     DefaultAppsService.testLaunch(val);
-                                    defaultAppsTab.statusMessage = qsTr("Launched '%1'").arg(val);
+                                    defaultAppsTab.statusMessage = I18n.tr("Launched '%1'").arg(val);
                                     defaultAppsTab.statusClearTimer.restart();
                                 }
                             }

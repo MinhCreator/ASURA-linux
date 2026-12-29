@@ -44,13 +44,11 @@ RowLayout {
     property int displayedMonth: currentDate.getMonth()
     property int displayedYear: currentDate.getFullYear()
     property int selectedDay: currentDate.getDate()
-    readonly property var monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-    readonly property var shortMonthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-    readonly property var englishDaysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-    readonly property var englishDaysLong: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-    readonly property var weekDayNames: (Config.cfg && Config.cfg.weekStartsOnMonday)
-        ? ["M", "T", "W", "T", "F", "S", "S"]
-        : ["S", "M", "T", "W", "T", "F", "S"]
+    readonly property var monthNames: I18n.monthNames
+    readonly property var shortMonthNames: I18n.shortMonthNames
+    readonly property var englishDaysShort: I18n.shortDayNames
+    readonly property var englishDaysLong: I18n.dayNames
+    readonly property var weekDayNames: I18n.weekDayInitials(Boolean(Config.cfg && Config.cfg.weekStartsOnMonday))
     readonly property bool clock24h: (Config.cfg && Config.cfg.clock24h !== undefined) ? Config.cfg.clock24h : false
     readonly property string clockFormat: (Config.cfg && Config.cfg.clockFormat) ? Config.cfg.clockFormat : "time_calendar"
     readonly property string currentEnergyMode: PowerProfileService.currentProfile
@@ -393,7 +391,7 @@ RowLayout {
                 }
 
                 Text {
-                    text: root.player ? (root.player.identity || "Media") : "No Player"
+                    text: root.player ? (root.player.identity || I18n.tr("Media")) : I18n.tr("No Player")
                     font.pixelSize: 12
                     font.family: "GeistMono Nerd Font Propo"
                     font.bold: true
@@ -672,8 +670,10 @@ RowLayout {
                 spacing: 2
 
                 Text {
-                    text: root.player && root.player.trackTitle ? root.player.trackTitle : "No music playing"
-                    font.pixelSize: 18
+                    text: root.player && root.player.trackTitle ? root.player.trackTitle : I18n.tr("No music playing")
+                    font.pixelSize: root.player && root.player.trackTitle ? 18 : 14
+                    fontSizeMode: Text.HorizontalFit
+                    minimumPixelSize: 11
                     font.bold: true
                     color: root.textMuted
                     Layout.fillWidth: true
@@ -1123,7 +1123,7 @@ RowLayout {
                         Text {
                             id: todayText
                             anchors.centerIn: parent
-                            text: "Today"
+                            text: I18n.tr("Today")
                             font.pixelSize: 10
                             font.bold: true
                             font.family: "GeistMono Nerd Font Propo"
@@ -1270,7 +1270,7 @@ RowLayout {
                         radius: 9
                         color: root.calendarExpanded ? root.color1 : (calExpandH.hovered ? Qt.alpha(root.textColor, 0.1) : Qt.alpha(root.textColor, 0.05))
                         ToolTip.visible: calExpandH.hovered
-                        ToolTip.text: root.calendarExpanded ? qsTr("Collapse to 3-day calendar") : qsTr("Expand to 7-day calendar")
+                        ToolTip.text: root.calendarExpanded ? I18n.tr("Collapse to 3-day calendar") : I18n.tr("Expand to 7-day calendar")
 
                         Behavior on color {
                             ColorAnimation {
@@ -2353,10 +2353,10 @@ RowLayout {
                         Text {
                             text: {
                                 if (root.tasksExpanded) {
-                                    return tasksPanel.taskScope === "all" ? qsTr("All Tasks") : ("Tasks (" + root.formatDateByConfig(new Date(root.displayedYear, root.displayedMonth, root.selectedDay)) + ")");
+                                    return tasksPanel.taskScope === "all" ? I18n.tr("All Tasks") : (I18n.tr("Tasks") + " (" + root.formatDateByConfig(new Date(root.displayedYear, root.displayedMonth, root.selectedDay)) + ")");
                                 }
                                 var d = new Date(root.displayedYear, root.displayedMonth, root.selectedDay);
-                                return "Tasks (" + root.formatDateByConfig(d) + ")";
+                                return I18n.tr("Tasks") + " (" + root.formatDateByConfig(d) + ")";
                             }
                             font.family: "Google Sans Flex, Google Sans, sans-serif"
                             font.pixelSize: root.tasksExpanded ? 15 : 13
@@ -2365,7 +2365,7 @@ RowLayout {
                         }
 
                         Text {
-                            text: root.tasksExpanded ? (tasksPanel.taskScope === "all" ? qsTr("Showing all saved tasks across all dates") : qsTr("Expanded view • tasks for selected day")) : qsTr("Tasks for the selected day")
+                            text: root.tasksExpanded ? (tasksPanel.taskScope === "all" ? I18n.tr("Showing all saved tasks across all dates") : I18n.tr("Expanded view • tasks for selected day")) : I18n.tr("Tasks for the selected day")
                             font.family: "Google Sans"
                             font.pixelSize: 9
                             color: root.textMuted
@@ -2408,7 +2408,7 @@ RowLayout {
                             Text {
                                 id: todayJumpText
                                 anchors.centerIn: parent
-                                text: qsTr("Today")
+                                text: I18n.tr("Today")
                                 font.family: "Google Sans"
                                 font.pixelSize: 10
                                 font.weight: Font.Medium
@@ -2473,7 +2473,7 @@ RowLayout {
                                 Text {
                                     id: dayScopeText
                                     anchors.centerIn: parent
-                                    text: qsTr("Day")
+                                    text: I18n.tr("Day")
                                     font.family: "Google Sans"
                                     font.pixelSize: 10
                                     font.weight: tasksPanel.taskScope === "day" ? Font.DemiBold : Font.Normal
@@ -2496,7 +2496,7 @@ RowLayout {
                                 Text {
                                     id: allScopeText
                                     anchors.centerIn: parent
-                                    text: qsTr("All")
+                                    text: I18n.tr("All")
                                     font.family: "Google Sans"
                                     font.pixelSize: 10
                                     font.weight: tasksPanel.taskScope === "all" ? Font.DemiBold : Font.Normal
@@ -2542,7 +2542,7 @@ RowLayout {
                         border.color: openTodoHover.hovered ? Qt.alpha(root.color1, 0.4) : Qt.alpha(root.textColor, 0.08)
                         scale: openTodoHover.hovered ? 1.08 : 1.0
                         ToolTip.visible: openTodoHover.hovered
-                        ToolTip.text: qsTr("Open TODO.md in editor")
+                        ToolTip.text: I18n.tr("Open TODO.md in editor")
 
                         Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
                         Behavior on color { ColorAnimation { duration: 150 } }
@@ -2575,7 +2575,7 @@ RowLayout {
                         border.color: root.tasksExpanded ? root.color1 : (expandBtnHover.hovered ? Qt.alpha(root.textColor, 0.15) : Qt.alpha(root.textColor, 0.08))
                         scale: expandBtnHover.hovered ? 1.08 : 1.0
                         ToolTip.visible: expandBtnHover.hovered
-                        ToolTip.text: root.tasksExpanded ? qsTr("Collapse tasks view") : qsTr("Expand tasks view")
+                        ToolTip.text: root.tasksExpanded ? I18n.tr("Collapse tasks view") : I18n.tr("Expand tasks view")
 
                         Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
                         Behavior on color { ColorAnimation { duration: 150 } }
@@ -2657,7 +2657,7 @@ RowLayout {
                                 Text {
                                     anchors.left: parent.left
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: qsTr("Add a task...")
+                                    text: I18n.tr("Add a task...")
                                     font.family: "Google Sans"
                                     font.pixelSize: 13
                                     color: Qt.alpha(root.textMuted, 0.85)
@@ -2675,7 +2675,7 @@ RowLayout {
                             Rectangle {
                                 id: priorityBtn
 
-                                Layout.preferredWidth: taskComposerCard.compactInlineSchedule ? 30 : (priorityRow.implicitWidth + 20)
+                                Layout.preferredWidth: taskComposerCard.compactInlineSchedule ? 30 : (priorityRow.implicitWidth + 14)
                                 Layout.preferredHeight: 30
                                 radius: Config.m3PillRadius(height)
                                 color: {
@@ -2685,7 +2685,7 @@ RowLayout {
                                     return priorityHover.hovered ? Colors.m3SecondaryContainer : Colors.m3SurfaceContainerHigh;
                                 }
                                 ToolTip.visible: priorityHover.hovered
-                                ToolTip.text: qsTr("Priority: ") + TaskService.getPriorityLabel(tasksPanel.taskPriority)
+                                ToolTip.text: I18n.tr("Priority: ") + TaskService.getPriorityLabel(tasksPanel.taskPriority)
 
                                 Behavior on color {
                                     ColorAnimation {
@@ -2698,25 +2698,25 @@ RowLayout {
                                     id: priorityRow
 
                                     anchors.centerIn: parent
-                                    spacing: 5
+                                    spacing: 4
 
                                     Text {
                                         text: "flag"
                                         font.family: "Material Symbols Rounded"
-                                        font.pixelSize: 15
+                                        font.pixelSize: 14
                                         color: tasksPanel.taskPriority === "none" ? (priorityHover.hovered ? Colors.m3OnSecondaryContainer : root.textMuted) : TaskService.getPriorityColor(tasksPanel.taskPriority)
                                     }
 
                                     Text {
                                         visible: !taskComposerCard.compactInlineSchedule
                                         text: {
-                                            if (tasksPanel.taskPriority === "high") return qsTr("High");
-                                            if (tasksPanel.taskPriority === "medium") return qsTr("Medium");
-                                            if (tasksPanel.taskPriority === "low") return qsTr("Low");
-                                            return qsTr("Priority");
+                                            if (tasksPanel.taskPriority === "high") return I18n.tr("High");
+                                            if (tasksPanel.taskPriority === "medium") return I18n.tr("Medium");
+                                            if (tasksPanel.taskPriority === "low") return I18n.tr("Low");
+                                            return I18n.tr("Priority");
                                         }
                                         font.family: "Google Sans"
-                                        font.pixelSize: 11
+                                        font.pixelSize: 10
                                         font.weight: Font.Medium
                                         color: tasksPanel.taskPriority === "none" ? (priorityHover.hovered ? Colors.m3OnSecondaryContainer : root.textMuted) : TaskService.getPriorityColor(tasksPanel.taskPriority)
                                     }
@@ -2739,12 +2739,12 @@ RowLayout {
                             Rectangle {
                                 id: scheduleToggleBtn
 
-                                Layout.preferredWidth: taskComposerCard.compactInlineSchedule ? 30 : (scheduleChipRow.implicitWidth + 20)
+                                Layout.preferredWidth: taskComposerCard.compactInlineSchedule ? 30 : (scheduleChipRow.implicitWidth + 14)
                                 Layout.preferredHeight: 30
                                 radius: Config.m3PillRadius(height)
                                 color: (taskComposerCard.showTimeOptions || scheduleChipHover.hovered) ? Colors.m3SecondaryContainer : Colors.m3SurfaceContainerHigh
                                 ToolTip.visible: scheduleChipHover.hovered
-                                ToolTip.text: taskComposerCard.showTimeOptions ? qsTr("Hide time schedule") : qsTr("Set start & end time")
+                                ToolTip.text: taskComposerCard.showTimeOptions ? I18n.tr("Hide time schedule") : I18n.tr("Set start & end time")
 
                                 Behavior on color {
                                     ColorAnimation {
@@ -2757,20 +2757,20 @@ RowLayout {
                                     id: scheduleChipRow
 
                                     anchors.centerIn: parent
-                                    spacing: 5
+                                    spacing: 4
 
                                     Text {
                                         text: "schedule"
                                         font.family: "Material Symbols Rounded"
-                                        font.pixelSize: 15
+                                        font.pixelSize: 14
                                         color: (taskComposerCard.showTimeOptions || scheduleChipHover.hovered) ? Colors.m3OnSecondaryContainer : root.textMuted
                                     }
 
                                     Text {
                                         visible: !taskComposerCard.compactInlineSchedule
-                                        text: qsTr("Schedule")
+                                        text: I18n.tr("Schedule")
                                         font.family: "Google Sans"
-                                        font.pixelSize: 11
+                                        font.pixelSize: 10
                                         font.weight: Font.Medium
                                         color: (taskComposerCard.showTimeOptions || scheduleChipHover.hovered) ? Colors.m3OnSecondaryContainer : root.textMuted
                                     }
@@ -2813,7 +2813,7 @@ RowLayout {
                                 border.color: tasksPanel.hasTimeError ? Qt.alpha(root.error, 0.6) : "transparent"
                                 clip: true
                                 ToolTip.visible: tasksPanel.hasTimeError && (endBoxHover.hovered || taskEndTimeInput.activeFocus)
-                                ToolTip.text: taskStartTimeInput.text.trim().length === 0 ? qsTr("Start time required") : qsTr("End time must be after start time")
+                                ToolTip.text: taskStartTimeInput.text.trim().length === 0 ? I18n.tr("Start time required") : I18n.tr("End time must be after start time")
 
                                 HoverHandler {
                                     id: endBoxHover
@@ -2958,7 +2958,7 @@ RowLayout {
                                         radius: Config.m3PillRadius(height)
                                         color: Colors.m3SecondaryContainer
                                         ToolTip.visible: endPeriodHover.hovered && tasksPanel.taskStartPeriod === "PM"
-                                        ToolTip.text: qsTr("End period must be PM when start is PM")
+                                        ToolTip.text: I18n.tr("End period must be PM when start is PM")
 
                                         Text {
                                             anchors.centerIn: parent
@@ -2998,7 +2998,7 @@ RowLayout {
                                 radius: Config.m3PillRadius(height)
                                 color: root.taskNotify ? Colors.m3SecondaryContainer : Colors.m3SurfaceContainerHigh
                                 ToolTip.visible: notifyHover.hovered
-                                ToolTip.text: root.taskNotify ? qsTr("Notifications active") : qsTr("Notifications disabled")
+                                ToolTip.text: root.taskNotify ? I18n.tr("Notifications active") : I18n.tr("Notifications disabled")
 
                                 Behavior on color {
                                     ColorAnimation {
@@ -3039,7 +3039,7 @@ RowLayout {
 
                                 readonly property bool hasTitle: taskInput.text.trim().length > 0
 
-                                Layout.preferredWidth: taskComposerCard.compactInlineSchedule ? 30 : (addTaskRow.implicitWidth + 22)
+                                Layout.preferredWidth: taskComposerCard.compactInlineSchedule ? 30 : (addTaskRow.implicitWidth + 14)
                                 Layout.preferredHeight: 30
                                 radius: Config.m3PillRadius(height)
                                 color: tasksPanel.hasTimeError ? Qt.alpha(root.error, 0.35) : (hasTitle ? root.color1 : (addBtnHover.hovered ? Colors.m3SecondaryContainer : Colors.m3SurfaceContainerHigh))
@@ -3055,20 +3055,20 @@ RowLayout {
                                     id: addTaskRow
 
                                     anchors.centerIn: parent
-                                    spacing: 4
+                                    spacing: 3
 
                                     Text {
                                         text: "add"
                                         font.family: "Material Symbols Rounded"
-                                        font.pixelSize: 16
+                                        font.pixelSize: 15
                                         color: tasksPanel.hasTimeError ? Qt.alpha(root.foreground, 0.7) : (addTaskBtn.hasTitle ? root.foreground : Colors.m3OnSecondaryContainer)
                                     }
 
                                     Text {
                                         visible: !taskComposerCard.compactInlineSchedule
-                                        text: qsTr("Add")
+                                        text: I18n.tr("Add")
                                         font.family: "Google Sans"
-                                        font.pixelSize: 11
+                                        font.pixelSize: 10
                                         font.weight: Font.DemiBold
                                         color: tasksPanel.hasTimeError ? Qt.alpha(root.foreground, 0.7) : (addTaskBtn.hasTitle ? root.foreground : Colors.m3OnSecondaryContainer)
                                     }
@@ -3103,9 +3103,9 @@ RowLayout {
 
                     Repeater {
                         model: [
-                            { "key": "todo", "label": qsTr("To Do"), "icon": "format_list_bulleted", "color": root.textMuted },
-                            { "key": "ongoing", "label": qsTr("Ongoing"), "icon": "hourglass_top", "color": Colors.cfg.warning },
-                            { "key": "done", "label": qsTr("Done"), "icon": "check_circle", "color": (Colors.cfg.success ? Colors.cfg.success : root.color1) }
+                            { "key": "todo", "label": I18n.tr("To Do"), "icon": "format_list_bulleted", "color": root.textMuted },
+                            { "key": "ongoing", "label": I18n.tr("Ongoing"), "icon": "hourglass_top", "color": Colors.cfg.warning },
+                            { "key": "done", "label": I18n.tr("Done"), "icon": "check_circle", "color": (Colors.cfg.success ? Colors.cfg.success : root.color1) }
                         ]
 
                         delegate: Rectangle {
@@ -3121,8 +3121,10 @@ RowLayout {
                             }
 
                             Layout.fillWidth: true
+                            Layout.preferredWidth: 0
                             Layout.preferredHeight: 32
                             radius: 10
+                            clip: true
                             color: isSelected ? root.color1 : (colTabH.hovered ? Qt.alpha(root.textColor, 0.08) : Qt.alpha(root.textColor, 0.03))
                             border.width: 0
                             border.color: isSelected ? root.color1 : Qt.alpha(root.textColor, 0.08)
@@ -3131,27 +3133,35 @@ RowLayout {
                             Behavior on border.color { ColorAnimation { duration: 150 } }
 
                             RowLayout {
-                                anchors.centerIn: parent
-                                spacing: 5
+                                anchors.fill: parent
+                                anchors.leftMargin: 6
+                                anchors.rightMargin: 6
+                                spacing: 4
 
                                 Text {
                                     text: modelData.icon
                                     font.family: "Material Symbols Rounded"
-                                    font.pixelSize: 14
+                                    font.pixelSize: 13
                                     color: isSelected ? root.foreground : root.textMuted
+                                    Layout.alignment: Qt.AlignVCenter
                                 }
 
                                 Text {
+                                    Layout.fillWidth: true
+                                    Layout.alignment: Qt.AlignVCenter
                                     text: modelData.label
+                                    horizontalAlignment: Text.AlignHCenter
+                                    elide: Text.ElideRight
                                     font.family: "Google Sans Flex, Google Sans, sans-serif"
-                                    font.pixelSize: 11
+                                    font.pixelSize: 10
                                     font.weight: isSelected ? Font.DemiBold : Font.Normal
                                     color: isSelected ? root.foreground : root.textMuted
                                 }
 
                                 Rectangle {
-                                    implicitWidth: colBadgeText.implicitWidth + 8
-                                    implicitHeight: 16
+                                    Layout.preferredWidth: colBadgeText.implicitWidth + 7
+                                    Layout.preferredHeight: 15
+                                    Layout.alignment: Qt.AlignVCenter
                                     radius: 8
                                     color: isSelected ? Qt.alpha(root.foreground, 0.22) : Qt.alpha(root.textColor, 0.06)
 
@@ -3189,9 +3199,9 @@ RowLayout {
 
                     Repeater {
                         model: [
-                            { "key": "todo", "label": qsTr("To Do"), "icon": "format_list_bulleted", "color": root.textMuted },
-                            { "key": "ongoing", "label": qsTr("Ongoing"), "icon": "hourglass_top", "color": Colors.cfg.warning },
-                            { "key": "done", "label": qsTr("Done"), "icon": "check_circle", "color": (Colors.cfg.success ? Colors.cfg.success : root.color1) }
+                            { "key": "todo", "label": I18n.tr("To Do"), "icon": "format_list_bulleted", "color": root.textMuted },
+                            { "key": "ongoing", "label": I18n.tr("Ongoing"), "icon": "hourglass_top", "color": Colors.cfg.warning },
+                            { "key": "done", "label": I18n.tr("Done"), "icon": "check_circle", "color": (Colors.cfg.success ? Colors.cfg.success : root.color1) }
                         ]
 
                         delegate: Rectangle {
@@ -3500,15 +3510,15 @@ RowLayout {
                                                         Text {
                                                             text: {
                                                                 if (kbCardRoot.dragX > 20) {
-                                                                    if (kbCardRoot.currentColumn === "todo") return qsTr("Move to Ongoing");
-                                                                    if (kbCardRoot.currentColumn === "ongoing") return qsTr("Move to Done");
-                                                                    return qsTr("Already in Done");
+                                                                    if (kbCardRoot.currentColumn === "todo") return I18n.tr("Move to Ongoing");
+                                                                    if (kbCardRoot.currentColumn === "ongoing") return I18n.tr("Move to Done");
+                                                                    return I18n.tr("Already in Done");
                                                                 } else if (kbCardRoot.dragX < -20) {
-                                                                    if (kbCardRoot.currentColumn === "done") return qsTr("Move to Ongoing");
-                                                                    if (kbCardRoot.currentColumn === "ongoing") return qsTr("Move to To Do");
-                                                                    return qsTr("Already in To Do");
+                                                                    if (kbCardRoot.currentColumn === "done") return I18n.tr("Move to Ongoing");
+                                                                    if (kbCardRoot.currentColumn === "ongoing") return I18n.tr("Move to To Do");
+                                                                    return I18n.tr("Already in To Do");
                                                                 }
-                                                                return qsTr("Move column");
+                                                                return I18n.tr("Move column");
                                                             }
                                                             font.family: "Google Sans Flex, Google Sans, sans-serif"
                                                             font.pixelSize: 12
@@ -3856,7 +3866,7 @@ RowLayout {
                                                                     Text {
                                                                         anchors.fill: parent
                                                                         verticalAlignment: Text.AlignVCenter
-                                                                        text: qsTr("+ Add step... (Enter)")
+                                                                        text: I18n.tr("+ Add step... (Enter)")
                                                                         font.family: "Google Sans"
                                                                         font.pixelSize: 11
                                                                         color: root.textMuted
@@ -3928,7 +3938,7 @@ RowLayout {
                                                             radius: 5
                                                             color: addSubH.hovered ? Qt.alpha(root.color1, 0.2) : "transparent"
                                                             ToolTip.visible: addSubH.hovered
-                                                            ToolTip.text: qsTr("Add checklist")
+                                                            ToolTip.text: I18n.tr("Add checklist")
 
                                                             Text {
                                                                 anchors.centerIn: parent
@@ -3957,7 +3967,7 @@ RowLayout {
                                                             radius: 5
                                                             color: kbEditH.hovered ? Qt.alpha(root.color1, 0.2) : "transparent"
                                                             ToolTip.visible: kbEditH.hovered
-                                                            ToolTip.text: qsTr("Edit task")
+                                                            ToolTip.text: I18n.tr("Edit task")
 
                                                             Text {
                                                                 anchors.centerIn: parent
@@ -3983,7 +3993,7 @@ RowLayout {
                                                             radius: 5
                                                             color: kbDelH.hovered ? Qt.alpha(Colors.cfg.error, 0.2) : "transparent"
                                                             ToolTip.visible: kbDelH.hovered
-                                                            ToolTip.text: qsTr("Delete task")
+                                                            ToolTip.text: I18n.tr("Delete task")
 
                                                             Text {
                                                                 anchors.centerIn: parent
@@ -4021,7 +4031,7 @@ RowLayout {
 
                                                         Text {
                                                             Layout.fillWidth: true
-                                                            text: qsTr("Delete?")
+                                                            text: I18n.tr("Delete?")
                                                             font.family: "Google Sans"
                                                             font.pixelSize: 11
                                                             font.weight: Font.DemiBold
@@ -4087,7 +4097,7 @@ RowLayout {
 
                                             Text {
                                                 anchors.centerIn: parent
-                                                text: qsTr("Empty")
+                                                text: I18n.tr("Empty")
                                                 font.family: "Google Sans"
                                                 font.pixelSize: 10
                                                 color: root.textMuted

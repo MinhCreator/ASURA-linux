@@ -214,7 +214,7 @@ PanelWindow {
                     // 1. Edit Widgets, Bar and Dock - DIY Mode
                     DesktopMenuAction {
                         icon: "dashboard_customize"
-                        label: qsTr("Edit Layout (DIY Mode)")
+                        label: I18n.tr("Edit Layout (DIY Mode)")
                         accent: true
                         onTriggered: {
                             DesktopWidgetService.enterDiyMode(ctxWin.screenName);
@@ -234,7 +234,7 @@ PanelWindow {
                     // 2. Change Wallpaper
                     DesktopMenuAction {
                         icon: "wallpaper"
-                        label: qsTr("Change Wallpaper")
+                        label: I18n.tr("Change Wallpaper")
                         onTriggered: {
                             DesktopWidgetService.closeContextMenu();
                             MenuService.toggleWallpaperRequested(ctxWin.screenName);
@@ -244,7 +244,7 @@ PanelWindow {
                     // 3. Appearance Settings
                     DesktopMenuAction {
                         icon: "palette"
-                        label: qsTr("Appearance Settings")
+                        label: I18n.tr("Appearance Settings")
                         onTriggered: {
                             DesktopWidgetService.closeContextMenu();
                             SettingsService.open("appearance");
@@ -254,7 +254,7 @@ PanelWindow {
                     // 4. Open Terminal
                     DesktopMenuAction {
                         icon: "terminal"
-                        label: qsTr("Open Terminal")
+                        label: I18n.tr("Open Terminal")
                         onTriggered: {
                             DesktopWidgetService.closeContextMenu();
                             DesktopWidgetService.openDefaultTerminal();

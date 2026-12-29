@@ -18,7 +18,7 @@ Item {
     property bool hasBackup: false
     property string backupVersion: ""
     property string releaseNotes: ""
-    property string statusMessage: qsTr("System is up to date")
+    property string statusMessage: I18n.tr("System is up to date")
     property double lastCheckTimestamp: 0
     property string lastCheckStr: ""
     property bool lastCheckWasAuto: false
@@ -203,14 +203,14 @@ Item {
     // Interactive preview sequence timer (for live testing without modifying files)
     property int _previewStep: 0
     readonly property var _previewSteps: [
-        { "stage": "preparing",   "prog": 0.06, "msg": qsTr("Preparing update (dev)...") },
-        { "stage": "downloading", "prog": 0.22, "msg": qsTr("Downloading Asura Shell package (35%)...") },
-        { "stage": "downloading", "prog": 0.44, "msg": qsTr("Downloading Asura Shell package (96%)...") },
-        { "stage": "extracting",  "prog": 0.58, "msg": qsTr("Extracting update archive...") },
-        { "stage": "backup",      "prog": 0.68, "msg": qsTr("Creating rollback snapshot...") },
-        { "stage": "syncing",     "prog": 0.80, "msg": qsTr("Syncing Asura Shell files...") },
-        { "stage": "migrating",   "prog": 0.94, "msg": qsTr("Running migrations & building liquid engine...") },
-        { "stage": "complete",    "prog": 1.00, "msg": qsTr("Update installed successfully!") }
+        { "stage": "preparing",   "prog": 0.06, "msg": I18n.tr("Preparing update (dev)...") },
+        { "stage": "downloading", "prog": 0.22, "msg": I18n.tr("Downloading Asura Shell package (35%)...") },
+        { "stage": "downloading", "prog": 0.44, "msg": I18n.tr("Downloading Asura Shell package (96%)...") },
+        { "stage": "extracting",  "prog": 0.58, "msg": I18n.tr("Extracting update archive...") },
+        { "stage": "backup",      "prog": 0.68, "msg": I18n.tr("Creating rollback snapshot...") },
+        { "stage": "syncing",     "prog": 0.80, "msg": I18n.tr("Syncing Asura Shell files...") },
+        { "stage": "migrating",   "prog": 0.94, "msg": I18n.tr("Running migrations & building liquid engine...") },
+        { "stage": "complete",    "prog": 1.00, "msg": I18n.tr("Update installed successfully!") }
     ]
 
     Timer {
@@ -354,7 +354,7 @@ Item {
         if (root.updating || root.rollingBack) return;
         previewStepTimer.stop();
         root._previewStep = 0;
-        root._beginInteractiveOverlay("preview", qsTr("Preparing update preview..."));
+        root._beginInteractiveOverlay("preview", I18n.tr("Preparing update preview..."));
         previewStepTimer.restart();
     }
 
@@ -417,13 +417,13 @@ Item {
                 readBranchProc.running = true;
                 root.updateAvailable = false;
                 root.currentVersion = root.latestVersion;
-                root.statusMessage = qsTr("Updated successfully! Reloading shell...");
+                root.statusMessage = I18n.tr("Updated successfully! Reloading shell...");
 
                 try {
                     NotificationService.addNotification(
-                        qsTr("Asura Shell"),
-                        qsTr("Update Completed"),
-                        qsTr("Successfully updated to %1. Reloading interface...").arg(root.latestVersion),
+                        I18n.tr("Asura Shell"),
+                        I18n.tr("Update Completed"),
+                        I18n.tr("Successfully updated to %1. Reloading interface...").arg(root.latestVersion),
                         "system-software-update"
                     );
                 } catch (e) {
@@ -433,7 +433,7 @@ Item {
                 if (root.interactiveUpdateActive) {
                     root.progress = 1.0;
                     root.stageId = "complete";
-                    root.stageMessage = qsTr("Updated to %1! Reloading shell...").arg(root.latestVersion);
+                    root.stageMessage = I18n.tr("Updated to %1! Reloading shell...").arg(root.latestVersion);
                     root.overlayPhase = "completing";
                     root._writeRevealMarker(root.latestVersion);
                 }
@@ -442,12 +442,12 @@ Item {
                 reloadShellTimer.interval = root.interactiveUpdateActive ? 850 : 1400;
                 reloadShellTimer.restart();
             } else {
-                root.statusMessage = qsTr("Update failed. Check terminal with 'asura update'.");
+                root.statusMessage = I18n.tr("Update failed. Check terminal with 'asura update'.");
                 try {
                     NotificationService.addNotification(
-                        qsTr("Asura Shell"),
-                        qsTr("Update Failed"),
-                        qsTr("Could not complete update. Check terminal logs."),
+                        I18n.tr("Asura Shell"),
+                        I18n.tr("Update Failed"),
+                        I18n.tr("Could not complete update. Check terminal logs."),
                         "dialog-error"
                     );
                 } catch (e) {
@@ -495,12 +495,12 @@ Item {
             if (exitCode === 0) {
                 readVersionProc.running = true;
                 readBranchProc.running = true;
-                root.statusMessage = qsTr("Restored previous version. Reloading shell...");
+                root.statusMessage = I18n.tr("Restored previous version. Reloading shell...");
                 try {
                     NotificationService.addNotification(
-                        qsTr("Asura Shell"),
-                        qsTr("Rollback Completed"),
-                        qsTr("Restored previous version (%1). Reloading interface...").arg(root.backupVersion || root.currentVersion),
+                        I18n.tr("Asura Shell"),
+                        I18n.tr("Rollback Completed"),
+                        I18n.tr("Restored previous version (%1). Reloading interface...").arg(root.backupVersion || root.currentVersion),
                         "history"
                     );
                 } catch (e) {}
@@ -508,7 +508,7 @@ Item {
                 if (root.interactiveUpdateActive) {
                     root.progress = 1.0;
                     root.stageId = "complete";
-                    root.stageMessage = qsTr("Restored %1! Reloading shell...").arg(root.backupVersion || root.currentVersion);
+                    root.stageMessage = I18n.tr("Restored %1! Reloading shell...").arg(root.backupVersion || root.currentVersion);
                     root.overlayPhase = "completing";
                     root._writeRevealMarker(root.backupVersion || root.currentVersion);
                 }
@@ -517,12 +517,12 @@ Item {
                 reloadShellTimer.interval = root.interactiveUpdateActive ? 850 : 1400;
                 reloadShellTimer.restart();
             } else {
-                root.statusMessage = qsTr("Rollback failed. Check terminal with 'asura rollback'.");
+                root.statusMessage = I18n.tr("Rollback failed. Check terminal with 'asura rollback'.");
                 try {
                     NotificationService.addNotification(
-                        qsTr("Asura Shell"),
-                        qsTr("Rollback Failed"),
-                        qsTr("Could not restore backup. Check terminal logs."),
+                        I18n.tr("Asura Shell"),
+                        I18n.tr("Rollback Failed"),
+                        I18n.tr("Could not restore backup. Check terminal logs."),
                         "dialog-error"
                     );
                 } catch (e) {}
@@ -542,7 +542,7 @@ Item {
 
         root.checking = true;
         root.lastCheckWasAuto = isAuto;
-        root.statusMessage = qsTr("Checking for updates...");
+        root.statusMessage = I18n.tr("Checking for updates...");
 
         var cmd = [root.asuraBin, "update", "--check", "--json"];
         if (force) {
@@ -557,7 +557,7 @@ Item {
 
         previewStepTimer.stop();
         root.updating = true;
-        root.statusMessage = qsTr("Applying update...");
+        root.statusMessage = I18n.tr("Applying update...");
 
         if (isAuto) {
             // Silent background auto-update: NEVER interrupt the user with the fullscreen overlay
@@ -567,7 +567,7 @@ Item {
             return;
         }
 
-        root._beginInteractiveOverlay("update", qsTr("Preparing update..."));
+        root._beginInteractiveOverlay("update", I18n.tr("Preparing update..."));
         launchProcDelayTimer.restart();
     }
 
@@ -576,8 +576,8 @@ Item {
 
         previewStepTimer.stop();
         root.rollingBack = true;
-        root.statusMessage = qsTr("Restoring previous version...");
-        root._beginInteractiveOverlay("rollback", qsTr("Preparing rollback..."));
+        root.statusMessage = I18n.tr("Restoring previous version...");
+        root._beginInteractiveOverlay("rollback", I18n.tr("Preparing rollback..."));
         launchProcDelayTimer.restart();
     }
 
@@ -609,20 +609,20 @@ Item {
                 root.lastCheckStr = Qt.formatTime(d, is24 ? "HH:mm" : "hh:mm AP");
 
                 if (root.updateAvailable) {
-                    root.statusMessage = qsTr("Update available (%1)").arg(root.latestVersion);
+                    root.statusMessage = I18n.tr("Update available (%1)").arg(root.latestVersion);
                     if (Config.cfg && Config.cfg.autoUpdate && !root.updating) {
                         console.log("[UpdateService] Auto-update active, applying update silently in background...");
                         root.applyUpdate(true);
                     }
                 } else {
-                    root.statusMessage = qsTr("Asura Shell is up to date");
+                    root.statusMessage = I18n.tr("Asura Shell is up to date");
                 }
 
                 root.checkFinished(true, root.updateAvailable);
             }
         } catch (e) {
             console.log("[UpdateService] Parse error:", e, "output was:", raw);
-            root.statusMessage = qsTr("Update check completed");
+            root.statusMessage = I18n.tr("Update check completed");
             root.checkFinished(false, false);
         }
     }

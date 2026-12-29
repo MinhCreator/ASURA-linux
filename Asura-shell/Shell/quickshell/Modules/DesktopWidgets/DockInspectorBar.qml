@@ -59,7 +59,7 @@ Rectangle {
             }
 
             Text {
-                text: qsTr("Dock")
+                text: I18n.tr("Dock")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
@@ -83,10 +83,10 @@ Rectangle {
 
                 Repeater {
                     model: [
-                        { "id": "bottom", "label": qsTr("Bottom") },
-                        { "id": "top", "label": qsTr("Top") },
-                        { "id": "left", "label": qsTr("Left") },
-                        { "id": "right", "label": qsTr("Right") }
+                        { "id": "bottom", "label": I18n.tr("Bottom") },
+                        { "id": "top", "label": I18n.tr("Top") },
+                        { "id": "left", "label": I18n.tr("Left") },
+                        { "id": "right", "label": I18n.tr("Right") }
                     ]
 
                     delegate: Rectangle {
@@ -131,7 +131,7 @@ Rectangle {
             spacing: 6
 
             Text {
-                text: qsTr("Size")
+                text: I18n.tr("Size")
                 font.family: "Google Sans"
                 font.pixelSize: 11
                 font.weight: Font.Medium
@@ -209,9 +209,9 @@ Rectangle {
 
                 Repeater {
                     model: [
-                        { "id": "dodge", "label": qsTr("Dodge") },
-                        { "id": "always", "label": qsTr("Always") },
-                        { "id": "autohide", "label": qsTr("Auto-hide") }
+                        { "id": "dodge", "label": I18n.tr("Dodge") },
+                        { "id": "always", "label": I18n.tr("Always") },
+                        { "id": "autohide", "label": I18n.tr("Auto-hide") }
                     ]
 
                     delegate: Rectangle {
@@ -273,7 +273,7 @@ Rectangle {
 
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Launcher")
+                    text: I18n.tr("Launcher")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.weight: Config.dockShowLauncher ? Font.DemiBold : Font.Medium
@@ -314,7 +314,7 @@ Rectangle {
 
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Magnify")
+                    text: I18n.tr("Magnify")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.weight: Config.dockMagnification ? Font.DemiBold : Font.Medium

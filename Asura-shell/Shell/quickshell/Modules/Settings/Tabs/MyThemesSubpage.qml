@@ -77,13 +77,13 @@ ColumnLayout {
     }
 
     readonly property var allAppearanceModules: [
-        { "id": "wallpaper", "name": qsTr("Wallpaper"), "icon": "wallpaper" },
-        { "id": "colors", "name": qsTr("Colors"), "icon": "palette" },
-        { "id": "bar", "name": qsTr("Bar"), "icon": "toolbar" },
-        { "id": "dock", "name": qsTr("Dock"), "icon": "dock_to_bottom" },
-        { "id": "windows", "name": qsTr("Windows"), "icon": "space_dashboard" },
-        { "id": "launcher", "name": qsTr("Launcher"), "icon": "rocket_launch" },
-        { "id": "apptheming", "name": qsTr("App Theming"), "icon": "format_paint" }
+        { "id": "wallpaper", "name": I18n.tr("Wallpaper"), "icon": "wallpaper" },
+        { "id": "colors", "name": I18n.tr("Colors"), "icon": "palette" },
+        { "id": "bar", "name": I18n.tr("Bar"), "icon": "toolbar" },
+        { "id": "dock", "name": I18n.tr("Dock"), "icon": "dock_to_bottom" },
+        { "id": "windows", "name": I18n.tr("Windows"), "icon": "space_dashboard" },
+        { "id": "launcher", "name": I18n.tr("Launcher"), "icon": "rocket_launch" },
+        { "id": "apptheming", "name": I18n.tr("App Theming"), "icon": "format_paint" }
     ]
     readonly property var defaultModuleIds: ["wallpaper", "colors", "bar", "dock", "windows", "launcher", "apptheming"]
     property var selectedModulesToSave: ["wallpaper", "colors", "bar", "dock", "windows", "launcher", "apptheming"]
@@ -104,13 +104,13 @@ ColumnLayout {
 
     function moduleMeta(modId) {
         var key = String(modId || "").toLowerCase();
-        if (key === "wallpaper") return { "icon": "wallpaper", "name": qsTr("Wallpaper") };
-        if (key === "colors" || key === "theme") return { "icon": "palette", "name": qsTr("Colors") };
-        if (key === "bar") return { "icon": "toolbar", "name": qsTr("Bar") };
-        if (key === "dock") return { "icon": "dock_to_bottom", "name": qsTr("Dock") };
-        if (key === "windows") return { "icon": "space_dashboard", "name": qsTr("Windows") };
-        if (key === "launcher") return { "icon": "rocket_launch", "name": qsTr("Launcher") };
-        if (key === "apptheming" || key === "app theming") return { "icon": "format_paint", "name": qsTr("Theming") };
+        if (key === "wallpaper") return { "icon": "wallpaper", "name": I18n.tr("Wallpaper") };
+        if (key === "colors" || key === "theme") return { "icon": "palette", "name": I18n.tr("Colors") };
+        if (key === "bar") return { "icon": "toolbar", "name": I18n.tr("Bar") };
+        if (key === "dock") return { "icon": "dock_to_bottom", "name": I18n.tr("Dock") };
+        if (key === "windows") return { "icon": "space_dashboard", "name": I18n.tr("Windows") };
+        if (key === "launcher") return { "icon": "rocket_launch", "name": I18n.tr("Launcher") };
+        if (key === "apptheming" || key === "app theming") return { "icon": "format_paint", "name": I18n.tr("Theming") };
         return null;
     }
 
@@ -213,39 +213,39 @@ ColumnLayout {
         }
         function onThemeApplied(id, name) {
             if (root && typeof root.showToast === "function")
-                root.showToast(qsTr("Applied theme '%1'").arg(name), "style");
+                root.showToast(I18n.tr("Applied theme '%1'").arg(name), "style");
             PresetService.loadThemes();
         }
         function onThemeDeleted(id) {
             if (root && typeof root.showToast === "function")
-                root.showToast(qsTr("Theme deleted"), "delete");
+                root.showToast(I18n.tr("Theme deleted"), "delete");
             myThemesCol.confirmingActionId = "";
             myThemesCol.confirmingActionType = "";
             PresetService.loadThemes();
         }
         function onThemeExported(id, destPath) {
             if (root && typeof root.showToast === "function")
-                root.showToast(qsTr("Theme exported"), "upload");
+                root.showToast(I18n.tr("Theme exported"), "upload");
         }
         function onThemeImported(id, name) {
             if (root && typeof root.showToast === "function")
-                root.showToast(qsTr("Imported theme '%1'").arg(name), "download");
+                root.showToast(I18n.tr("Imported theme '%1'").arg(name), "download");
             PresetService.loadThemes();
         }
         function onThemesBatchDeleted(count) {
             myThemesCol.exitSelectionMode();
             if (root && typeof root.showToast === "function")
-                root.showToast(count === 1 ? qsTr("1 theme deleted") : qsTr("%1 themes deleted").arg(count), "delete");
+                root.showToast(count === 1 ? I18n.tr("1 theme deleted") : I18n.tr("%1 themes deleted").arg(count), "delete");
             PresetService.loadThemes();
         }
         function onThemesBatchExported(count, destPath) {
             myThemesCol.exitSelectionMode();
             if (root && typeof root.showToast === "function")
-                root.showToast(count === 1 ? qsTr("1 theme exported") : qsTr("%1 themes exported").arg(count), "upload");
+                root.showToast(count === 1 ? I18n.tr("1 theme exported") : I18n.tr("%1 themes exported").arg(count), "upload");
         }
         function onThemesBatchImported(count) {
             if (root && typeof root.showToast === "function")
-                root.showToast(count === 1 ? qsTr("1 theme imported") : qsTr("%1 themes imported").arg(count), "download");
+                root.showToast(count === 1 ? I18n.tr("1 theme imported") : I18n.tr("%1 themes imported").arg(count), "download");
             PresetService.loadThemes();
         }
         function onThemeError(message) {
@@ -256,8 +256,8 @@ ColumnLayout {
 
     // Header
     SettingSectionHeader {
-        title: qsTr("My Themes")
-        description: qsTr("Save and switch your visual style: Wallpaper, Colors, Bar, Windows, Launcher, and App Theming")
+        title: I18n.tr("My Themes")
+        description: I18n.tr("Save and switch your visual style: Wallpaper, Colors, Bar, Windows, Launcher, and App Theming")
         icon: "style"
 
         extraContent: RowLayout {
@@ -272,7 +272,7 @@ ColumnLayout {
                 Text {
                     id: themeCountText
                     anchors.centerIn: parent
-                    text: (PresetService.themes ? PresetService.themes.length : 0) + " " + qsTr("themes")
+                    text: (PresetService.themes ? PresetService.themes.length : 0) + " " + I18n.tr("themes")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.weight: Font.Medium
@@ -282,7 +282,7 @@ ColumnLayout {
 
             SettingButton {
                 visible: PresetService.themes && PresetService.themes.length > 0
-                text: myThemesCol.selectionMode ? qsTr("Done") : qsTr("Select")
+                text: myThemesCol.selectionMode ? I18n.tr("Done") : I18n.tr("Select")
                 icon: myThemesCol.selectionMode ? "check" : "checklist"
                 variant: "secondary"
                 compact: true
@@ -297,7 +297,7 @@ ColumnLayout {
             }
 
             SettingButton {
-                text: qsTr("Import")
+                text: I18n.tr("Import")
                 icon: "download"
                 variant: "secondary"
                 compact: true
@@ -348,7 +348,7 @@ ColumnLayout {
             }
 
             Text {
-                text: qsTr("%1 selected").arg(myThemesCol.selectedCount)
+                text: I18n.tr("%1 selected").arg(myThemesCol.selectedCount)
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
@@ -376,7 +376,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: myThemesCol.allVisibleSelected ? qsTr("Deselect All") : qsTr("Select All")
+                        text: myThemesCol.allVisibleSelected ? I18n.tr("Deselect All") : I18n.tr("Select All")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.weight: Font.Medium
@@ -419,7 +419,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Export Selected")
+                        text: I18n.tr("Export Selected")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.weight: Font.Medium
@@ -468,7 +468,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Delete Selected")
+                        text: I18n.tr("Delete Selected")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.weight: Font.Medium
@@ -509,8 +509,8 @@ ColumnLayout {
                 Text {
                     Layout.fillWidth: true
                     text: myThemesCol.deletableSelectedCount === 1
-                        ? qsTr("Delete 1 selected theme?")
-                        : qsTr("Delete %1 selected themes?").arg(myThemesCol.deletableSelectedCount)
+                        ? I18n.tr("Delete 1 selected theme?")
+                        : I18n.tr("Delete %1 selected themes?").arg(myThemesCol.deletableSelectedCount)
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
@@ -519,7 +519,7 @@ ColumnLayout {
 
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("This permanently removes the selected custom themes and their archived wallpapers.")
+                    text: I18n.tr("This permanently removes the selected custom themes and their archived wallpapers.")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     color: root.textMuted
@@ -527,14 +527,14 @@ ColumnLayout {
             }
 
             SettingButton {
-                text: qsTr("Cancel")
+                text: I18n.tr("Cancel")
                 variant: "ghost"
                 compact: true
                 onClicked: myThemesCol.confirmingBatchDelete = false
             }
 
             SettingButton {
-                text: qsTr("Delete (%1)").arg(myThemesCol.deletableSelectedCount)
+                text: I18n.tr("Delete (%1)").arg(myThemesCol.deletableSelectedCount)
                 icon: "delete"
                 variant: "danger"
                 compact: true
@@ -581,7 +581,7 @@ ColumnLayout {
 
                     Text {
                         anchors.fill: parent
-                        text: qsTr("Filter themes...")
+                        text: I18n.tr("Filter themes...")
                         color: root.textMuted
                         font.family: "Google Sans"
                         font.pixelSize: 12
@@ -607,7 +607,7 @@ ColumnLayout {
         }
 
         SettingButton {
-            text: myThemesCol.showSaveCard ? qsTr("Cancel") : qsTr("Save Current Theme")
+            text: myThemesCol.showSaveCard ? I18n.tr("Cancel") : I18n.tr("Save Current Theme")
             icon: myThemesCol.showSaveCard ? "close" : "add"
             variant: myThemesCol.showSaveCard ? "secondary" : "primary"
             onClicked: {
@@ -638,7 +638,7 @@ ColumnLayout {
             }
 
             Text {
-                text: qsTr("Save Current Appearance as Theme")
+                text: I18n.tr("Save Current Appearance as Theme")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
@@ -648,7 +648,7 @@ ColumnLayout {
             Item { Layout.fillWidth: true }
 
             Text {
-                text: qsTr("Only visual Appearance settings are stored")
+                text: I18n.tr("Only visual Appearance settings are stored")
                 font.family: "Google Sans"
                 font.pixelSize: 11
                 color: root.textMuted
@@ -693,8 +693,8 @@ ColumnLayout {
 
                         Text {
                             text: (Config.cfg && Config.cfg.colorsAutoGenerate)
-                                ? qsTr("Dynamic Palette")
-                                : ((Config.cfg && Config.cfg.theme) ? Config.cfg.theme.toUpperCase() : qsTr("Current Palette"))
+                                ? I18n.tr("Dynamic Palette")
+                                : ((Config.cfg && Config.cfg.theme) ? Config.cfg.theme.toUpperCase() : I18n.tr("Current Palette"))
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             font.weight: Font.DemiBold
@@ -710,7 +710,7 @@ ColumnLayout {
                             Text {
                                 id: curModeLbl
                                 anchors.centerIn: parent
-                                text: (Config.cfg && Config.cfg.isDarkMode) ? qsTr("Dark") : qsTr("Light")
+                                text: (Config.cfg && Config.cfg.isDarkMode) ? I18n.tr("Dark") : I18n.tr("Light")
                                 font.family: "Google Sans"
                                 font.pixelSize: 10
                                 font.weight: Font.Medium
@@ -737,7 +737,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Included Appearance Modules")
+                text: I18n.tr("Included Appearance Modules")
                 font.family: "Google Sans"
                 font.pixelSize: 11
                 font.weight: Font.DemiBold
@@ -842,7 +842,7 @@ ColumnLayout {
 
                         Text {
                             anchors.fill: parent
-                            text: qsTr("Enter a theme name (e.g. Midnight Indigo, Warm Paper)...")
+                            text: I18n.tr("Enter a theme name (e.g. Midnight Indigo, Warm Paper)...")
                             color: root.textMuted
                             font.family: "Google Sans"
                             font.pixelSize: 12
@@ -855,7 +855,7 @@ ColumnLayout {
 
             SettingButton {
                 id: saveThemeBtn
-                text: qsTr("Save Theme")
+                text: I18n.tr("Save Theme")
                 icon: "save"
                 variant: "primary"
                 disabled: myThemesCol.selectedModulesToSave.length === 0
@@ -894,8 +894,8 @@ ColumnLayout {
             Text {
                 Layout.alignment: Qt.AlignHCenter
                 text: (PresetService.themes && PresetService.themes.length > 0)
-                    ? qsTr("No themes found matching '%1'").arg(myThemesCol.searchQuery)
-                    : qsTr("No themes saved yet")
+                    ? I18n.tr("No themes found matching '%1'").arg(myThemesCol.searchQuery)
+                    : I18n.tr("No themes saved yet")
                 font.family: "Google Sans"
                 font.pixelSize: 14
                 font.weight: Font.DemiBold
@@ -905,8 +905,8 @@ ColumnLayout {
             Text {
                 Layout.alignment: Qt.AlignHCenter
                 text: (PresetService.themes && PresetService.themes.length > 0)
-                    ? qsTr("Try clearing your search filter")
-                    : qsTr("Click '+ Save Current Theme' above to save your visual setup")
+                    ? I18n.tr("Try clearing your search filter")
+                    : I18n.tr("Click '+ Save Current Theme' above to save your visual setup")
                 font.family: "Google Sans"
                 font.pixelSize: 11
                 color: root.textMuted
@@ -1044,7 +1044,7 @@ ColumnLayout {
                                     }
 
                                     Text {
-                                        text: qsTr("DEFAULT")
+                                        text: I18n.tr("DEFAULT")
                                         font.family: "Google Sans"
                                         font.pixelSize: 9
                                         font.bold: true
@@ -1095,7 +1095,7 @@ ColumnLayout {
                                 }
 
                                 Text {
-                                    text: (themeCard.modelData.theme || qsTr("Theme")) + (themeCard.modelData.isDarkMode ? " • Dark" : " • Light")
+                                    text: (themeCard.modelData.theme || I18n.tr("Theme")) + (themeCard.modelData.isDarkMode ? " • Dark" : " • Light")
                                     font.family: "Google Sans"
                                     font.pixelSize: 10
                                     font.weight: Font.Medium
@@ -1123,7 +1123,7 @@ ColumnLayout {
 
                                 Text {
                                     Layout.fillWidth: true
-                                    text: themeCard.modelData.name || qsTr("Untitled Theme")
+                                    text: themeCard.modelData.name || I18n.tr("Untitled Theme")
                                     font.family: "Google Sans"
                                     font.pixelSize: 13
                                     font.weight: Font.DemiBold
@@ -1215,7 +1215,7 @@ ColumnLayout {
                                         }
 
                                         Text {
-                                            text: themeCard.isActiveTheme ? qsTr("Active") : qsTr("Apply")
+                                            text: themeCard.isActiveTheme ? I18n.tr("Active") : I18n.tr("Apply")
                                             font.family: "Google Sans"
                                             font.pixelSize: 12
                                             font.weight: Font.Medium
@@ -1255,7 +1255,7 @@ ColumnLayout {
                                         }
 
                                         Text {
-                                            text: qsTr("Update")
+                                            text: I18n.tr("Update")
                                             font.family: "Google Sans"
                                             font.pixelSize: 12
                                             font.weight: Font.Medium
@@ -1280,7 +1280,7 @@ ColumnLayout {
                                     radius: Config.m3PillRadius(implicitHeight)
                                     color: exportThemeBtnH.hovered ? Colors.m3SecondaryContainer : Colors.m3SurfaceContainerHigh
                                     ToolTip.visible: exportThemeBtnH.hovered
-                                    ToolTip.text: qsTr("Export theme archive")
+                                    ToolTip.text: I18n.tr("Export theme archive")
 
                                     Behavior on color { ColorAnimation { duration: 130; easing.type: Easing.OutCubic } }
 
@@ -1318,7 +1318,7 @@ ColumnLayout {
                                     radius: Config.m3PillRadius(implicitHeight)
                                     color: delThemeBtnH.hovered ? Qt.alpha(Colors.cfg.error, 0.24) : Qt.alpha(Colors.cfg.error, 0.14)
                                     ToolTip.visible: delThemeBtnH.hovered
-                                    ToolTip.text: qsTr("Delete theme")
+                                    ToolTip.text: I18n.tr("Delete theme")
 
                                     Behavior on color { ColorAnimation { duration: 130; easing.type: Easing.OutCubic } }
 
@@ -1354,8 +1354,8 @@ ColumnLayout {
                             Text {
                                 Layout.fillWidth: true
                                 text: myThemesCol.confirmingActionType === "delete"
-                                    ? qsTr("Delete theme '%1'?").arg(themeCard.modelData.name)
-                                    : qsTr("Update '%1' with current Appearance?").arg(themeCard.modelData.name)
+                                    ? I18n.tr("Delete theme '%1'?").arg(themeCard.modelData.name)
+                                    : I18n.tr("Update '%1' with current Appearance?").arg(themeCard.modelData.name)
                                 font.family: "Google Sans"
                                 font.pixelSize: 12
                                 font.weight: Font.DemiBold
@@ -1366,8 +1366,8 @@ ColumnLayout {
                             Text {
                                 Layout.fillWidth: true
                                 text: myThemesCol.confirmingActionType === "delete"
-                                    ? qsTr("Removes this theme and its saved wallpaper copy.")
-                                    : qsTr("Replaces this theme with your current Wallpaper, Colors, Bar, Windows, Launcher, and App Theming.")
+                                    ? I18n.tr("Removes this theme and its saved wallpaper copy.")
+                                    : I18n.tr("Replaces this theme with your current Wallpaper, Colors, Bar, Windows, Launcher, and App Theming.")
                                 font.family: "Google Sans"
                                 font.pixelSize: 10
                                 color: root.textMuted
@@ -1382,7 +1382,7 @@ ColumnLayout {
 
                                 SettingButton {
                                     Layout.fillWidth: true
-                                    text: myThemesCol.confirmingActionType === "delete" ? qsTr("Delete") : qsTr("Update")
+                                    text: myThemesCol.confirmingActionType === "delete" ? I18n.tr("Delete") : I18n.tr("Update")
                                     variant: myThemesCol.confirmingActionType === "delete" ? "danger" : "primary"
                                     compact: true
                                     onClicked: {
@@ -1397,7 +1397,7 @@ ColumnLayout {
                                 }
 
                                 SettingButton {
-                                    text: qsTr("Cancel")
+                                    text: I18n.tr("Cancel")
                                     variant: "ghost"
                                     compact: true
                                     onClicked: {

@@ -192,7 +192,7 @@ PanelWindow {
 
                             Text {
                                 Layout.fillWidth: true
-                                text: winRow.modelData.title || qsTr("Window")
+                                text: winRow.modelData.title || I18n.tr("Window")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 color: winRowMa.containsMouse ? Colors.m3OnSecondaryContainer : Colors.cfg.textBright
@@ -243,7 +243,7 @@ PanelWindow {
 
                         Text {
                             Layout.fillWidth: true
-                            text: (menuWin.targetItem && menuWin.targetItem.isRunning) ? qsTr("New Window") : qsTr("Open")
+                            text: (menuWin.targetItem && menuWin.targetItem.isRunning) ? I18n.tr("New Window") : I18n.tr("Open")
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             color: openMa.containsMouse ? Colors.m3OnSecondaryContainer : Colors.cfg.textBright
@@ -284,7 +284,7 @@ PanelWindow {
 
                         Text {
                             Layout.fillWidth: true
-                            text: (menuWin.targetItem && menuWin.targetItem.pinned) ? qsTr("Unpin from Dock") : qsTr("Pin to Dock")
+                            text: (menuWin.targetItem && menuWin.targetItem.pinned) ? I18n.tr("Unpin from Dock") : I18n.tr("Pin to Dock")
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             color: pinMa.containsMouse ? Colors.m3OnSecondaryContainer : Colors.cfg.textBright
@@ -332,8 +332,8 @@ PanelWindow {
                         Text {
                             Layout.fillWidth: true
                             text: (menuWin.targetItem && menuWin.targetItem.windowCount > 1)
-                                ? qsTr("Close All Windows")
-                                : qsTr("Close Window")
+                                ? I18n.tr("Close All Windows")
+                                : I18n.tr("Close Window")
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             color: closeMa.containsMouse ? (Colors.cfg.error || "#ff5555") : Colors.cfg.textBright

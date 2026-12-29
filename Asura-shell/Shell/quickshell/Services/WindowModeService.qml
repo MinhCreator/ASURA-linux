@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
+import qs.Asura
 
 Singleton {
     id: root
@@ -67,15 +68,15 @@ Singleton {
     readonly property string currentLayoutDesc: {
         switch (root.currentLayout) {
         case "scrolling":
-            return qsTr("PaperWM column strip");
+            return I18n.tr("PaperWM column strip");
         case "dwindle":
-            return qsTr("Dynamic spiral tree");
+            return I18n.tr("Dynamic spiral tree");
         case "master":
-            return qsTr("Master & stack columns");
+            return I18n.tr("Master & stack columns");
         case "monocle":
-            return qsTr("Single window fullscreen");
+            return I18n.tr("Single window fullscreen");
         default:
-            return qsTr("Window organization");
+            return I18n.tr("Window organization");
         }
     }
 

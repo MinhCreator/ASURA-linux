@@ -97,19 +97,19 @@ ColumnLayout {
             model: [{
                 "mode": "pomodoro",
                 "icon": "timelapse",
-                "label": "Pomodoro"
+                "label": I18n.tr("Pomodoro")
             }, {
                 "mode": "timer",
                 "icon": "timer",
-                "label": "Timer"
+                "label": I18n.tr("Timer")
             }, {
                 "mode": "stopwatch",
                 "icon": "pace",
-                "label": "Stopwatch"
+                "label": I18n.tr("Stopwatch")
             }, {
                 "mode": "alarm",
                 "icon": "alarm",
-                "label": "Alarm"
+                "label": I18n.tr("Alarm")
             }]
 
             delegate: Rectangle {
@@ -225,13 +225,13 @@ ColumnLayout {
                                     Repeater {
                                         model: [{
                                             "key": "work",
-                                            "label": "Focus"
+                                            "label": I18n.tr("Focus")
                                         }, {
                                             "key": "shortBreak",
-                                            "label": "Short Break"
+                                            "label": I18n.tr("Short Break")
                                         }, {
                                             "key": "longBreak",
-                                            "label": "Long Break"
+                                            "label": I18n.tr("Long Break")
                                         }]
 
                                         delegate: Rectangle {
@@ -345,7 +345,7 @@ ColumnLayout {
 
                                         Text {
                                             anchors.horizontalCenter: parent.horizontalCenter
-                                            text: TimerService.pomodoroPhase === "work" ? "Focus Session" : (TimerService.pomodoroPhase === "shortBreak" ? "Short Break" : "Long Break")
+                                            text: TimerService.pomodoroPhase === "work" ? I18n.tr("Focus Session") : (TimerService.pomodoroPhase === "shortBreak" ? I18n.tr("Short Break") : I18n.tr("Long Break"))
                                             font.pixelSize: 11
                                             color: root.textMuted
                                         }
@@ -378,7 +378,7 @@ ColumnLayout {
                                     }
 
                                     Text {
-                                        text: "Cycle " + TimerService.currentCycle + "/" + TimerService.totalCycles
+                                        text: I18n.tr("Cycle") + " " + TimerService.currentCycle + "/" + TimerService.totalCycles
                                         font.pixelSize: 11
                                         font.bold: true
                                         color: root.textMuted
@@ -555,7 +555,7 @@ ColumnLayout {
                                 spacing: 8
 
                                 Text {
-                                    text: "Configuration"
+                                    text: I18n.tr("Configuration")
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: root.textMuted
@@ -588,7 +588,7 @@ ColumnLayout {
                                             Layout.fillWidth: true
 
                                             Text {
-                                                text: "Focus Time"
+                                                text: I18n.tr("Focus Time")
                                                 font.pixelSize: 10
                                                 color: root.textMuted
                                             }
@@ -709,7 +709,7 @@ ColumnLayout {
                                             Layout.fillWidth: true
 
                                             Text {
-                                                text: "Short Break"
+                                                text: I18n.tr("Short Break")
                                                 font.pixelSize: 10
                                                 color: root.textMuted
                                             }
@@ -827,7 +827,7 @@ ColumnLayout {
                                             Layout.fillWidth: true
 
                                             Text {
-                                                text: "Number of Sessions"
+                                                text: I18n.tr("Number of Sessions")
                                                 font.pixelSize: 10
                                                 color: root.textMuted
                                             }
@@ -946,7 +946,7 @@ ColumnLayout {
                                         }
 
                                         Text {
-                                            text: "long break: " + TimerService.longBreakMinutes + "min (after " + TimerService.totalCycles + " cycles)"
+                                            text: I18n.tr("Long break: %1min (after %2 cycles)").arg(TimerService.longBreakMinutes).arg(TimerService.totalCycles)
                                             font.pixelSize: 10
                                             color: root.textMuted
                                             Layout.fillWidth: true
@@ -1187,7 +1187,7 @@ ColumnLayout {
                                     spacing: 6
 
                                     Text {
-                                        text: "Define:"
+                                        text: I18n.tr("Define:")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         color: root.textMuted

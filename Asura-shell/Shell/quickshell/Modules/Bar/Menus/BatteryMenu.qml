@@ -80,7 +80,7 @@ Item {
             spacing: 10
 
             Text {
-                text: "Energy Management"
+                text: I18n.tr("Energy Management")
                 font.pixelSize: 16
                 font.bold: true
                 color: root.textColor
@@ -102,14 +102,14 @@ Item {
             readonly property string statusSubtitle: {
                 if (root.isCharging) {
                     var ttf = root.formatDuration(root.timeToFull);
-                    return ttf !== "" ? (qsTr("Charging") + " • " + ttf) : qsTr("Charging");
+                    return ttf !== "" ? (I18n.tr("Charging") + " • " + ttf) : I18n.tr("Charging");
                 }
                 if (root.isFullyCharged)
-                    return qsTr("Charged");
+                    return I18n.tr("Charged");
                 if (root.isPendingCharge)
-                    return qsTr("Plugged in");
+                    return I18n.tr("Plugged in");
                 var tte = root.formatDuration(root.timeToEmpty);
-                return tte !== "" ? (tte + " " + qsTr("left")) : "";
+                return tte !== "" ? (tte + " " + I18n.tr("left")) : "";
             }
             readonly property string statusIcon: root.isCharging
                 ? "bolt"
@@ -266,7 +266,7 @@ Item {
         }
 
         Text {
-            text: "Power Profile"
+            text: I18n.tr("Power Profile")
             font.family: "Google Sans"
             font.pixelSize: 13
             font.bold: true
@@ -319,7 +319,7 @@ Item {
 
                         Text {
                             Layout.fillWidth: true
-                            text: "Performance Mode"
+                            text: I18n.tr("Performance Mode")
                             font.pixelSize: 13
                             font.family: "Google Sans"
                             font.bold: true
@@ -328,7 +328,7 @@ Item {
 
                         Text {
                             Layout.fillWidth: true
-                            text: "Maximum performance of CPU/GPU"
+                            text: I18n.tr("Maximum performance of CPU/GPU")
                             font.family: "Google Sans"
                             font.pixelSize: 10
                             color: root.currentEnergyMode === "performance" ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.78) : Colors.cfg.textSecondary
@@ -393,7 +393,7 @@ Item {
 
                         Text {
                             Layout.fillWidth: true
-                            text: "Balanced Mode"
+                            text: I18n.tr("Balanced Mode")
                             font.pixelSize: 13
                             font.family: "Google Sans"
                             font.bold: true
@@ -402,7 +402,7 @@ Item {
 
                         Text {
                             Layout.fillWidth: true
-                            text: "Dynamic and intelligent consumption"
+                            text: I18n.tr("Dynamic and intelligent consumption")
                             font.pixelSize: 10
                             font.family: "Google Sans"
                             color: root.currentEnergyMode === "balanced" ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.78) : Colors.cfg.textSecondary
@@ -470,7 +470,7 @@ Item {
 
                         Text {
                             Layout.fillWidth: true
-                            text: "Power Saver Mode"
+                            text: I18n.tr("Power Saver Mode")
                             font.pixelSize: 13
                             font.family: "Google Sans"
                             font.bold: true
@@ -479,7 +479,7 @@ Item {
 
                         Text {
                             Layout.fillWidth: true
-                            text: "Reduces consumption for maximum autonomy"
+                            text: I18n.tr("Reduces consumption for maximum autonomy")
                             font.pixelSize: 10
                             font.family: "Google Sans"
                             color: root.currentEnergyMode === "power-saver" ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.78) : Colors.cfg.textSecondary

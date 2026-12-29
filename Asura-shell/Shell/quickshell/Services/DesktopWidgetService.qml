@@ -20,8 +20,8 @@ Singleton {
     readonly property var widgetRegistry: [
         {
             "type": "clock",
-            "name": qsTr("Clock"),
-            "description": qsTr("Customizable timepiece with styles, orientation & date"),
+            "name": I18n.tr("Clock"),
+            "description": I18n.tr("Customizable timepiece with styles, orientation & date"),
             "icon": "schedule",
             "defaultMode": "minimal",
             "minScale": 0.2,
@@ -38,22 +38,22 @@ Singleton {
             "modes": [
                 {
                     "id": "minimal",
-                    "label": qsTr("Minimal"),
-                    "desc": qsTr("Clean hours & minutes"),
+                    "label": I18n.tr("Minimal"),
+                    "desc": I18n.tr("Clean hours & minutes"),
                     "baseW": 276,
                     "baseH": 108
                 },
                 {
                     "id": "stacked",
-                    "label": qsTr("Stacked"),
-                    "desc": qsTr("Editorial hours over minutes"),
+                    "label": I18n.tr("Stacked"),
+                    "desc": I18n.tr("Editorial hours over minutes"),
                     "baseW": 182,
                     "baseH": 224
                 },
                 {
                     "id": "clock_date",
-                    "label": qsTr("Clock + Date"),
-                    "desc": qsTr("Time with weekday & date"),
+                    "label": I18n.tr("Clock + Date"),
+                    "desc": I18n.tr("Time with weekday & date"),
                     "baseW": 356,
                     "baseH": 146
                 }
@@ -61,8 +61,8 @@ Singleton {
         },
         {
             "type": "media",
-            "name": qsTr("Media Player"),
-            "description": qsTr("Now playing art, controls & progress in 4 styles"),
+            "name": I18n.tr("Media Player"),
+            "description": I18n.tr("Now playing art, controls & progress in 4 styles"),
             "icon": "music_note",
             "defaultMode": "default",
             "minScale": 0.35,
@@ -75,8 +75,8 @@ Singleton {
             "modes": [
                 {
                     "id": "default",
-                    "label": qsTr("Default"),
-                    "desc": qsTr("Interactive media player"),
+                    "label": I18n.tr("Default"),
+                    "desc": I18n.tr("Interactive media player"),
                     "baseW": 356,
                     "baseH": 130
                 }
@@ -84,8 +84,8 @@ Singleton {
         },
         {
             "type": "spectrum",
-            "name": qsTr("Audio Spectrum"),
-            "description": qsTr("Live reactive Cava audio visualizer in 6 styles"),
+            "name": I18n.tr("Audio Spectrum"),
+            "description": I18n.tr("Live reactive Cava audio visualizer in 6 styles"),
             "icon": "graphic_eq",
             "defaultMode": "default",
             "minScale": 0.3,
@@ -98,8 +98,8 @@ Singleton {
             "modes": [
                 {
                     "id": "default",
-                    "label": qsTr("Default"),
-                    "desc": qsTr("Reactive audio spectrum"),
+                    "label": I18n.tr("Default"),
+                    "desc": I18n.tr("Reactive audio spectrum"),
                     "baseW": 380,
                     "baseH": 102
                 }
@@ -107,8 +107,8 @@ Singleton {
         },
         {
             "type": "sysmon",
-            "name": qsTr("System Monitor"),
-            "description": qsTr("Live CPU, RAM, GPU & temperature telemetry"),
+            "name": I18n.tr("System Monitor"),
+            "description": I18n.tr("Live CPU, RAM, GPU & temperature telemetry"),
             "icon": "monitoring",
             "defaultMode": "default",
             "minScale": 0.35,
@@ -121,8 +121,8 @@ Singleton {
             "modes": [
                 {
                     "id": "default",
-                    "label": qsTr("Default"),
-                    "desc": qsTr("System telemetry"),
+                    "label": I18n.tr("Default"),
+                    "desc": I18n.tr("System telemetry"),
                     "baseW": 396,
                     "baseH": 114
                 }
@@ -130,8 +130,8 @@ Singleton {
         },
         {
             "type": "battery",
-            "name": qsTr("Battery & Power"),
-            "description": qsTr("Host charge, liquid wave, power profile & Bluetooth"),
+            "name": I18n.tr("Battery & Power"),
+            "description": I18n.tr("Host charge, liquid wave, power profile & Bluetooth"),
             "icon": "battery_charging_full",
             "defaultMode": "default",
             "minScale": 0.35,
@@ -144,8 +144,8 @@ Singleton {
             "modes": [
                 {
                     "id": "default",
-                    "label": qsTr("Default"),
-                    "desc": qsTr("Battery & power monitor"),
+                    "label": I18n.tr("Default"),
+                    "desc": I18n.tr("Battery & power monitor"),
                     "baseW": 308,
                     "baseH": 166
                 }
@@ -153,8 +153,8 @@ Singleton {
         },
         {
             "type": "tasks",
-            "name": qsTr("Tasks / To-Do"),
-            "description": qsTr("Interactive desktop checklist synced with TaskService"),
+            "name": I18n.tr("Tasks / To-Do"),
+            "description": I18n.tr("Interactive desktop checklist synced with TaskService"),
             "icon": "checklist",
             "defaultMode": "default",
             "minScale": 0.35,
@@ -166,8 +166,8 @@ Singleton {
             "modes": [
                 {
                     "id": "default",
-                    "label": qsTr("Default"),
-                    "desc": qsTr("Interactive task list"),
+                    "label": I18n.tr("Default"),
+                    "desc": I18n.tr("Interactive task list"),
                     "baseW": 286,
                     "baseH": 216
                 }

@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.Asura
 
 Singleton {
     id: root
@@ -315,9 +316,9 @@ Singleton {
                     root.activeSsid = ""
                     root.networks = []
                 }
-                root.showStatus(root.airplaneMode ? qsTr("Airplane mode enabled") : qsTr("Airplane mode disabled"), false)
+                root.showStatus(root.airplaneMode ? I18n.tr("Airplane mode enabled") : I18n.tr("Airplane mode disabled"), false)
             } else {
-                root.showStatus((data && data.message) ? data.message : qsTr("Failed to toggle airplane mode"), true)
+                root.showStatus((data && data.message) ? data.message : I18n.tr("Failed to toggle airplane mode"), true)
             }
         }
         actionProc.running = true
@@ -329,9 +330,9 @@ Singleton {
             if (data && data.success) {
                 root.hotspotActive = true
                 root.hotspotSsid = data.ssid || ssid
-                root.showStatus(qsTr("Hotspot '%1' started").arg(root.hotspotSsid), false)
+                root.showStatus(I18n.tr("Hotspot '%1' started").arg(root.hotspotSsid), false)
             } else {
-                root.showStatus((data && data.message) ? data.message : qsTr("Failed to start hotspot"), true)
+                root.showStatus((data && data.message) ? data.message : I18n.tr("Failed to start hotspot"), true)
             }
         }
         actionProc.running = true
@@ -343,9 +344,9 @@ Singleton {
             if (data && data.success) {
                 root.hotspotActive = false
                 root.hotspotSsid = ""
-                root.showStatus(qsTr("Hotspot stopped"), false)
+                root.showStatus(I18n.tr("Hotspot stopped"), false)
             } else {
-                root.showStatus((data && data.message) ? data.message : qsTr("Failed to stop hotspot"), true)
+                root.showStatus((data && data.message) ? data.message : I18n.tr("Failed to stop hotspot"), true)
             }
         }
         actionProc.running = true
@@ -363,9 +364,9 @@ Singleton {
         actionProc.callback = function(data) {
             root.vpnBusy = false
             if (data && data.success) {
-                root.showStatus(enable ? qsTr("VPN '%1' connected").arg(name) : qsTr("VPN '%1' disconnected").arg(name), false)
+                root.showStatus(enable ? I18n.tr("VPN '%1' connected").arg(name) : I18n.tr("VPN '%1' disconnected").arg(name), false)
             } else {
-                root.showStatus((data && data.message) ? data.message : qsTr("Failed to toggle VPN"), true)
+                root.showStatus((data && data.message) ? data.message : I18n.tr("Failed to toggle VPN"), true)
             }
             root.refreshVpns()
         }
@@ -388,9 +389,9 @@ Singleton {
                 root.dnsAuto = !!data.auto
                 root.dnsConfigured = Array.isArray(data.configured) ? data.configured : []
                 root.dnsEffective = Array.isArray(data.effective) ? data.effective : []
-                root.showStatus(qsTr("DNS updated"), false)
+                root.showStatus(I18n.tr("DNS updated"), false)
             } else {
-                root.showStatus((data && data.message) ? data.message : qsTr("Failed to update DNS"), true)
+                root.showStatus((data && data.message) ? data.message : I18n.tr("Failed to update DNS"), true)
             }
         }
         actionProc.running = true

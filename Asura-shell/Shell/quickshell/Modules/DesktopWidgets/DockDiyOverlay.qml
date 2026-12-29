@@ -293,7 +293,7 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: dockOverlay.pendingUnpin
-                    ? qsTr("Drop to unpin")
+                    ? I18n.tr("Drop to unpin")
                     : (dockOverlay.pressedApp ? dockOverlay.pressedApp.name : "")
                 font.family: "Google Sans"
                 font.pixelSize: Math.max(10, Math.round(12 * dockOverlay.uiCompensation))

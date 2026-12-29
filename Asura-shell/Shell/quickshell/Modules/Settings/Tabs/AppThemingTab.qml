@@ -18,12 +18,12 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "format_paint"
-        title: qsTr("App Color Theming")
-        description: qsTr("Synchronize color schemes with external applications")
+        title: I18n.tr("App Color Theming")
+        description: I18n.tr("Synchronize color schemes with external applications")
 
         SettingButton {
             icon: root.applyTemplatesProc.feedbackActive ? "check" : "refresh"
-            text: root.applyTemplatesProc.feedbackActive ? qsTr("Applied!") : (root.applyTemplatesProc.running ? qsTr("Applying...") : qsTr("Reapply"))
+            text: root.applyTemplatesProc.feedbackActive ? I18n.tr("Applied!") : (root.applyTemplatesProc.running ? I18n.tr("Applying...") : I18n.tr("Reapply"))
             variant: "primary"
             onClicked: root.applyTemplatesNow()
         }
@@ -38,10 +38,10 @@ ColumnLayout {
 
             SettingToggle {
                 icon: Config.cfg.appThemingEnabled ? "palette" : "format_paint"
-                title: qsTr("Global Theming Master")
+                title: I18n.tr("Global Theming Master")
                 description: Config.cfg.appThemingEnabled
-                    ? (root.activeTemplatesCount + " " + qsTr("of") + " " + root.totalTemplatesCount + " " + qsTr("apps synchronized"))
-                    : qsTr("Theming disabled globally")
+                    ? (root.activeTemplatesCount + " " + I18n.tr("of") + " " + root.totalTemplatesCount + " " + I18n.tr("apps synchronized"))
+                    : I18n.tr("Theming disabled globally")
                 checked: Config.cfg.appThemingEnabled
                 onToggled: (newState) => {
                     Config.cfg.appThemingEnabled = newState;
@@ -88,14 +88,14 @@ ColumnLayout {
                 }
 
                 SettingButton {
-                    text: qsTr("Enable All")
+                    text: I18n.tr("Enable All")
                     variant: "ghost"
                     compact: true
                     onClicked: root.enableAllTemplates()
                 }
 
                 SettingButton {
-                    text: qsTr("Disable All")
+                    text: I18n.tr("Disable All")
                     variant: "ghost"
                     compact: true
                     onClicked: root.disableAllTemplates()
@@ -142,7 +142,7 @@ ColumnLayout {
 
                     Text {
                         visible: !tplSearchInput.text && !tplSearchInput.activeFocus
-                        text: qsTr("Search application (kitty, gtk, nvim)...")
+                        text: I18n.tr("Search application (kitty, gtk, nvim)...")
                         color: root.textMuted
                         font.family: "Google Sans"
                         font.pixelSize: 11
@@ -182,13 +182,13 @@ ColumnLayout {
 
             Repeater {
                 model: [
-                    { "id": "all", "label": qsTr("All"), "count": root.totalTemplatesCount },
-                    { "id": "active", "label": qsTr("Active"), "count": root.activeTemplatesCount },
-                    { "id": "disabled", "label": qsTr("Disabled"), "count": root.disabledTemplatesCount },
-                    { "id": "terminal", "label": qsTr("Terminals"), "count": 5 },
-                    { "id": "editor", "label": qsTr("Editors"), "count": 6 },
-                    { "id": "desktop", "label": qsTr("Desktop / WM"), "count": 4 },
-                    { "id": "apps", "label": qsTr("Apps"), "count": 4 }
+                    { "id": "all", "label": I18n.tr("All"), "count": root.totalTemplatesCount },
+                    { "id": "active", "label": I18n.tr("Active"), "count": root.activeTemplatesCount },
+                    { "id": "disabled", "label": I18n.tr("Disabled"), "count": root.disabledTemplatesCount },
+                    { "id": "terminal", "label": I18n.tr("Terminals"), "count": 5 },
+                    { "id": "editor", "label": I18n.tr("Editors"), "count": 6 },
+                    { "id": "desktop", "label": I18n.tr("Desktop / WM"), "count": 4 },
+                    { "id": "apps", "label": I18n.tr("Apps"), "count": 4 }
                 ]
 
                 Rectangle {
@@ -263,7 +263,7 @@ ColumnLayout {
 
                 Text {
                     Layout.alignment: Qt.AlignHCenter
-                    text: qsTr("No templates found")
+                    text: I18n.tr("No templates found")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.bold: true

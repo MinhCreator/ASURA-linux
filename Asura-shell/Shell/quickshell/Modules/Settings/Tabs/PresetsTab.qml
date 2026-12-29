@@ -26,13 +26,13 @@ ColumnLayout {
     property var selectedModulesToRestore: []
 
     readonly property var allSystemModules: [
-        { "id": "appearance", "name": qsTr("Appearance"), "icon": "palette" },
-        { "id": "display", "name": qsTr("Display"), "icon": "monitor" },
-        { "id": "power", "name": qsTr("Power"), "icon": "bolt" },
-        { "id": "input", "name": qsTr("Input"), "icon": "keyboard" },
-        { "id": "apps", "name": qsTr("Apps"), "icon": "apps" },
-        { "id": "notifications", "name": qsTr("Notifications"), "icon": "notifications" },
-        { "id": "shortcuts", "name": qsTr("Shortcuts"), "icon": "keyboard_command_key" }
+        { "id": "appearance", "name": I18n.tr("Appearance"), "icon": "palette" },
+        { "id": "display", "name": I18n.tr("Display"), "icon": "monitor" },
+        { "id": "power", "name": I18n.tr("Power"), "icon": "bolt" },
+        { "id": "input", "name": I18n.tr("Input"), "icon": "keyboard" },
+        { "id": "apps", "name": I18n.tr("Apps"), "icon": "apps" },
+        { "id": "notifications", "name": I18n.tr("Notifications"), "icon": "notifications" },
+        { "id": "shortcuts", "name": I18n.tr("Shortcuts"), "icon": "keyboard_command_key" }
     ]
     readonly property var allModuleIds: ["appearance", "display", "power", "input", "apps", "notifications", "shortcuts"]
     property var selectedModulesToSave: ["appearance", "display", "power", "input", "apps", "notifications", "shortcuts"]
@@ -56,19 +56,19 @@ ColumnLayout {
     function moduleMeta(modId) {
         var key = String(modId || "").toLowerCase();
         if (key === "appearance" || key === "theme" || key === "general" || key === "bar" || key === "dock" || key === "windows" || key === "launcher" || key === "apptheming")
-            return { "id": "appearance", "icon": "palette", "name": qsTr("Appearance") };
+            return { "id": "appearance", "icon": "palette", "name": I18n.tr("Appearance") };
         if (key === "display" || key === "monitors")
-            return { "id": "display", "icon": "monitor", "name": qsTr("Display") };
+            return { "id": "display", "icon": "monitor", "name": I18n.tr("Display") };
         if (key === "power")
-            return { "id": "power", "icon": "bolt", "name": qsTr("Power") };
+            return { "id": "power", "icon": "bolt", "name": I18n.tr("Power") };
         if (key === "input" || key === "keyboard")
-            return { "id": "input", "icon": "keyboard", "name": qsTr("Input") };
+            return { "id": "input", "icon": "keyboard", "name": I18n.tr("Input") };
         if (key === "apps" || key === "defaultapps")
-            return { "id": "apps", "icon": "apps", "name": qsTr("Apps") };
+            return { "id": "apps", "icon": "apps", "name": I18n.tr("Apps") };
         if (key === "notifications")
-            return { "id": "notifications", "icon": "notifications", "name": qsTr("Notifications") };
+            return { "id": "notifications", "icon": "notifications", "name": I18n.tr("Notifications") };
         if (key === "shortcuts")
-            return { "id": "shortcuts", "icon": "keyboard_command_key", "name": qsTr("Shortcuts") };
+            return { "id": "shortcuts", "icon": "keyboard_command_key", "name": I18n.tr("Shortcuts") };
         return null;
     }
 
@@ -163,23 +163,23 @@ ColumnLayout {
         }
         function onPresetApplied(id, name) {
             if (root && typeof root.showToast === "function")
-                root.showToast(qsTr("Restored preset '%1'").arg(name), "restore");
+                root.showToast(I18n.tr("Restored preset '%1'").arg(name), "restore");
             presetsTabCol.confirmingActionId = "";
             presetsTabCol.confirmingActionType = "";
         }
         function onPresetDeleted(id) {
             if (root && typeof root.showToast === "function")
-                root.showToast(qsTr("Preset deleted"), "delete");
+                root.showToast(I18n.tr("Preset deleted"), "delete");
             presetsTabCol.confirmingActionId = "";
             presetsTabCol.confirmingActionType = "";
         }
         function onPresetExported(id, destPath) {
             if (root && typeof root.showToast === "function")
-                root.showToast(qsTr("Preset exported"), "upload");
+                root.showToast(I18n.tr("Preset exported"), "upload");
         }
         function onPresetImported(id, name) {
             if (root && typeof root.showToast === "function")
-                root.showToast(qsTr("Imported preset '%1'").arg(name), "download");
+                root.showToast(I18n.tr("Imported preset '%1'").arg(name), "download");
         }
         function onPresetError(message) {
             if (root && typeof root.showToast === "function")
@@ -189,8 +189,8 @@ ColumnLayout {
 
     // Header: Title + Subtitle + Count Pill + Import (tonal) + Save Preset (primary)
     SettingSectionHeader {
-        title: qsTr("Presets")
-        description: qsTr("Save and restore complete Asura configuration snapshots")
+        title: I18n.tr("Presets")
+        description: I18n.tr("Save and restore complete Asura configuration snapshots")
         icon: "inventory_2"
 
         extraContent: RowLayout {
@@ -205,7 +205,7 @@ ColumnLayout {
                 Text {
                     id: presetCountText
                     anchors.centerIn: parent
-                    text: (PresetService.presets ? PresetService.presets.length : 0) + " " + qsTr("presets")
+                    text: (PresetService.presets ? PresetService.presets.length : 0) + " " + I18n.tr("presets")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.weight: Font.Medium
@@ -214,7 +214,7 @@ ColumnLayout {
             }
 
             SettingButton {
-                text: qsTr("Import")
+                text: I18n.tr("Import")
                 icon: "download"
                 variant: "secondary"
                 compact: true
@@ -225,7 +225,7 @@ ColumnLayout {
             }
 
             SettingButton {
-                text: presetsTabCol.showSaveCard ? qsTr("Cancel") : qsTr("Save Preset")
+                text: presetsTabCol.showSaveCard ? I18n.tr("Cancel") : I18n.tr("Save Preset")
                 icon: presetsTabCol.showSaveCard ? "close" : "add"
                 variant: presetsTabCol.showSaveCard ? "secondary" : "primary"
                 compact: true
@@ -273,7 +273,7 @@ ColumnLayout {
 
                 Text {
                     anchors.fill: parent
-                    text: qsTr("Filter presets...")
+                    text: I18n.tr("Filter presets...")
                     color: root.textMuted
                     font.family: "Google Sans"
                     font.pixelSize: 12
@@ -316,7 +316,7 @@ ColumnLayout {
             }
 
             Text {
-                text: qsTr("Create System Configuration Snapshot")
+                text: I18n.tr("Create System Configuration Snapshot")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
@@ -326,7 +326,7 @@ ColumnLayout {
             Item { Layout.fillWidth: true }
 
             SettingButton {
-                text: qsTr("Select All")
+                text: I18n.tr("Select All")
                 compact: true
                 variant: "secondary"
                 onClicked: presetsTabCol.selectedModulesToSave = presetsTabCol.allModuleIds.slice()
@@ -338,7 +338,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Modules to Include in Snapshot")
+                text: I18n.tr("Modules to Include in Snapshot")
                 font.family: "Google Sans"
                 font.pixelSize: 11
                 font.weight: Font.DemiBold
@@ -442,7 +442,7 @@ ColumnLayout {
 
                         Text {
                             anchors.fill: parent
-                            text: qsTr("Enter a profile name (e.g. Work Setup, Dual Monitor Backup)...")
+                            text: I18n.tr("Enter a profile name (e.g. Work Setup, Dual Monitor Backup)...")
                             color: root.textMuted
                             font.family: "Google Sans"
                             font.pixelSize: 12
@@ -455,7 +455,7 @@ ColumnLayout {
 
             SettingButton {
                 id: confirmSavePresetBtn
-                text: qsTr("Save Snapshot")
+                text: I18n.tr("Save Snapshot")
                 icon: "save"
                 variant: "primary"
                 disabled: presetsTabCol.selectedModulesToSave.length === 0
@@ -463,7 +463,7 @@ ColumnLayout {
                     if (presetsTabCol.selectedModulesToSave.length === 0) return;
                     var nameToSave = presetsTabCol.newPresetName.trim();
                     if (!nameToSave)
-                        nameToSave = qsTr("Profile ") + Qt.formatDateTime(new Date(), "yyyy-MM-dd HH:mm");
+                        nameToSave = I18n.tr("Profile ") + Qt.formatDateTime(new Date(), "yyyy-MM-dd HH:mm");
                     PresetService.saveCurrentPreset(nameToSave, presetsTabCol.selectedModulesToSave);
                 }
             }
@@ -493,8 +493,8 @@ ColumnLayout {
             Text {
                 Layout.alignment: Qt.AlignHCenter
                 text: (PresetService.presets && PresetService.presets.length > 0)
-                    ? qsTr("No presets found matching '%1'").arg(presetsTabCol.searchQuery)
-                    : qsTr("No configuration snapshots saved yet")
+                    ? I18n.tr("No presets found matching '%1'").arg(presetsTabCol.searchQuery)
+                    : I18n.tr("No configuration snapshots saved yet")
                 font.family: "Google Sans"
                 font.pixelSize: 14
                 font.weight: Font.DemiBold
@@ -504,8 +504,8 @@ ColumnLayout {
             Text {
                 Layout.alignment: Qt.AlignHCenter
                 text: (PresetService.presets && PresetService.presets.length > 0)
-                    ? qsTr("Try clearing your search filter")
-                    : qsTr("Click '+ Save Preset' to back up your full Asura configuration, or Import an existing snapshot")
+                    ? I18n.tr("Try clearing your search filter")
+                    : I18n.tr("Click '+ Save Preset' to back up your full Asura configuration, or Import an existing snapshot")
                 font.family: "Google Sans"
                 font.pixelSize: 11
                 color: root.textMuted
@@ -625,7 +625,7 @@ ColumnLayout {
                                 spacing: 8
 
                                 Text {
-                                    text: presetRowCard.modelData.name || qsTr("Unnamed Preset")
+                                    text: presetRowCard.modelData.name || I18n.tr("Unnamed Preset")
                                     font.family: "Google Sans"
                                     font.pixelSize: 13
                                     font.weight: Font.DemiBold
@@ -654,7 +654,7 @@ ColumnLayout {
                                         }
 
                                         Text {
-                                            text: qsTr("Default")
+                                            text: I18n.tr("Default")
                                             font.family: "Google Sans"
                                             font.pixelSize: 9
                                             font.bold: true
@@ -699,7 +699,7 @@ ColumnLayout {
                                         }
 
                                         Text {
-                                            text: qsTr("All %1 modules").arg(presetRowCard.includedModules.length)
+                                            text: I18n.tr("All %1 modules").arg(presetRowCard.includedModules.length)
                                             font.family: "Google Sans"
                                             font.pixelSize: 10
                                             font.weight: Font.Medium
@@ -782,7 +782,7 @@ ColumnLayout {
                                     }
 
                                     Text {
-                                        text: qsTr("Restore")
+                                        text: I18n.tr("Restore")
                                         font.family: "Google Sans"
                                         font.pixelSize: 12
                                         font.weight: Font.Medium
@@ -803,7 +803,7 @@ ColumnLayout {
 
                             SettingButton {
                                 visible: !Boolean(presetRowCard.modelData.builtIn)
-                                text: qsTr("Update")
+                                text: I18n.tr("Update")
                                 icon: "sync"
                                 variant: "secondary"
                                 compact: true
@@ -818,7 +818,7 @@ ColumnLayout {
                                 variant: "secondary"
                                 compact: true
                                 ToolTip.visible: exportBtnH.hovered
-                                ToolTip.text: qsTr("Export preset archive")
+                                ToolTip.text: I18n.tr("Export preset archive")
                                 HoverHandler { id: exportBtnH }
                                 onClicked: {
                                     var safeName = (presetRowCard.modelData.name || "asura-preset").replace(/[^a-zA-Z0-9_\-]+/g, "_");
@@ -838,7 +838,7 @@ ColumnLayout {
                                 variant: "danger"
                                 compact: true
                                 ToolTip.visible: delBtnH.hovered
-                                ToolTip.text: qsTr("Delete preset")
+                                ToolTip.text: I18n.tr("Delete preset")
                                 HoverHandler { id: delBtnH }
                                 onClicked: {
                                     presetsTabCol.confirmingActionId = presetRowCard.modelData.id;
@@ -885,10 +885,10 @@ ColumnLayout {
                                         Layout.fillWidth: true
                                         text: {
                                             if (presetsTabCol.confirmingActionType === "delete")
-                                                return qsTr("Delete preset '%1'?").arg(presetRowCard.modelData.name);
+                                                return I18n.tr("Delete preset '%1'?").arg(presetRowCard.modelData.name);
                                             if (presetsTabCol.confirmingActionType === "overwrite")
-                                                return qsTr("Update '%1' with your current system configuration?").arg(presetRowCard.modelData.name);
-                                            return qsTr("Restore '%1'").arg(presetRowCard.modelData.name);
+                                                return I18n.tr("Update '%1' with your current system configuration?").arg(presetRowCard.modelData.name);
+                                            return I18n.tr("Restore '%1'").arg(presetRowCard.modelData.name);
                                         }
                                         font.family: "Google Sans"
                                         font.pixelSize: 12
@@ -900,10 +900,10 @@ ColumnLayout {
                                         Layout.fillWidth: true
                                         text: {
                                             if (presetsTabCol.confirmingActionType === "delete")
-                                                return qsTr("This permanently removes the snapshot file and its archived wallpaper.");
+                                                return I18n.tr("This permanently removes the snapshot file and its archived wallpaper.");
                                             if (presetsTabCol.confirmingActionType === "overwrite")
-                                                return qsTr("Replaces the saved snapshot with your current Appearance, Display, Power, Input, Apps, Notifications, and Shortcuts.");
-                                            return qsTr("Choose which modules to restore. Selected modules will overwrite your current settings.");
+                                                return I18n.tr("Replaces the saved snapshot with your current Appearance, Display, Power, Input, Apps, Notifications, and Shortcuts.");
+                                            return I18n.tr("Choose which modules to restore. Selected modules will overwrite your current settings.");
                                         }
                                         font.family: "Google Sans"
                                         font.pixelSize: 10
@@ -979,7 +979,7 @@ ColumnLayout {
                                 Item { Layout.fillWidth: true }
 
                                 SettingButton {
-                                    text: qsTr("Cancel")
+                                    text: I18n.tr("Cancel")
                                     variant: "ghost"
                                     compact: true
                                     onClicked: {
@@ -990,11 +990,11 @@ ColumnLayout {
 
                                 SettingButton {
                                     text: {
-                                        if (presetsTabCol.confirmingActionType === "delete") return qsTr("Delete");
-                                        if (presetsTabCol.confirmingActionType === "overwrite") return qsTr("Confirm Update");
+                                        if (presetsTabCol.confirmingActionType === "delete") return I18n.tr("Delete");
+                                        if (presetsTabCol.confirmingActionType === "overwrite") return I18n.tr("Confirm Update");
                                         return (presetsTabCol.selectedModulesToRestore.length === presetRowCard.includedModules.length)
-                                            ? qsTr("Restore All")
-                                            : qsTr("Restore Selected (%1)").arg(presetsTabCol.selectedModulesToRestore.length);
+                                            ? I18n.tr("Restore All")
+                                            : I18n.tr("Restore Selected (%1)").arg(presetsTabCol.selectedModulesToRestore.length);
                                     }
                                     variant: presetsTabCol.confirmingActionType === "delete" ? "danger" : "primary"
                                     compact: true

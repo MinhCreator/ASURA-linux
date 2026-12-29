@@ -34,8 +34,8 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "keyboard"
-        title: qsTr("Mouse & Keyboard")
-        description: qsTr("Pointer speed, acceleration, touchpad gestures, keyboard layouts & typing behavior")
+        title: I18n.tr("Mouse & Keyboard")
+        description: I18n.tr("Pointer speed, acceleration, touchpad gestures, keyboard layouts & typing behavior")
     }
 
     // Compact left-aligned M3 Segmented Control (3 focused tabs, no 1px borders)
@@ -54,9 +54,9 @@ ColumnLayout {
 
             Repeater {
                 model: [
-                    { "id": "mouse", "label": qsTr("Mouse & Pointer"), "icon": "mouse" },
-                    { "id": "touchpad", "label": qsTr("Touchpad"), "icon": "touch_app" },
-                    { "id": "keyboard", "label": qsTr("Keyboard & Layouts"), "icon": "keyboard" }
+                    { "id": "mouse", "label": I18n.tr("Mouse & Pointer"), "icon": "mouse" },
+                    { "id": "touchpad", "label": I18n.tr("Touchpad"), "icon": "touch_app" },
+                    { "id": "keyboard", "label": I18n.tr("Keyboard & Layouts"), "icon": "keyboard" }
                 ]
 
                 Rectangle {
@@ -125,7 +125,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Speed & Scroll")
+                text: I18n.tr("Speed & Scroll")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
@@ -135,8 +135,8 @@ ColumnLayout {
 
             SettingCard {
                 SettingSlider {
-                    title: qsTr("Pointer Speed (Sensitivity)")
-                    description: qsTr("Controls pointer movement speed across all screens (-1.0 to +1.0, default: 0.0)")
+                    title: I18n.tr("Pointer Speed (Sensitivity)")
+                    description: I18n.tr("Controls pointer movement speed across all screens (-1.0 to +1.0, default: 0.0)")
                     from: -1.0
                     to: 1.0
                     stepSize: 0.05
@@ -151,8 +151,8 @@ ColumnLayout {
                 SettingDivider {}
 
                 SettingSlider {
-                    title: qsTr("Mouse Scroll Multiplier")
-                    description: qsTr("Speed multiplier for vertical mouse scroll wheel ticks (recommended: 1.0x)")
+                    title: I18n.tr("Mouse Scroll Multiplier")
+                    description: I18n.tr("Speed multiplier for vertical mouse scroll wheel ticks (recommended: 1.0x)")
                     from: 0.2
                     to: 3.0
                     stepSize: 0.1
@@ -172,7 +172,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Behavior")
+                text: I18n.tr("Behavior")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
@@ -191,7 +191,7 @@ ColumnLayout {
                         spacing: 2
 
                         Text {
-                            text: qsTr("Acceleration Profile")
+                            text: I18n.tr("Acceleration Profile")
                             font.family: "Google Sans"
                             font.pixelSize: 13
                             font.weight: Font.Medium
@@ -200,7 +200,7 @@ ColumnLayout {
 
                         Text {
                             Layout.fillWidth: true
-                            text: qsTr("Determines if pointer tracking speed dynamically adapts to physical mouse motion speed")
+                            text: I18n.tr("Determines if pointer tracking speed dynamically adapts to physical mouse motion speed")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             color: root.textMuted
@@ -214,9 +214,9 @@ ColumnLayout {
 
                         Repeater {
                             model: [
-                                { "id": "", "title": qsTr("Default"), "desc": qsTr("Standard system curve"), "icon": "tune" },
-                                { "id": "flat", "title": qsTr("Flat (Raw 1:1)"), "desc": qsTr("Linear input, gaming precision"), "icon": "straighten" },
-                                { "id": "adaptive", "title": qsTr("Adaptive"), "desc": qsTr("Scales up on rapid flicks"), "icon": "speed" }
+                                { "id": "", "title": I18n.tr("Default"), "desc": I18n.tr("Standard system curve"), "icon": "tune" },
+                                { "id": "flat", "title": I18n.tr("Flat (Raw 1:1)"), "desc": I18n.tr("Linear input, gaming precision"), "icon": "straighten" },
+                                { "id": "adaptive", "title": I18n.tr("Adaptive"), "desc": I18n.tr("Scales up on rapid flicks"), "icon": "speed" }
                             ]
 
                             Rectangle {
@@ -309,7 +309,7 @@ ColumnLayout {
                         spacing: 2
 
                         Text {
-                            text: qsTr("Window Focus on Mouse Hover")
+                            text: I18n.tr("Window Focus on Mouse Hover")
                             font.family: "Google Sans"
                             font.pixelSize: 13
                             font.weight: Font.Medium
@@ -318,7 +318,7 @@ ColumnLayout {
 
                         Text {
                             Layout.fillWidth: true
-                            text: qsTr("Determines if hovering over a window transfers active focus immediately or requires a click")
+                            text: I18n.tr("Determines if hovering over a window transfers active focus immediately or requires a click")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             color: root.textMuted
@@ -332,9 +332,9 @@ ColumnLayout {
 
                         Repeater {
                             model: [
-                                { "id": 1, "title": qsTr("Follow Cursor"), "desc": qsTr("Focus switches upon hovering"), "icon": "mouse" },
-                                { "id": 0, "title": qsTr("Click to Focus"), "desc": qsTr("Requires mouse click to focus"), "icon": "touch_app" },
-                                { "id": 2, "title": qsTr("Detached"), "desc": qsTr("Hover focus with floating cursor"), "icon": "pan_tool" }
+                                { "id": 1, "title": I18n.tr("Follow Cursor"), "desc": I18n.tr("Focus switches upon hovering"), "icon": "mouse" },
+                                { "id": 0, "title": I18n.tr("Click to Focus"), "desc": I18n.tr("Requires mouse click to focus"), "icon": "touch_app" },
+                                { "id": 2, "title": I18n.tr("Detached"), "desc": I18n.tr("Hover focus with floating cursor"), "icon": "pan_tool" }
                             ]
 
                             Rectangle {
@@ -423,7 +423,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Options")
+                text: I18n.tr("Options")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
@@ -433,8 +433,8 @@ ColumnLayout {
 
             SettingCard {
                 SettingToggle {
-                    title: qsTr("Natural Scrolling")
-                    description: qsTr("Invert mouse scroll wheel direction")
+                    title: I18n.tr("Natural Scrolling")
+                    description: I18n.tr("Invert mouse scroll wheel direction")
                     checked: KeyboardService.mouseNaturalScroll
                     onToggled: (newState) => KeyboardService.setMouseNaturalScroll(newState)
                 }
@@ -442,8 +442,8 @@ ColumnLayout {
                 SettingDivider {}
 
                 SettingToggle {
-                    title: qsTr("Left-Handed Mode")
-                    description: qsTr("Swap primary left and right buttons")
+                    title: I18n.tr("Left-Handed Mode")
+                    description: I18n.tr("Swap primary left and right buttons")
                     checked: KeyboardService.mouseLeftHanded
                     onToggled: (newState) => KeyboardService.setMouseLeftHanded(newState)
                 }
@@ -451,8 +451,8 @@ ColumnLayout {
                 SettingDivider {}
 
                 SettingToggle {
-                    title: qsTr("Disable Cursor Warping")
-                    description: qsTr("Prevents mouse cursor from snapping to newly focused windows on workspace switch")
+                    title: I18n.tr("Disable Cursor Warping")
+                    description: I18n.tr("Prevents mouse cursor from snapping to newly focused windows on workspace switch")
                     checked: KeyboardService.cursorNoWarps
                     onToggled: (newState) => KeyboardService.setCursorNoWarps(newState)
                 }
@@ -474,7 +474,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Gestures & Clicks")
+                text: I18n.tr("Gestures & Clicks")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
@@ -484,8 +484,8 @@ ColumnLayout {
 
             SettingCard {
                 SettingToggle {
-                    title: qsTr("Touchpad Natural Scrolling")
-                    description: qsTr("Invert two-finger swipe direction to track content motion")
+                    title: I18n.tr("Touchpad Natural Scrolling")
+                    description: I18n.tr("Invert two-finger swipe direction to track content motion")
                     checked: KeyboardService.touchpadNaturalScroll
                     onToggled: (newState) => KeyboardService.setTouchpadNaturalScroll(newState)
                 }
@@ -493,8 +493,8 @@ ColumnLayout {
                 SettingDivider {}
 
                 SettingToggle {
-                    title: qsTr("Disable While Typing")
-                    description: qsTr("Temporarily ignore touchpad movements and taps during active keyboard typing")
+                    title: I18n.tr("Disable While Typing")
+                    description: I18n.tr("Temporarily ignore touchpad movements and taps during active keyboard typing")
                     checked: KeyboardService.touchpadDisableWhileTyping
                     onToggled: (newState) => KeyboardService.setTouchpadDisableWhileTyping(newState)
                 }
@@ -502,8 +502,8 @@ ColumnLayout {
                 SettingDivider {}
 
                 SettingToggle {
-                    title: qsTr("Tap to Click")
-                    description: qsTr("Tap surface with 1 finger for left click, 2 fingers for right click")
+                    title: I18n.tr("Tap to Click")
+                    description: I18n.tr("Tap surface with 1 finger for left click, 2 fingers for right click")
                     checked: KeyboardService.touchpadTapToClick
                     onToggled: (newState) => KeyboardService.setTouchpadTapToClick(newState)
                 }
@@ -516,7 +516,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Scroll Speed")
+                text: I18n.tr("Scroll Speed")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
@@ -526,8 +526,8 @@ ColumnLayout {
 
             SettingCard {
                 SettingSlider {
-                    title: qsTr("Touchpad Scroll Speed")
-                    description: qsTr("Velocity multiplier for two-finger gesture scrolling (recommended: 0.5x)")
+                    title: I18n.tr("Touchpad Scroll Speed")
+                    description: I18n.tr("Velocity multiplier for two-finger gesture scrolling (recommended: 0.5x)")
                     from: 0.1
                     to: 2.0
                     stepSize: 0.1
@@ -567,7 +567,7 @@ ColumnLayout {
 
                     Text {
                         Layout.fillWidth: true
-                        text: qsTr("Active Layouts")
+                        text: I18n.tr("Active Layouts")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         font.weight: Font.DemiBold
@@ -577,7 +577,7 @@ ColumnLayout {
 
                     Text {
                         Layout.fillWidth: true
-                        text: qsTr("Ordered by priority. The first layout (#1) is used as your default.")
+                        text: I18n.tr("Ordered by priority. The first layout (#1) is used as your default.")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         color: Qt.alpha(root.textMuted, 0.8)
@@ -589,7 +589,7 @@ ColumnLayout {
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                     compact: true
                     icon: keyboardTabCol.showAddLayoutPopup ? "close" : "add"
-                    text: keyboardTabCol.showAddLayoutPopup ? qsTr("Close") : qsTr("Add Layout")
+                    text: keyboardTabCol.showAddLayoutPopup ? I18n.tr("Close") : I18n.tr("Add Layout")
                     variant: keyboardTabCol.showAddLayoutPopup ? "secondary" : "primary"
                     onClicked: {
                         keyboardTabCol.showAddLayoutPopup = !keyboardTabCol.showAddLayoutPopup;
@@ -658,7 +658,7 @@ ColumnLayout {
 
                                 Text {
                                     visible: !searchInput.text && !searchInput.activeFocus
-                                    text: qsTr("Search layouts by language, code, or country (e.g. Portuguese, br, us, French)...")
+                                    text: I18n.tr("Search layouts by language, code, or country (e.g. Portuguese, br, us, French)...")
                                     color: root.textMuted
                                     font.family: "Google Sans"
                                     font.pixelSize: 11
@@ -797,7 +797,7 @@ ColumnLayout {
                                                 }
 
                                                 Text {
-                                                    text: popupRowDelegate.isAdded ? qsTr("Added") : qsTr("Add")
+                                                    text: popupRowDelegate.isAdded ? I18n.tr("Added") : I18n.tr("Add")
                                                     font.family: "Google Sans"
                                                     font.pixelSize: 11
                                                     font.weight: Font.Medium
@@ -918,8 +918,8 @@ ColumnLayout {
                                 Text {
                                     Layout.fillWidth: true
                                     text: layoutCard.isPrimary
-                                        ? qsTr("Primary default layout")
-                                        : qsTr("Alternative layout — switchable with shortcut")
+                                        ? I18n.tr("Primary default layout")
+                                        : I18n.tr("Alternative layout — switchable with shortcut")
                                     font.family: "Google Sans"
                                     font.pixelSize: 10
                                     color: layoutCard.isPrimary ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.78) : root.textMuted
@@ -1044,7 +1044,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Layout Switching Shortcut")
+                text: I18n.tr("Layout Switching Shortcut")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
@@ -1122,7 +1122,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Typing & Repeat")
+                text: I18n.tr("Typing & Repeat")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
@@ -1132,8 +1132,8 @@ ColumnLayout {
 
             SettingCard {
                 SettingToggle {
-                    title: qsTr("NumLock by Default")
-                    description: qsTr("Automatically turn on NumLock when you sign in")
+                    title: I18n.tr("NumLock by Default")
+                    description: I18n.tr("Automatically turn on NumLock when you sign in")
                     checked: KeyboardService.numlockByDefault
                     onToggled: (newState) => KeyboardService.setNumlock(newState)
                 }
@@ -1141,8 +1141,8 @@ ColumnLayout {
                 SettingDivider {}
 
                 SettingSlider {
-                    title: qsTr("Key Repeat Delay")
-                    description: qsTr("Time before a held key begins repeating (lower is faster, recommended: 250ms)")
+                    title: I18n.tr("Key Repeat Delay")
+                    description: I18n.tr("Time before a held key begins repeating (lower is faster, recommended: 250ms)")
                     from: 150
                     to: 600
                     stepSize: 10
@@ -1157,8 +1157,8 @@ ColumnLayout {
                 SettingDivider {}
 
                 SettingSlider {
-                    title: qsTr("Key Repeat Rate")
-                    description: qsTr("Speed of repeated key events per second while held down (recommended: 35 Hz)")
+                    title: I18n.tr("Key Repeat Rate")
+                    description: I18n.tr("Speed of repeated key events per second while held down (recommended: 35 Hz)")
                     from: 15
                     to: 60
                     stepSize: 1
@@ -1178,7 +1178,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Test Area")
+                text: I18n.tr("Test Area")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
@@ -1251,7 +1251,7 @@ ColumnLayout {
                             }
 
                             Text {
-                                text: qsTr("Cycle Layout")
+                                text: I18n.tr("Cycle Layout")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 font.weight: Font.Medium
@@ -1290,7 +1290,7 @@ ColumnLayout {
 
                             Text {
                                 visible: !testInput.text && !testInput.activeFocus
-                                text: qsTr("Click here and type to test layout accents (e.g. ç, ~, á, ñ, @, /)...")
+                                text: I18n.tr("Click here and type to test layout accents (e.g. ç, ~, á, ñ, @, /)...")
                                 color: root.textMuted
                                 font.family: "Google Sans"
                                 font.pixelSize: 11

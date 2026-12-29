@@ -2,6 +2,7 @@ import Qt5Compat.GraphicalEffects
 import QtQuick
 import QtQuick.Layouts
 import qs.Services
+import qs.Asura
 
 Item {
     id: winItem
@@ -51,7 +52,7 @@ Item {
                 Rectangle { implicitWidth: 6; implicitHeight: 6; radius: 3; color: winItem.isFocused ? "#66bb6a" : Qt.alpha(root.textColor, 0.25) }
 
                 Text {
-                    text: winItem.title + (winItem.isFocused ? qsTr(" (Active)") : "")
+                    text: winItem.title + (winItem.isFocused ? I18n.tr(" (Active)") : "")
                     font.pixelSize: 8
                     font.bold: winItem.isFocused
                     font.family: "Google Sans"

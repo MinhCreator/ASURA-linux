@@ -31,15 +31,15 @@ Item {
     readonly property bool interactive: !previewMode && !DesktopWidgetService.diyModeActive && player !== null
 
     readonly property string trackTitle: previewMode
-        ? qsTr("Midnight Resonance")
+        ? I18n.tr("Midnight Resonance")
         : ((player && player.trackTitle && String(player.trackTitle).trim() !== "")
             ? String(player.trackTitle)
-            : (player ? (player.identity || qsTr("Media Player")) : qsTr("Not Playing")))
+            : (player ? (player.identity || I18n.tr("Media Player")) : I18n.tr("Not Playing")))
     readonly property string trackArtist: previewMode
-        ? qsTr("Asura Synth")
+        ? I18n.tr("Asura Synth")
         : ((player && player.trackArtist && String(player.trackArtist).trim() !== "")
             ? String(player.trackArtist)
-            : (player ? (player.identity || qsTr("Active Media")) : qsTr("No active media")))
+            : (player ? (player.identity || I18n.tr("Active Media")) : I18n.tr("No active media")))
     readonly property string artUrl: previewMode
         ? ""
         : ((player && player.trackArtUrl) ? String(player.trackArtUrl) : "")
@@ -1055,7 +1055,7 @@ Item {
                                 }
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: mediaRoot.isPlaying ? qsTr("Playing") : qsTr("Paused")
+                                    text: mediaRoot.isPlaying ? I18n.tr("Playing") : I18n.tr("Paused")
                                     font.family: "Google Sans"
                                     font.pixelSize: Math.max(8, Math.round(11 * mediaRoot.s))
                                     font.weight: Font.Medium
@@ -1361,7 +1361,7 @@ Item {
 
                     Text {
                         Layout.fillWidth: true
-                        text: mediaRoot.isPlaying ? qsTr("NOW PLAYING") : qsTr("PAUSED")
+                        text: mediaRoot.isPlaying ? I18n.tr("NOW PLAYING") : I18n.tr("PAUSED")
                         font.family: "JetBrainsMono Nerd Font"
                         font.pixelSize: Math.max(7, Math.round(10.5 * mediaRoot.s))
                         font.weight: Font.Black

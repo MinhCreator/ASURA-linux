@@ -61,7 +61,7 @@ Rectangle {
             }
 
             Text {
-                text: cardRoot.value !== "" ? cardRoot.value : qsTr("Loading...")
+                text: cardRoot.value !== "" ? cardRoot.value : I18n.tr("Loading...")
                 font.pixelSize: 14
                 font.bold: true
                 font.family: "Google Sans"
@@ -132,6 +132,6 @@ Rectangle {
     }
 
     ToolTip.visible: cardMa.containsMouse && (cardRoot.copyText !== "" || cardRoot.clickAction !== null)
-    ToolTip.text: cardRoot.copyText !== "" ? qsTr("Click to copy: %1").arg(cardRoot.copyText) : qsTr("Click to open")
+    ToolTip.text: cardRoot.copyText !== "" ? I18n.tr("Click to copy: %1").arg(cardRoot.copyText) : I18n.tr("Click to open")
     ToolTip.delay: 400
 }

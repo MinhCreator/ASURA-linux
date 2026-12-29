@@ -92,7 +92,7 @@ Item {
                     spacing: 1
 
                     Text {
-                        text: qsTr("Bluetooth")
+                        text: I18n.tr("Bluetooth")
                         font.family: "Google Sans"
                         font.pixelSize: 15
                         font.bold: true
@@ -102,13 +102,17 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         text: !BluetoothService.bluetoothEnabled
-                            ? qsTr("Turned off")
-                            : (BluetoothService.hasConnectedDevice
-                                ? qsTr("%1 device(s) connected").arg(BluetoothService.connectedDevices.length)
-                                : (BluetoothService.isScanning ? qsTr("Scanning for devices...") : qsTr("Ready for connections")))
+                            ? I18n.tr("Turned off")
+                            : (BluetoothService.statusMessage !== ""
+                                ? BluetoothService.statusMessage
+                                : (BluetoothService.hasConnectedDevice
+                                    ? I18n.tr("%1 device(s) connected").arg(BluetoothService.connectedDevices.length)
+                                    : (BluetoothService.isScanning ? I18n.tr("Scanning...") : I18n.tr("Ready for connections"))))
                         font.family: "Google Sans"
                         font.pixelSize: 11
-                        color: BluetoothService.hasConnectedDevice ? Colors.cfg.primary : Colors.cfg.textSecondary
+                        color: (BluetoothService.statusMessage !== "" || BluetoothService.hasConnectedDevice)
+                            ? Colors.cfg.primary
+                            : Colors.cfg.textSecondary
                         elide: Text.ElideRight
                     }
                 }
@@ -119,7 +123,7 @@ Item {
                     implicitWidth: 32
                     implicitHeight: 32
                     radius: Config.m3PillRadius(width)
-                    color: (scanMouse.containsMouse || BluetoothService.isScanning)
+                    color: scanMouse.containsMouse
                         ? Colors.m3SecondaryContainer
                         : Qt.alpha(Colors.m3SurfaceContainerHigh, Config.effectiveGeneralOpacity)
 
@@ -131,7 +135,7 @@ Item {
                         text: "refresh"
                         font.family: "Material Symbols Rounded"
                         font.pixelSize: 17
-                        color: (scanMouse.containsMouse || BluetoothService.isScanning)
+                        color: scanMouse.containsMouse
                             ? Colors.m3OnSecondaryContainer
                             : Colors.cfg.textBright
 
@@ -185,39 +189,6 @@ Item {
             }
         }
 
-        // Status Banner
-        Rectangle {
-            Layout.fillWidth: true
-            implicitHeight: 30
-            radius: Config.m3ItemRadius
-            visible: BluetoothService.statusMessage !== ""
-            color: Qt.alpha(Colors.cfg.primary, 0.16)
-
-            RowLayout {
-                anchors.fill: parent
-                anchors.leftMargin: 10
-                anchors.rightMargin: 10
-                spacing: 6
-
-                Text {
-                    text: "info"
-                    font.family: "Material Symbols Rounded"
-                    font.pixelSize: 15
-                    color: Colors.cfg.primary
-                }
-
-                Text {
-                    Layout.fillWidth: true
-                    text: BluetoothService.statusMessage
-                    font.family: "Google Sans"
-                    font.pixelSize: 11
-                    font.weight: Font.Medium
-                    color: Colors.cfg.primary
-                    elide: Text.ElideRight
-                }
-            }
-        }
-
         // Disabled Empty State
         Item {
             Layout.fillWidth: true
@@ -246,7 +217,7 @@ Item {
 
                 Text {
                     Layout.alignment: Qt.AlignHCenter
-                    text: qsTr("Bluetooth is turned off")
+                    text: I18n.tr("Bluetooth is turned off")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.bold: true
@@ -255,7 +226,7 @@ Item {
 
                 Text {
                     Layout.alignment: Qt.AlignHCenter
-                    text: qsTr("Enable Bluetooth above to connect devices")
+                    text: I18n.tr("Enable Bluetooth above to connect devices")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     color: Colors.cfg.textSecondary
@@ -288,7 +259,7 @@ Item {
                 Text {
                     visible: BluetoothService.connectedDevices.length > 0
                     Layout.leftMargin: 4
-                    text: qsTr("Connected")
+                    text: I18n.tr("Connected")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.bold: true
@@ -364,8 +335,8 @@ Item {
                                         Layout.fillWidth: true
                                         readonly property int btPct: BluetoothService.getDeviceBatteryPercent(connCard.modelData)
                                         text: btPct >= 0
-                                            ? qsTr("Connected • %1%").arg(btPct)
-                                            : (connCard.modelData.address || qsTr("Connected"))
+                                            ? I18n.tr("Connected • %1%").arg(btPct)
+                                            : (connCard.modelData.address || I18n.tr("Connected"))
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         color: Qt.alpha(Colors.m3OnSecondaryContainer, 0.78)
@@ -390,7 +361,7 @@ Item {
                                                 : Qt.alpha(Colors.m3OnSecondaryContainer, 0.12))
 
                                         Accessible.role: Accessible.Button
-                                        Accessible.name: qsTr("Disconnect")
+                                        Accessible.name: I18n.tr("Disconnect")
 
                                         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -418,7 +389,7 @@ Item {
                                             id: btDiscTip
                                             visible: btDiscMa.containsMouse
                                             delay: 350
-                                            text: qsTr("Disconnect")
+                                            text: I18n.tr("Disconnect")
                                             font.family: "Google Sans"
                                             font.pixelSize: 11
                                             topPadding: 5
@@ -453,7 +424,7 @@ Item {
                                                     : Qt.alpha(Colors.cfg.error, 0.14)))
 
                                         Accessible.role: Accessible.Button
-                                        Accessible.name: qsTr("Forget device")
+                                        Accessible.name: I18n.tr("Forget device")
 
                                         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -477,7 +448,7 @@ Item {
                                             id: btConnForgetTip
                                             visible: btConnForgetMa.containsMouse && !connCard.confirmOpen
                                             delay: 350
-                                            text: qsTr("Forget device")
+                                            text: I18n.tr("Forget device")
                                             font.family: "Google Sans"
                                             font.pixelSize: 11
                                             topPadding: 5
@@ -523,7 +494,7 @@ Item {
                                     Text {
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0
-                                        text: qsTr("Forget device?")
+                                        text: I18n.tr("Forget device?")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         font.weight: Font.Medium
@@ -544,7 +515,7 @@ Item {
                                         Text {
                                             id: connCancelLbl
                                             anchors.centerIn: parent
-                                            text: qsTr("Cancel")
+                                            text: I18n.tr("Cancel")
                                             font.family: "Google Sans"
                                             font.pixelSize: 11
                                             font.weight: Font.Medium
@@ -573,7 +544,7 @@ Item {
                                         Text {
                                             id: connConfirmLbl
                                             anchors.centerIn: parent
-                                            text: qsTr("Confirm")
+                                            text: I18n.tr("Confirm")
                                             font.family: "Google Sans"
                                             font.pixelSize: 11
                                             font.bold: true
@@ -602,7 +573,7 @@ Item {
                     visible: BluetoothService.pairedDevices.length > 0
                     Layout.topMargin: BluetoothService.connectedDevices.length > 0 ? 4 : 0
                     Layout.leftMargin: 4
-                    text: qsTr("Paired Devices")
+                    text: I18n.tr("Paired Devices")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.bold: true
@@ -704,7 +675,7 @@ Item {
                                     Text {
                                         id: btConnLbl
                                         anchors.centerIn: parent
-                                        text: qsTr("Connect")
+                                        text: I18n.tr("Connect")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         font.weight: Font.Medium
@@ -738,7 +709,7 @@ Item {
                                                 : Qt.alpha(Colors.cfg.error, 0.12)))
 
                                     Accessible.role: Accessible.Button
-                                    Accessible.name: qsTr("Forget device")
+                                    Accessible.name: I18n.tr("Forget device")
 
                                     Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -762,7 +733,7 @@ Item {
                                         id: btRemTip
                                         visible: btRemMa.containsMouse && !pairedCard.confirmOpen
                                         delay: 350
-                                        text: qsTr("Forget device")
+                                        text: I18n.tr("Forget device")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         topPadding: 5
@@ -807,7 +778,7 @@ Item {
                                     Text {
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0
-                                        text: qsTr("Forget device?")
+                                        text: I18n.tr("Forget device?")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         font.weight: Font.Medium
@@ -828,7 +799,7 @@ Item {
                                         Text {
                                             id: pairedCancelLbl
                                             anchors.centerIn: parent
-                                            text: qsTr("Cancel")
+                                            text: I18n.tr("Cancel")
                                             font.family: "Google Sans"
                                             font.pixelSize: 11
                                             font.weight: Font.Medium
@@ -857,7 +828,7 @@ Item {
                                         Text {
                                             id: pairedConfirmLbl
                                             anchors.centerIn: parent
-                                            text: qsTr("Confirm")
+                                            text: I18n.tr("Confirm")
                                             font.family: "Google Sans"
                                             font.pixelSize: 11
                                             font.bold: true
@@ -889,7 +860,7 @@ Item {
                     Layout.rightMargin: 4
 
                     Text {
-                        text: qsTr("Available Devices")
+                        text: I18n.tr("Available Devices")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         font.bold: true
@@ -900,7 +871,7 @@ Item {
 
                     Text {
                         visible: BluetoothService.isScanning
-                        text: qsTr("Scanning...")
+                        text: I18n.tr("Scanning...")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         color: Colors.cfg.primary
@@ -989,7 +960,7 @@ Item {
                                 Text {
                                     id: pairLbl
                                     anchors.centerIn: parent
-                                    text: qsTr("Pair")
+                                    text: I18n.tr("Pair")
                                     font.family: "Google Sans"
                                     font.pixelSize: 11
                                     font.weight: Font.Medium
@@ -1015,7 +986,7 @@ Item {
                         && BluetoothService.connectedDevices.length === 0
                     Layout.alignment: Qt.AlignHCenter
                     Layout.topMargin: 24
-                    text: BluetoothService.isScanning ? qsTr("Searching for nearby devices...") : qsTr("No Bluetooth devices found")
+                    text: BluetoothService.isScanning ? I18n.tr("Searching for nearby devices...") : I18n.tr("No Bluetooth devices found")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     color: Colors.cfg.textSecondary

@@ -20,17 +20,17 @@ Item {
 
     readonly property string formattedTimeEstimate: {
         if (!hasBattery)
-            return qsTr("Desktop / AC power");
+            return I18n.tr("Desktop / AC power");
         if (isFullyCharged)
-            return qsTr("Fully charged");
+            return I18n.tr("Fully charged");
         var secs = isCharging ? timeToFull : (isDischarging ? timeToEmpty : 0);
         if (secs <= 0)
-            return isCharging ? qsTr("Charging (calculating...)") : (isDischarging ? qsTr("On battery (calculating...)") : qsTr("Plugged in"));
+            return isCharging ? I18n.tr("Charging (calculating...)") : (isDischarging ? I18n.tr("On battery (calculating...)") : I18n.tr("Plugged in"));
         var totalMins = Math.max(1, Math.round(secs / 60));
         var h = Math.floor(totalMins / 60);
         var m = totalMins % 60;
         var dur = (h > 0) ? (h + "h " + (m > 0 ? (m + "m") : "")).trim() : (m + "m");
-        return isCharging ? qsTr("%1 until full").arg(dur) : qsTr("%1 remaining").arg(dur);
+        return isCharging ? I18n.tr("%1 until full").arg(dur) : I18n.tr("%1 remaining").arg(dur);
     }
 
     readonly property string currentProfile: {

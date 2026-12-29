@@ -50,7 +50,7 @@ ColumnLayout {
             spacing: 10
 
             Text {
-                text: qsTr("Live Cursor Preview")
+                text: I18n.tr("Live Cursor Preview")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.bold: true
@@ -135,7 +135,7 @@ ColumnLayout {
         spacing: 10
 
         Text {
-            text: qsTr("Pointer Size")
+            text: I18n.tr("Pointer Size")
             font.family: "Google Sans"
             font.pixelSize: 13
             font.bold: true
@@ -144,7 +144,7 @@ ColumnLayout {
 
         SettingCard {
             SettingSlider {
-                title: qsTr("Cursor Size")
+                title: I18n.tr("Cursor Size")
                 from: 16
                 to: 48
                 stepSize: 2
@@ -217,7 +217,7 @@ ColumnLayout {
 
                         Text {
                             anchors.fill: parent
-                            text: qsTr("Filter cursor themes...")
+                            text: I18n.tr("Filter cursor themes...")
                             color: root.textMuted
                             font.family: "Google Sans"
                             font.pixelSize: 12
@@ -254,7 +254,7 @@ ColumnLayout {
 
             SettingButton {
                 icon: "refresh"
-                text: qsTr("Refresh")
+                text: I18n.tr("Refresh")
                 variant: "secondary"
                 compact: true
                 onClicked: GtkThemeService.loadCatalog(true)
@@ -266,7 +266,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Cursor Theme")
+                text: I18n.tr("Cursor Theme")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.bold: true
@@ -386,7 +386,7 @@ ColumnLayout {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: {
                             GtkThemeService.applySettings({ "cursorTheme": cursorCard.modelData.name }, false);
-                            root.showToast(qsTr("Cursor set to %1").arg(cursorCard.modelData.name), "mouse");
+                            root.showToast(I18n.tr("Cursor set to %1").arg(cursorCard.modelData.name), "mouse");
                         }
                     }
                 }

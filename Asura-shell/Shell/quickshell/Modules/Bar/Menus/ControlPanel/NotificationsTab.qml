@@ -73,7 +73,7 @@ Rectangle {
             scale: notifHeaderEntrance.scale
 
             Text {
-                text: "Notification Center"
+                text: I18n.tr("Notification Center")
                 font.family: "Google Sans"
                 font.pixelSize: 14
                 font.bold: true
@@ -111,7 +111,7 @@ Rectangle {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "Clear All"
+                    text: I18n.tr("Clear All")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.bold: true
@@ -395,7 +395,7 @@ Rectangle {
                 }
 
                 Text {
-                    text: "No archived notifications"
+                    text: I18n.tr("No archived notifications")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     color: root.textMuted

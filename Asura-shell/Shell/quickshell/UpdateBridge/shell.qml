@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import qs.Asura
 
 // Standalone, ultra-lightweight Quickshell instance spawned strictly for the
 // duration of a manual Quickshell.reload(true) after an update/rollback.
@@ -308,7 +309,7 @@ ShellRoot {
                 Text {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    text: bridgeRoot.operationKind === "rollback" ? qsTr("Rollback Complete") : qsTr("Asura Updated")
+                    text: bridgeRoot.operationKind === "rollback" ? I18n.tr("Rollback Complete") : I18n.tr("Asura Updated")
                     font.family: "Montserrat"
                     font.pixelSize: Math.max(18, Math.round(38 * bWin.uiScale))
                     font.weight: Font.Bold
@@ -320,7 +321,7 @@ ShellRoot {
                     visible: bridgeRoot.versionLabel !== ""
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    text: qsTr("Launching %1...").arg(bridgeRoot.versionLabel)
+                    text: I18n.tr("Launching %1...").arg(bridgeRoot.versionLabel)
                     font.family: "Google Sans"
                     font.pixelSize: Math.max(12, Math.round(17 * bWin.uiScale))
                     font.weight: Font.Medium

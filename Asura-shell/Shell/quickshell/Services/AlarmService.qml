@@ -36,7 +36,7 @@ Singleton {
     }
     readonly property string nextAlarmCountdown: {
         if (nextAlarmSecondsLeft < 0)
-            return "No alarms";
+            return I18n.tr("No alarms");
 
         var total = nextAlarmSecondsLeft;
         var d = Math.floor(total / 86400);
@@ -114,21 +114,21 @@ Singleton {
 
     function formatDaysSummary(days) {
         if (!days || !Array.isArray(days) || days.length === 0)
-            return "Once";
+            return I18n.tr("Once");
 
         if (days.length === 7)
-            return "Every day";
+            return I18n.tr("Every day");
 
         var sorted = days.slice().sort((a, b) => {
             return a - b;
         });
         var isWeekdays = (sorted.length === 5 && sorted[0] === 1 && sorted[1] === 2 && sorted[2] === 3 && sorted[3] === 4 && sorted[4] === 5);
         if (isWeekdays)
-            return "Weekdays";
+            return I18n.tr("Weekdays");
 
         var isWeekend = (sorted.length === 2 && sorted.indexOf(0) !== -1 && sorted.indexOf(6) !== -1);
         if (isWeekend)
-            return "Weekend";
+            return I18n.tr("Weekend");
 
         var names = [];
         for (var i = 0; i < sorted.length; i++) {

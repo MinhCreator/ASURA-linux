@@ -21,16 +21,16 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "desktop_windows"
-        title: qsTr("Display")
-        description: qsTr("Screen brightness, Night Light color temperature, and multi-monitor layout")
+        title: I18n.tr("Display")
+        description: I18n.tr("Screen brightness, Night Light color temperature, and multi-monitor layout")
     }
 
     SettingCard {
         SettingSlider {
-            title: qsTr("Brightness")
+            title: I18n.tr("Brightness")
             description: BrightnessService.available
-                ? qsTr("Adjust built-in display backlight brightness")
-                : qsTr("No hardware backlight detected (external desktop monitor)")
+                ? I18n.tr("Adjust built-in display backlight brightness")
+                : I18n.tr("No hardware backlight detected (external desktop monitor)")
             from: 1
             to: 100
             stepSize: 1
@@ -53,12 +53,12 @@ ColumnLayout {
 
         SettingToggle {
             icon: "bedtime"
-            title: qsTr("Night Light Mode")
-            description: qsTr("Warm up screen colors to reduce eye strain at night")
+            title: I18n.tr("Night Light Mode")
+            description: I18n.tr("Warm up screen colors to reduce eye strain at night")
             checked: NightLightService.active
             onToggled: (newState) => {
                 NightLightService.setEnabled(newState);
-                root.showToast(newState ? qsTr("Night Light enabled") : qsTr("Night Light disabled"), "bedtime");
+                root.showToast(newState ? I18n.tr("Night Light enabled") : I18n.tr("Night Light disabled"), "bedtime");
             }
         }
 
@@ -68,7 +68,7 @@ ColumnLayout {
             spacing: 6
 
             Text {
-                text: qsTr("Warmth Temperature")
+                text: I18n.tr("Warmth Temperature")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.bold: true
@@ -94,8 +94,8 @@ ColumnLayout {
 
         SettingToggle {
             icon: "schedule"
-            title: qsTr("Schedule Night Light")
-            description: qsTr("Automatically turn on at %1 and off at %2")
+            title: I18n.tr("Schedule Night Light")
+            description: I18n.tr("Automatically turn on at %1 and off at %2")
                 .arg(NightLightService.formatTime(NightLightService.startHour, NightLightService.startMinute))
                 .arg(NightLightService.formatTime(NightLightService.endHour, NightLightService.endMinute))
             checked: NightLightService.scheduleEnabled
@@ -103,10 +103,10 @@ ColumnLayout {
                 NightLightService.setScheduleEnabled(newState);
                 root.showToast(
                     newState
-                        ? qsTr("Night Light scheduled (%1 – %2)")
+                        ? I18n.tr("Night Light scheduled (%1 – %2)")
                             .arg(NightLightService.formatTime(NightLightService.startHour, NightLightService.startMinute))
                             .arg(NightLightService.formatTime(NightLightService.endHour, NightLightService.endMinute))
-                        : qsTr("Night Light schedule disabled"),
+                        : I18n.tr("Night Light schedule disabled"),
                     "schedule"
                 );
             }
@@ -146,7 +146,7 @@ ColumnLayout {
                             spacing: 1
 
                             Text {
-                                text: qsTr("Turn On")
+                                text: I18n.tr("Turn On")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 color: Colors.cfg.textSecondary
@@ -238,7 +238,7 @@ ColumnLayout {
                             spacing: 1
 
                             Text {
-                                text: qsTr("Turn Off")
+                                text: I18n.tr("Turn Off")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 color: Colors.cfg.textSecondary
@@ -325,13 +325,13 @@ ColumnLayout {
     SettingNavGroup {
         SettingNavItem {
             icon: "monitor"
-            title: qsTr("Monitors")
-            description: qsTr("Resolution, refresh rate, scaling, mirroring, and arrangement canvas")
+            title: I18n.tr("Monitors")
+            description: I18n.tr("Resolution, refresh rate, scaling, mirroring, and arrangement canvas")
             statusText: (MonitorService.monitors && MonitorService.monitors.length > 0)
-                ? qsTr("%1 display(s)").arg(MonitorService.monitors.length)
+                ? I18n.tr("%1 display(s)").arg(MonitorService.monitors.length)
                 : ""
             showDivider: false
-            onClicked: root.pushSubpage("monitors", qsTr("Monitors"), "monitor")
+            onClicked: root.pushSubpage("monitors", I18n.tr("Monitors"), "monitor")
         }
     }
 }

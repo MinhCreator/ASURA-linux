@@ -19,8 +19,8 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "color_lens"
-        title: qsTr("Colors")
-        description: qsTr("Personalize color schemes, adaptive wallpaper colors, and accent palettes")
+        title: I18n.tr("Colors")
+        description: I18n.tr("Personalize color schemes, adaptive wallpaper colors, and accent palettes")
     }
 
     ColumnLayout {
@@ -28,8 +28,8 @@ ColumnLayout {
         spacing: 12
 
         SettingToggle {
-            title: qsTr("Wallpaper Auto-Theme")
-            description: qsTr("Dynamic Material colors generated from wallpaper")
+            title: I18n.tr("Dynamic Palette")
+            description: I18n.tr("Automatically generate Material colors from your wallpaper")
             checked: Config.cfg.colorsAutoGenerate
             onToggled: (newState) => {
                 Config.cfg.colorsAutoGenerate = newState;
@@ -61,7 +61,7 @@ ColumnLayout {
                     Layout.fillWidth: true
 
                     Text {
-                        text: qsTr("Color Scheme")
+                        text: I18n.tr("Color Scheme")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         font.bold: true
@@ -196,7 +196,7 @@ ColumnLayout {
                     spacing: 2
 
                     Text {
-                        text: qsTr("Material You Active Tokens")
+                        text: I18n.tr("Material You Active Tokens")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         font.bold: true
@@ -204,7 +204,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Current extracted dynamic palette tokens. Click any swatch to copy its HEX value")
+                        text: I18n.tr("Current extracted dynamic palette tokens. Click any swatch to copy its HEX value")
                         font.family: "Google Sans"
                         font.pixelSize: 10
                         color: root.textMuted
@@ -218,13 +218,13 @@ ColumnLayout {
 
                 Repeater {
                     model: [
-                        { "name": "Primary", "color": Colors.cfg.primary },
-                        { "name": "On Primary", "color": Colors.cfg.on_primary },
-                        { "name": "Secondary", "color": Colors.cfg.secondary },
-                        { "name": "Tertiary", "color": Colors.cfg.tertiary },
-                        { "name": "Surface", "color": Colors.cfg.surface },
-                        { "name": "Container", "color": Colors.cfg.surfaceContainer },
-                        { "name": "Error", "color": Colors.cfg.error || "#f38ba8" }
+                        { "name": I18n.tr("Primary"), "color": Colors.cfg.primary },
+                        { "name": I18n.tr("On Primary"), "color": Colors.cfg.on_primary },
+                        { "name": I18n.tr("Secondary"), "color": Colors.cfg.secondary },
+                        { "name": I18n.tr("Tertiary"), "color": Colors.cfg.tertiary },
+                        { "name": I18n.tr("Surface"), "color": Colors.cfg.surface },
+                        { "name": I18n.tr("Container"), "color": Colors.cfg.surfaceContainer },
+                        { "name": I18n.tr("Error"), "color": Colors.cfg.error || "#f38ba8" }
                     ]
 
                     delegate: Rectangle {
@@ -277,7 +277,7 @@ ColumnLayout {
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
                                 Quickshell.clipboardText = swatchPill.hexStr;
-                                root.showToast(qsTr("Copied %1 (%2)").arg(swatchPill.modelData.name).arg(swatchPill.hexStr), "content_copy");
+                                root.showToast(I18n.tr("Copied %1 (%2)").arg(swatchPill.modelData.name).arg(swatchPill.hexStr), "content_copy");
                             }
                         }
                     }
@@ -302,7 +302,7 @@ ColumnLayout {
                 Layout.fillWidth: true
 
                 Text {
-                    text: qsTr("Primary Accent Color:")
+                    text: I18n.tr("Primary Accent Color:")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.bold: true
@@ -320,7 +320,7 @@ ColumnLayout {
 
                 SettingButton {
                     icon: "restart_alt"
-                    text: qsTr("Default")
+                    text: I18n.tr("Default")
                     variant: "secondary"
                     compact: true
                     onClicked: Colors.setPrimarySlot("base0D")
@@ -412,7 +412,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: qsTr("Base16 Palettes")
+                    text: I18n.tr("Base16 Palettes")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.bold: true
@@ -474,7 +474,7 @@ ColumnLayout {
                         onTextChanged: root.paletteSearchQuery = text
 
                         Text {
-                            text: qsTr("Search Base16 palettes")
+                            text: I18n.tr("Search Base16 palettes")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             color: root.textMuted
@@ -542,7 +542,7 @@ ColumnLayout {
                             id: catLabel
 
                             anchors.centerIn: parent
-                            text: modelData.charAt(0).toUpperCase() + modelData.slice(1)
+                            text: I18n.tr(modelData.charAt(0).toUpperCase() + modelData.slice(1))
                             font.family: "Google Sans"
                             font.pixelSize: 10
                             font.bold: catPill.isSelected
@@ -607,7 +607,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("No palettes found matching your search.")
+                        text: I18n.tr("No palettes found matching your search.")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         color: root.textMuted
@@ -702,7 +702,7 @@ ColumnLayout {
                                         id: badgeText
 
                                         anchors.centerIn: parent
-                                        text: modelData.type === "dark" ? qsTr("Dark") : qsTr("Light")
+                                        text: modelData.type === "dark" ? I18n.tr("Dark") : I18n.tr("Light")
                                         font.family: "Google Sans"
                                         font.pixelSize: 8
                                         font.bold: true
@@ -806,7 +806,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Showing %1 of %2 palettes — click to load more").arg(root.paletteDisplayLimit).arg(root.displayedPalettes.length)
+                        text: I18n.tr("Showing %1 of %2 palettes — click to load more").arg(root.paletteDisplayLimit).arg(root.displayedPalettes.length)
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.bold: true

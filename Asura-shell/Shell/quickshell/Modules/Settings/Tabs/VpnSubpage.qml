@@ -27,7 +27,7 @@ ColumnLayout {
                 spacing: 2
 
                 Text {
-                    text: qsTr("VPN & WireGuard Profiles")
+                    text: I18n.tr("VPN & WireGuard Profiles")
                     font.family: "Google Sans"
                     font.pixelSize: 14
                     font.bold: true
@@ -35,7 +35,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: qsTr("Connections configured in NetworkManager")
+                    text: I18n.tr("Connections configured in NetworkManager")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     color: Colors.cfg.textSecondary
@@ -43,7 +43,7 @@ ColumnLayout {
             }
 
             SettingButton {
-                text: qsTr("Refresh")
+                text: I18n.tr("Refresh")
                 icon: "refresh"
                 variant: "secondary"
                 compact: true
@@ -110,7 +110,7 @@ ColumnLayout {
                             }
 
                             Text {
-                                text: (modelData.type || "vpn").toUpperCase() + (modelData.active ? qsTr(" • Connected") : qsTr(" • Disconnected"))
+                                text: (modelData.type || "vpn").toUpperCase() + (modelData.active ? I18n.tr(" • Connected") : I18n.tr(" • Disconnected"))
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 color: modelData.active ? Colors.cfg.primary : Colors.cfg.textSecondary
@@ -118,7 +118,7 @@ ColumnLayout {
                         }
 
                         SettingButton {
-                            text: modelData.active ? qsTr("Disconnect") : qsTr("Connect")
+                            text: modelData.active ? I18n.tr("Disconnect") : I18n.tr("Connect")
                             variant: modelData.active ? "secondary" : "primary"
                             compact: true
                             disabled: WifiService.vpnBusy
@@ -132,7 +132,7 @@ ColumnLayout {
                 visible: !WifiService.vpnConnections || WifiService.vpnConnections.length === 0
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
-                text: qsTr("No VPN profiles found yet.\nImport a VPN profile in your system network settings to manage it here.")
+                text: I18n.tr("No VPN profiles found yet.\nImport a VPN profile in your system network settings to manage it here.")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 lineHeight: 1.4

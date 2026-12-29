@@ -147,8 +147,8 @@ ColumnLayout {
         SettingCard {
             SettingToggle {
                 icon: "dock_to_bottom"
-                title: qsTr("Enable Application Dock")
-                hint: qsTr("Displays a GNOME-style floating dock for pinned and open applications")
+                title: I18n.tr("Enable Application Dock")
+                hint: I18n.tr("Displays a GNOME-style floating dock for pinned and open applications")
                 checked: Config.dockEnabled
                 onToggled: (val) => {
                     Config.cfg.dockEnabled = val;
@@ -165,7 +165,7 @@ ColumnLayout {
             enabled: Config.dockEnabled
 
             Text {
-                text: qsTr("Position & Behavior")
+                text: I18n.tr("Position & Behavior")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.bold: true
@@ -175,14 +175,14 @@ ColumnLayout {
             SettingCard {
                 SettingPills {
                     icon: "desktop_windows"
-                    title: qsTr("Screen Edge Position")
-                    hint: qsTr("Choose which edge of the screen anchors the dock")
+                    title: I18n.tr("Screen Edge Position")
+                    hint: I18n.tr("Choose which edge of the screen anchors the dock")
                     currentValue: Config.dockPosition
                     model: [
-                        { "label": qsTr("Bottom"), "val": "bottom", "icon": "dock_to_bottom" },
-                        { "label": qsTr("Top"), "val": "top", "icon": "dock_to_bottom" },
-                        { "label": qsTr("Left"), "val": "left", "icon": "dock_to_left" },
-                        { "label": qsTr("Right"), "val": "right", "icon": "dock_to_right" }
+                        { "label": I18n.tr("Bottom"), "val": "bottom", "icon": "dock_to_bottom" },
+                        { "label": I18n.tr("Top"), "val": "top", "icon": "dock_to_bottom" },
+                        { "label": I18n.tr("Left"), "val": "left", "icon": "dock_to_left" },
+                        { "label": I18n.tr("Right"), "val": "right", "icon": "dock_to_right" }
                     ]
                     onSelected: (val) => {
                         Config.cfg.dockPosition = val;
@@ -194,13 +194,13 @@ ColumnLayout {
 
                 SettingPills {
                     icon: "visibility"
-                    title: qsTr("Visibility Mode")
-                    hint: qsTr("Smart Dodge hides automatically when windows overlap the dock and returns on edge hover")
+                    title: I18n.tr("Visibility Mode")
+                    hint: I18n.tr("Smart Dodge hides automatically when windows overlap the dock and returns on edge hover")
                     currentValue: Config.dockVisibilityMode
                     model: [
-                        { "label": qsTr("Smart Dodge"), "val": "dodge" },
-                        { "label": qsTr("Always Visible"), "val": "always" },
-                        { "label": qsTr("Auto-hide"), "val": "autohide" }
+                        { "label": I18n.tr("Smart Dodge"), "val": "dodge" },
+                        { "label": I18n.tr("Always Visible"), "val": "always" },
+                        { "label": I18n.tr("Auto-hide"), "val": "autohide" }
                     ]
                     onSelected: (val) => {
                         Config.cfg.dockVisibilityMode = val;
@@ -212,13 +212,13 @@ ColumnLayout {
 
                 SettingPills {
                     icon: "monitor"
-                    title: qsTr("Multi-Monitor Display")
-                    hint: qsTr("Choose which displays show the application dock")
+                    title: I18n.tr("Multi-Monitor Display")
+                    hint: I18n.tr("Choose which displays show the application dock")
                     currentValue: Config.dockMonitorMode
                     model: [
-                        { "label": qsTr("Primary"), "val": "primary" },
-                        { "label": qsTr("Focused"), "val": "focused" },
-                        { "label": qsTr("All Monitors"), "val": "all" }
+                        { "label": I18n.tr("Primary"), "val": "primary" },
+                        { "label": I18n.tr("Focused"), "val": "focused" },
+                        { "label": I18n.tr("All Monitors"), "val": "all" }
                     ]
                     onSelected: (val) => {
                         Config.cfg.dockMonitorMode = val;
@@ -236,7 +236,7 @@ ColumnLayout {
             enabled: Config.dockEnabled
 
             Text {
-                text: qsTr("Launcher & Running Apps")
+                text: I18n.tr("Launcher & Running Apps")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.bold: true
@@ -246,8 +246,8 @@ ColumnLayout {
             SettingCard {
                 SettingToggle {
                     icon: "apps"
-                    title: qsTr("Show App Launcher Button")
-                    hint: qsTr("Adds an icon on the dock to open the Application Launcher")
+                    title: I18n.tr("Show App Launcher Button")
+                    hint: I18n.tr("Adds an icon on the dock to open the Application Launcher")
                     checked: Boolean(Config.cfg && Config.cfg.dockShowLauncher === true)
                     onToggled: (val) => {
                         Config.cfg.dockShowLauncher = val;
@@ -262,12 +262,12 @@ ColumnLayout {
                 SettingPills {
                     visible: Boolean(Config.cfg && Config.cfg.dockShowLauncher === true)
                     icon: "swap_horiz"
-                    title: qsTr("Launcher Button Position")
-                    hint: qsTr("Place the Applications button at the start or end of the dock")
+                    title: I18n.tr("Launcher Button Position")
+                    hint: I18n.tr("Place the Applications button at the start or end of the dock")
                     currentValue: (Config.cfg && Config.cfg.dockLauncherPosition) ? Config.cfg.dockLauncherPosition : "start"
                     model: [
-                        { "label": qsTr("Start"), "val": "start" },
-                        { "label": qsTr("End"), "val": "end" }
+                        { "label": I18n.tr("Start"), "val": "start" },
+                        { "label": I18n.tr("End"), "val": "end" }
                     ]
                     onSelected: (val) => {
                         Config.cfg.dockLauncherPosition = val;
@@ -279,8 +279,8 @@ ColumnLayout {
 
                 SettingToggle {
                     icon: "open_in_browser"
-                    title: qsTr("Show Open Unpinned Apps")
-                    hint: qsTr("Temporarily displays running apps that are not pinned after a subtle separator")
+                    title: I18n.tr("Show Open Unpinned Apps")
+                    hint: I18n.tr("Temporarily displays running apps that are not pinned after a subtle separator")
                     checked: !Config.cfg || Config.cfg.dockShowRunningUnpinned !== false
                     onToggled: (val) => {
                         Config.cfg.dockShowRunningUnpinned = val;
@@ -302,7 +302,7 @@ ColumnLayout {
                 spacing: 8
 
                 Text {
-                    text: qsTr("Pinned Applications")
+                    text: I18n.tr("Pinned Applications")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.bold: true
@@ -329,7 +329,7 @@ ColumnLayout {
                 Item { Layout.fillWidth: true }
 
                 Text {
-                    text: qsTr("Drag tiles to reorder • Hover to remove")
+                    text: I18n.tr("Drag tiles to reorder • Hover to remove")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     color: root.textMuted
@@ -392,7 +392,7 @@ ColumnLayout {
                                         Text {
                                             Layout.fillWidth: true
                                             horizontalAlignment: Text.AlignHCenter
-                                            text: qsTr("Apps")
+                                            text: I18n.tr("Apps")
                                             font.family: "Google Sans"
                                             font.pixelSize: 10
                                             font.weight: Font.Medium
@@ -626,7 +626,7 @@ ColumnLayout {
 
                                         Text {
                                             Layout.alignment: Qt.AlignHCenter
-                                            text: dockTabRoot.showAddAppPanel ? qsTr("Done") : qsTr("Add")
+                                            text: dockTabRoot.showAddAppPanel ? I18n.tr("Done") : I18n.tr("Add")
                                             font.family: "Google Sans"
                                             font.pixelSize: 10
                                             font.weight: Font.Medium
@@ -683,7 +683,7 @@ ColumnLayout {
                                         Text {
                                             Layout.fillWidth: true
                                             horizontalAlignment: Text.AlignHCenter
-                                            text: qsTr("Apps")
+                                            text: I18n.tr("Apps")
                                             font.family: "Google Sans"
                                             font.pixelSize: 10
                                             font.weight: Font.Medium
@@ -739,7 +739,7 @@ ColumnLayout {
 
                                 Text {
                                     anchors.fill: parent
-                                    text: qsTr("Search applications...")
+                                    text: I18n.tr("Search applications...")
                                     color: root.textMuted
                                     font.family: "Google Sans"
                                     font.pixelSize: 12
@@ -775,7 +775,7 @@ ColumnLayout {
                     }
 
                     SettingButton {
-                        text: qsTr("Done")
+                        text: I18n.tr("Done")
                         icon: "check"
                         variant: "secondary"
                         compact: true
@@ -800,7 +800,7 @@ ColumnLayout {
                         }
 
                         Text {
-                            text: qsTr("Currently Open")
+                            text: I18n.tr("Currently Open")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             font.bold: true
@@ -894,7 +894,7 @@ ColumnLayout {
                         }
 
                         Text {
-                            text: qsTr("Installed Applications")
+                            text: I18n.tr("Installed Applications")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             font.bold: true
@@ -982,7 +982,7 @@ ColumnLayout {
             enabled: Config.dockEnabled
 
             Text {
-                text: qsTr("Sizing & Appearance")
+                text: I18n.tr("Sizing & Appearance")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.bold: true
@@ -992,8 +992,8 @@ ColumnLayout {
             SettingCard {
                 SettingToggle {
                     icon: "zoom_in"
-                    title: qsTr("Icon Magnification")
-                    hint: qsTr("Smoothly enlarges dock icons in a wave as the pointer moves across them")
+                    title: I18n.tr("Icon Magnification")
+                    hint: I18n.tr("Smoothly enlarges dock icons in a wave as the pointer moves across them")
                     checked: Config.dockMagnification
                     onToggled: (val) => {
                         Config.cfg.dockMagnification = val;
@@ -1004,7 +1004,7 @@ ColumnLayout {
                 SettingDivider {}
 
                 SettingSlider {
-                    title: qsTr("Icon Size")
+                    title: I18n.tr("Icon Size")
                     from: 32
                     to: 64
                     stepSize: 2
@@ -1025,7 +1025,7 @@ ColumnLayout {
                 SettingDivider {}
 
                 SettingSlider {
-                    title: qsTr("Icon Spacing")
+                    title: I18n.tr("Icon Spacing")
                     from: 4
                     to: 16
                     stepSize: 1
@@ -1047,8 +1047,8 @@ ColumnLayout {
 
                 SettingToggle {
                     icon: "opacity"
-                    title: qsTr("Follow General Transparency")
-                    hint: qsTr("Automatically matches the global surface transparency setting")
+                    title: I18n.tr("Follow General Transparency")
+                    hint: I18n.tr("Automatically matches the global surface transparency setting")
                     checked: !Config.cfg || Config.cfg.dockFollowsGeneralOpacity !== false
                     onToggled: (val) => {
                         Config.cfg.dockFollowsGeneralOpacity = val;
@@ -1058,7 +1058,7 @@ ColumnLayout {
 
                 SettingSlider {
                     visible: Config.cfg && Config.cfg.dockFollowsGeneralOpacity === false
-                    title: qsTr("Dock Opacity")
+                    title: I18n.tr("Dock Opacity")
                     from: 0.35
                     to: 1.0
                     stepSize: 0.05
@@ -1080,8 +1080,8 @@ ColumnLayout {
 
                 SettingToggle {
                     icon: "rounded_corner"
-                    title: qsTr("Follow General Curvature")
-                    hint: qsTr("Automatically matches the global corner roundness setting")
+                    title: I18n.tr("Follow General Curvature")
+                    hint: I18n.tr("Automatically matches the global corner roundness setting")
                     checked: !Config.cfg || Config.cfg.dockFollowsGeneralRadius !== false
                     onToggled: (val) => {
                         Config.cfg.dockFollowsGeneralRadius = val;
@@ -1091,7 +1091,7 @@ ColumnLayout {
 
                 SettingSlider {
                     visible: Config.cfg && Config.cfg.dockFollowsGeneralRadius === false
-                    title: qsTr("Dock Corner Curvature")
+                    title: I18n.tr("Dock Corner Curvature")
                     from: 0
                     to: 36
                     stepSize: 1

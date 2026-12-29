@@ -416,7 +416,7 @@ Rectangle {
             Text {
                 anchors.centerIn: parent
                 visible: dropHintArea.height >= 44 || !zwc.appletsList || zwc.appletsList.length === 0 || zwc.isDropTarget
-                text: qsTr("Drop applets here")
+                text: I18n.tr("Drop applets here")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 color: zwc.isDropTarget ? Colors.m3OnSecondaryContainer : Colors.cfg.textSecondary

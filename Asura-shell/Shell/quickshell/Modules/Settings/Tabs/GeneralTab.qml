@@ -62,8 +62,127 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "settings"
-        title: qsTr("General Settings")
-        description: qsTr("Interface opacity, blur, curvature geometry, and desktop paths")
+        title: I18n.tr("General Settings")
+        description: I18n.tr("Interface language, opacity, blur, curvature geometry, and desktop paths")
+    }
+
+    // Language Selector Section
+    RowLayout {
+        Layout.fillWidth: true
+        Layout.topMargin: 4
+        spacing: 10
+
+        Rectangle {
+            implicitWidth: 30
+            implicitHeight: 30
+            radius: 8
+            color: Qt.alpha(root.color1, 0.15)
+            border.color: Qt.alpha(root.color1, 0.3)
+            border.width: 1
+
+            Text {
+                anchors.centerIn: parent
+                text: "translate"
+                font.pixelSize: 18
+                font.family: "Material Symbols Rounded"
+                color: root.color1
+            }
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 1
+
+            Text {
+                text: I18n.tr("Interface Language")
+                font.family: "Google Sans"
+                font.pixelSize: 13
+                font.bold: true
+                color: root.textBright
+            }
+
+            Text {
+                text: I18n.tr("Choose the display language for menus, settings, bar, and launcher")
+                font.family: "Google Sans"
+                font.pixelSize: 10
+                color: root.textMuted
+            }
+        }
+    }
+
+    Rectangle {
+        Layout.fillWidth: true
+        implicitHeight: langFlow.implicitHeight + 24
+        radius: 14
+        color: root.surface
+        border.color: Qt.alpha(root.borderCol, 0.4)
+        border.width: 1
+
+        Flow {
+            id: langFlow
+
+            anchors {
+                left: parent.left
+                right: parent.right
+                top: parent.top
+                margins: 12
+            }
+            spacing: 8
+
+            Repeater {
+                model: I18n.availableLanguages
+
+                delegate: Rectangle {
+                    id: langPill
+
+                    required property var modelData
+                    readonly property bool isSelected: I18n.language === modelData.code
+
+                    implicitWidth: langRow.implicitWidth + 24
+                    implicitHeight: 34
+                    radius: 10
+                    color: isSelected
+                        ? root.color1
+                        : (langMa.containsMouse ? Qt.alpha(root.color1, 0.15) : root.surfaceContainer)
+                    border.width: isSelected ? 0 : 1
+                    border.color: langMa.containsMouse ? Qt.alpha(root.color1, 0.5) : Qt.alpha(root.borderCol, 0.35)
+
+                    Behavior on color { ColorAnimation { duration: 140 } }
+
+                    RowLayout {
+                        id: langRow
+
+                        anchors.centerIn: parent
+                        spacing: 6
+
+                        Text {
+                            text: langPill.modelData.nativeName
+                            font.family: "Google Sans"
+                            font.pixelSize: 12
+                            font.weight: langPill.isSelected ? Font.Bold : Font.Medium
+                            color: langPill.isSelected ? root.foreground : root.textBright
+                        }
+
+                        Text {
+                            visible: langPill.modelData.code !== "en"
+                            text: langPill.modelData.code
+                            font.family: "Google Sans"
+                            font.pixelSize: 10
+                            color: langPill.isSelected ? Qt.alpha(root.foreground, 0.78) : root.textMuted
+                        }
+                    }
+
+                    MouseArea {
+                        id: langMa
+
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: I18n.setLanguage(langPill.modelData.code)
+                    }
+                }
+            }
+        }
     }
 
     RowLayout {
@@ -93,7 +212,7 @@ ColumnLayout {
             spacing: 1
 
             Text {
-                text: qsTr("Wallpaper & Desktop Background")
+                text: I18n.tr("Wallpaper & Desktop Background")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.bold: true
@@ -101,7 +220,7 @@ ColumnLayout {
             }
 
             Text {
-                text: qsTr("Select desktop wallpapers, customize folder directory, and configure transition animations")
+                text: I18n.tr("Select desktop wallpapers, customize folder directory, and configure transition animations")
                 font.family: "Google Sans"
                 font.pixelSize: 10
                 color: root.textMuted
@@ -209,7 +328,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Change Wallpaper")
+                        text: I18n.tr("Change Wallpaper")
                         font.family: "Google Sans Flex, Google Sans, sans-serif"
                         font.pixelSize: 11
                         font.bold: true
@@ -261,7 +380,7 @@ ColumnLayout {
                     Text {
                         id: currentWpLabel
 
-                        text: Config.wallpaperCleanPath ? Config.wallpaperCleanPath.split('/').pop() : qsTr("No wallpaper selected")
+                        text: Config.wallpaperCleanPath ? Config.wallpaperCleanPath.split('/').pop() : I18n.tr("No wallpaper selected")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.bold: true
@@ -413,7 +532,7 @@ ColumnLayout {
 
                             Text {
                                 Layout.alignment: Qt.AlignHCenter
-                                text: qsTr("Edit")
+                                text: I18n.tr("Edit")
                                 font.family: "Google Sans Flex, Google Sans, sans-serif"
                                 font.pixelSize: 10
                                 font.bold: true
@@ -528,7 +647,7 @@ ColumnLayout {
                 spacing: 2
 
                 Text {
-                    text: qsTr("Wallpaper Folder")
+                    text: I18n.tr("Wallpaper Folder")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.bold: true
@@ -563,7 +682,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Browse")
+                        text: I18n.tr("Browse")
                         font.family: "Google Sans"
                         font.pixelSize: 10
                         font.bold: true
@@ -602,7 +721,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Default")
+                        text: I18n.tr("Default")
                         font.family: "Google Sans"
                         font.pixelSize: 10
                         font.bold: true
@@ -648,7 +767,7 @@ ColumnLayout {
                 Layout.fillWidth: true
 
                 Text {
-                    text: qsTr("Wallpaper Transition")
+                    text: I18n.tr("Wallpaper Transition")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.bold: true
@@ -735,8 +854,8 @@ ColumnLayout {
             }
 
             SettingSlider {
-                title: qsTr("Transition Duration")
-                hint: qsTr("Controls how long wallpaper change transitions take in seconds")
+                title: I18n.tr("Transition Duration")
+                hint: I18n.tr("Controls how long wallpaper change transitions take in seconds")
                 from: 0.5
                 to: 5
                 stepSize: 0.25
@@ -785,7 +904,7 @@ ColumnLayout {
             spacing: 1
 
             Text {
-                text: qsTr("Glassmorphism & Translucency")
+                text: I18n.tr("Glassmorphism & Translucency")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.bold: true
@@ -793,7 +912,7 @@ ColumnLayout {
             }
 
             Text {
-                text: qsTr("Adjust window transparency and background blur across the interface")
+                text: I18n.tr("Adjust window transparency and background blur across the interface")
                 font.family: "Google Sans"
                 font.pixelSize: 10
                 color: root.textMuted
@@ -806,9 +925,9 @@ ColumnLayout {
     SettingCard {
         SettingToggle {
             icon: "energy_savings_leaf"
-            title: qsTr("Eco Mode (Battery Saver Profile)")
-            hint: qsTr("Reduces visual effects and background blur to save battery and boost performance")
-            description: qsTr("Maximize battery life and performance by automatically engaging Game Mode and disabling blur")
+            title: I18n.tr("Eco Mode (Battery Saver Profile)")
+            hint: I18n.tr("Reduces visual effects and background blur to save battery and boost performance")
+            description: I18n.tr("Maximize battery life and performance by automatically engaging Game Mode and disabling blur")
             checked: (Config.cfg && Config.cfg.ecoMode !== undefined) ? Config.cfg.ecoMode : false
             onToggled: (newState) => {
                 Config.cfg.ecoMode = newState;
@@ -825,7 +944,7 @@ ColumnLayout {
 
     SettingCard {
         SettingSlider {
-            title: qsTr("General Interface Opacity")
+            title: I18n.tr("General Interface Opacity")
             value: Config.effectiveGeneralOpacity
             from: 0.3
             to: 1
@@ -847,7 +966,7 @@ ColumnLayout {
 
     SettingCard {
         SettingToggle {
-            title: qsTr("Interface Blur (Glassmorphism)")
+            title: I18n.tr("Interface Blur (Glassmorphism)")
             checked: (Config.cfg && Config.cfg.blurEnabled !== undefined) ? Config.cfg.blurEnabled : true
             onToggled: (newState) => {
                 Config.cfg.blurEnabled = newState;
@@ -884,7 +1003,7 @@ ColumnLayout {
         visible: Config.cfg && (Config.cfg.blurEnabled === undefined || Config.cfg.blurEnabled)
 
         SettingSlider {
-            title: qsTr("Blur Intensity")
+            title: I18n.tr("Blur Intensity")
             value: blurCard.currentBlurSize
             from: blurCard.minBlur
             to: blurCard.maxBlur
@@ -932,7 +1051,7 @@ ColumnLayout {
             spacing: 1
 
             Text {
-                text: qsTr("Shapes & Curvature Geometry")
+                text: I18n.tr("Shapes & Curvature Geometry")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.bold: true
@@ -940,7 +1059,7 @@ ColumnLayout {
             }
 
             Text {
-                text: qsTr("Corner roundness for all shell menus, launchers, notifications, and floating windows")
+                text: I18n.tr("Corner roundness for all shell menus, launchers, notifications, and floating windows")
                 font.family: "Google Sans"
                 font.pixelSize: 10
                 color: root.textMuted
@@ -952,7 +1071,7 @@ ColumnLayout {
 
     SettingCard {
         SettingSlider {
-            title: qsTr("General Corner Curvature")
+            title: I18n.tr("General Corner Curvature")
             value: Config.effectiveGeneralRadius
             from: 0
             to: 36
@@ -973,19 +1092,19 @@ ColumnLayout {
         SettingPills {
             currentValue: Config.effectiveGeneralRadius
             model: [{
-                "label": qsTr("Sharp"),
+                "label": I18n.tr("Sharp"),
                 "val": 0
             }, {
-                "label": qsTr("Subtle"),
+                "label": I18n.tr("Subtle"),
                 "val": 10
             }, {
-                "label": qsTr("Modern"),
+                "label": I18n.tr("Modern"),
                 "val": 20
             }, {
-                "label": qsTr("Smooth"),
+                "label": I18n.tr("Smooth"),
                 "val": 28
             }, {
-                "label": qsTr("Pill"),
+                "label": I18n.tr("Pill"),
                 "val": 36
             }]
             onSelected: (val) => {
@@ -998,8 +1117,8 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "schedule"
-        title: qsTr("Clock & Time Format")
-        description: qsTr("Time standard (12h / 24h) and top bar clock display format")
+        title: I18n.tr("Clock & Time Format")
+        description: I18n.tr("Time standard (12h / 24h) and top bar clock display format")
     }
 
     SettingCard {
@@ -1042,7 +1161,7 @@ ColumnLayout {
                     id: clockStandardPill
 
                     anchors.centerIn: parent
-                    text: (Config.cfg && Config.cfg.clock24h) ? qsTr("24-HOUR") : qsTr("12-HOUR")
+                    text: (Config.cfg && Config.cfg.clock24h) ? I18n.tr("24-HOUR") : I18n.tr("12-HOUR")
                     font.family: "Google Sans"
                     font.pixelSize: 10
                     font.bold: true
@@ -1059,7 +1178,7 @@ ColumnLayout {
 
         SettingToggle {
             icon: "schedule"
-            title: qsTr("24-Hour Time Format")
+            title: I18n.tr("24-Hour Time Format")
             checked: (Config.cfg && Config.cfg.clock24h)
             onToggled: (newState) => {
                 Config.cfg.clock24h = newState;
@@ -1072,7 +1191,7 @@ ColumnLayout {
 
         SettingToggle {
             icon: "calendar_month"
-            title: qsTr("Start Week on Monday")
+            title: I18n.tr("Start Week on Monday")
             checked: (Config.cfg && Config.cfg.weekStartsOnMonday)
             onToggled: (newState) => {
                 Config.cfg.weekStartsOnMonday = newState;
@@ -1084,8 +1203,8 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "videocam"
-        title: qsTr("Desktop & System Paths")
-        description: qsTr("Directories and file paths for system screen recordings and media captures")
+        title: I18n.tr("Desktop & System Paths")
+        description: I18n.tr("Directories and file paths for system screen recordings and media captures")
     }
 
     SettingCard {
@@ -1105,7 +1224,7 @@ ColumnLayout {
                 spacing: 2
 
                 Text {
-                    text: qsTr("Screen Recordings Folder")
+                    text: I18n.tr("Screen Recordings Folder")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.bold: true
@@ -1125,14 +1244,14 @@ ColumnLayout {
 
             SettingButton {
                 icon: "folder_open"
-                text: qsTr("Browse")
+                text: I18n.tr("Browse")
                 variant: "secondary"
                 onClicked: root.selectRecordingsFolderProc.running = true
             }
 
             SettingButton {
                 icon: "restart_alt"
-                text: qsTr("Default")
+                text: I18n.tr("Default")
                 variant: "secondary"
                 onClicked: {
                     Config.cfg.recordingsFolder = "~/Videos/Recordings";

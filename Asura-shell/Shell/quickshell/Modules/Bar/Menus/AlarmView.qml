@@ -63,7 +63,7 @@ Item {
     }
 
     function saveForm() {
-        var title = formTitle.trim() ? formTitle.trim() : "Alarm";
+        var title = formTitle.trim() ? formTitle.trim() : I18n.tr("Alarm");
         if (isEditing)
             AlarmService.updateAlarm(editingId, title, formHour, formMinute, formDays);
         else
@@ -123,7 +123,7 @@ Item {
                     spacing: 1
 
                     Text {
-                        text: "Alarm Ringing!"
+                        text: I18n.tr("Alarm Ringing!")
                         font.pixelSize: 13
                         font.bold: true
                         color: root.textBright
@@ -156,7 +156,7 @@ Item {
                         }
 
                         Text {
-                            text: "Dismiss"
+                            text: I18n.tr("Dismiss")
                             font.pixelSize: 12
                             font.bold: true
                             color: root.foreground
@@ -200,7 +200,7 @@ Item {
                 }
 
                 Text {
-                    text: "Alarms"
+                    text: I18n.tr("Alarms")
                     font.pixelSize: 15
                     font.bold: true
                     color: root.textBright
@@ -252,7 +252,7 @@ Item {
                     }
 
                     Text {
-                        text: "New Alarm"
+                        text: I18n.tr("New Alarm")
                         font.pixelSize: 11
                         font.bold: true
                         color: root.foreground
@@ -298,7 +298,7 @@ Item {
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
-                        text: "No alarms configured"
+                        text: I18n.tr("No alarms configured")
                         font.pixelSize: 14
                         font.bold: true
                         color: root.textSecondary
@@ -306,7 +306,7 @@ Item {
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
-                        text: "Create one-time or recurring alarms for your daily routine."
+                        text: I18n.tr("Create one-time or recurring alarms for your daily routine.")
                         font.pixelSize: 11
                         color: Qt.alpha(root.textSecondary, 0.7)
                     }
@@ -331,7 +331,7 @@ Item {
                             }
 
                             Text {
-                                text: "Create First"
+                                text: I18n.tr("Create First")
                                 font.pixelSize: 11
                                 font.bold: true
                                 color: root.primary
@@ -605,7 +605,7 @@ Item {
                         Layout.fillWidth: true
 
                         Text {
-                            text: root.isEditing ? "Edit Alarm" : "Add New Alarm"
+                            text: root.isEditing ? I18n.tr("Edit Alarm") : I18n.tr("Add New Alarm")
                             font.pixelSize: 14
                             font.bold: true
                             color: root.textBright
@@ -648,7 +648,7 @@ Item {
                             Layout.alignment: Qt.AlignHCenter
 
                             Text {
-                                text: "HOUR"
+                                text: I18n.tr("HOUR")
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: root.textSecondary
@@ -766,7 +766,7 @@ Item {
                             Layout.alignment: Qt.AlignHCenter
 
                             Text {
-                                text: "MINUTE"
+                                text: I18n.tr("MINUTE")
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: root.textSecondary
@@ -859,7 +859,7 @@ Item {
                             Layout.alignment: Qt.AlignHCenter
 
                             Text {
-                                text: "PERIOD"
+                                text: I18n.tr("PERIOD")
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: root.textSecondary
@@ -969,7 +969,7 @@ Item {
                         spacing: 4
 
                         Text {
-                            text: "TITLE / NAME"
+                            text: I18n.tr("TITLE / NAME")
                             font.pixelSize: 9
                             font.bold: true
                             color: root.textSecondary
@@ -1006,7 +1006,7 @@ Item {
                                 }
 
                                 Text {
-                                    text: "e.g. Wake up, Meeting"
+                                    text: I18n.tr("e.g. Wake up, Meeting")
                                     font.pixelSize: 11
                                     color: Qt.alpha(root.textSecondary, 0.4)
                                     visible: titleIn.text.length === 0 && !titleIn.activeFocus
@@ -1026,7 +1026,7 @@ Item {
                             Layout.fillWidth: true
 
                             Text {
-                                text: "REPEAT"
+                                text: I18n.tr("REPEAT")
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: root.textSecondary
@@ -1054,7 +1054,7 @@ Item {
 
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "Weekdays"
+                                        text: I18n.tr("Weekdays")
                                         font.pixelSize: 9
                                         color: root.textSecondary
                                     }
@@ -1075,7 +1075,7 @@ Item {
 
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "Weekend"
+                                        text: I18n.tr("Weekend")
                                         font.pixelSize: 9
                                         color: root.textSecondary
                                     }
@@ -1096,7 +1096,7 @@ Item {
 
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "Every Day"
+                                        text: I18n.tr("Every Day")
                                         font.pixelSize: 9
                                         color: root.textSecondary
                                     }
@@ -1117,7 +1117,7 @@ Item {
 
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "Once"
+                                        text: I18n.tr("Once")
                                         font.pixelSize: 9
                                         color: root.textSecondary
                                     }
@@ -1195,7 +1195,7 @@ Item {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: "Cancel"
+                                text: I18n.tr("Cancel")
                                 font.pixelSize: 11
                                 font.bold: true
                                 color: root.textSecondary
@@ -1217,7 +1217,7 @@ Item {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: root.isEditing ? "Save Changes" : "Create Alarm"
+                                text: root.isEditing ? I18n.tr("Save Changes") : I18n.tr("Create Alarm")
                                 font.pixelSize: 11
                                 font.bold: true
                                 color: root.foreground

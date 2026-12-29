@@ -985,7 +985,7 @@ PanelWindow {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onContainsMouseChanged: dockWin._handleItemHover({ "name": qsTr("Applications"), "windowCount": 0 }, hLauncherStart, containsMouse)
+                        onContainsMouseChanged: dockWin._handleItemHover({ "name": I18n.tr("Applications"), "windowCount": 0 }, hLauncherStart, containsMouse)
                         onClicked: MenuService.toggleLauncherRequested(dockWin.screenName)
                     }
                 }
@@ -1082,7 +1082,7 @@ PanelWindow {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onContainsMouseChanged: dockWin._handleItemHover({ "name": qsTr("Applications"), "windowCount": 0 }, hLauncherEnd, containsMouse)
+                        onContainsMouseChanged: dockWin._handleItemHover({ "name": I18n.tr("Applications"), "windowCount": 0 }, hLauncherEnd, containsMouse)
                         onClicked: MenuService.toggleLauncherRequested(dockWin.screenName)
                     }
                 }
@@ -1123,7 +1123,7 @@ PanelWindow {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onContainsMouseChanged: dockWin._handleItemHover({ "name": qsTr("Applications"), "windowCount": 0 }, vLauncherStart, containsMouse)
+                        onContainsMouseChanged: dockWin._handleItemHover({ "name": I18n.tr("Applications"), "windowCount": 0 }, vLauncherStart, containsMouse)
                         onClicked: MenuService.toggleLauncherRequested(dockWin.screenName)
                     }
                 }
@@ -1214,7 +1214,7 @@ PanelWindow {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onContainsMouseChanged: dockWin._handleItemHover({ "name": qsTr("Applications"), "windowCount": 0 }, vLauncherEnd, containsMouse)
+                        onContainsMouseChanged: dockWin._handleItemHover({ "name": I18n.tr("Applications"), "windowCount": 0 }, vLauncherEnd, containsMouse)
                         onClicked: MenuService.toggleLauncherRequested(dockWin.screenName)
                     }
                 }

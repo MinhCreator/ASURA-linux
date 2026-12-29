@@ -95,7 +95,7 @@ Item {
             }
 
             Text {
-                text: player ? (player.identity || qsTr("Media Player")) : qsTr("No active player")
+                text: player ? (player.identity || I18n.tr("Media Player")) : I18n.tr("No active player")
                 font.pixelSize: 12
                 font.family: "Google Sans Flex, Google Sans, sans-serif"
                 font.weight: Font.DemiBold
@@ -125,7 +125,7 @@ Item {
                     }
 
                     Text {
-                        text: root.isPlaying ? qsTr("Playing") : qsTr("Paused")
+                        text: root.isPlaying ? I18n.tr("Playing") : I18n.tr("Paused")
                         font.pixelSize: 11
                         font.family: "Google Sans, sans-serif"
                         font.weight: Font.Medium
@@ -207,7 +207,7 @@ Item {
                                 }
 
                                 Text {
-                                    text: modelData.identity || qsTr("Player")
+                                    text: modelData.identity || I18n.tr("Player")
                                     font.pixelSize: 11
                                     font.family: "Google Sans, sans-serif"
                                     font.weight: isSelected ? Font.DemiBold : Font.Normal
@@ -289,7 +289,7 @@ Item {
                 spacing: 3
 
                 Text {
-                    text: root.player ? (root.player.trackTitle || qsTr("No title")) : qsTr("No media playing")
+                    text: root.player ? (root.player.trackTitle || I18n.tr("No title")) : I18n.tr("No media playing")
                     font.pixelSize: 15
                     font.family: "Google Sans Flex, Google Sans, sans-serif"
                     font.weight: Font.Bold
@@ -300,12 +300,12 @@ Item {
 
                 Text {
                     text: {
-                        if (!root.player) return qsTr("Play a song in your media player");
+                        if (!root.player) return I18n.tr("Play a song in your media player");
                         var artist = root.player.trackArtist || "";
                         var album = root.player.trackAlbum || "";
                         if (artist && album && artist !== album)
                             return artist + " • " + album;
-                        return artist || album || qsTr("Unknown artist");
+                        return artist || album || I18n.tr("Unknown artist");
                     }
                     font.pixelSize: 12
                     font.family: "Google Sans, sans-serif"

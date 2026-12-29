@@ -133,11 +133,11 @@ PanelWindow {
     }
 
     function _guideLabel(kind) {
-        if (kind === "center") return qsTr("Center");
-        if (kind === "bar") return qsTr("Bar");
-        if (kind === "dock") return qsTr("Dock");
-        if (kind === "margin") return qsTr("Margin");
-        if (kind === "widget") return qsTr("Align");
+        if (kind === "center") return I18n.tr("Center");
+        if (kind === "bar") return I18n.tr("Bar");
+        if (kind === "dock") return I18n.tr("Dock");
+        if (kind === "margin") return I18n.tr("Margin");
+        if (kind === "widget") return I18n.tr("Align");
         return "";
     }
 
@@ -484,15 +484,15 @@ PanelWindow {
                 visible: layerWin.isEditingHere && DesktopWidgetService.edgeDragTarget !== ""
 
                 readonly property real uiComp: 1.0 / Math.max(0.45, layerWin.editTransform.scale)
-                readonly property string targetLabel: DesktopWidgetService.edgeDragTarget === "bar" ? qsTr("Bar") : qsTr("Dock")
+                readonly property string targetLabel: DesktopWidgetService.edgeDragTarget === "bar" ? I18n.tr("Bar") : I18n.tr("Dock")
                 readonly property int bandThick: Math.round((DesktopWidgetService.edgeDragTarget === "bar" ? 64 : 84) * uiComp)
 
                 Repeater {
                     model: [
-                        { "id": "top", "label": qsTr("Top") },
-                        { "id": "bottom", "label": qsTr("Bottom") },
-                        { "id": "left", "label": qsTr("Left") },
-                        { "id": "right", "label": qsTr("Right") }
+                        { "id": "top", "label": I18n.tr("Top") },
+                        { "id": "bottom", "label": I18n.tr("Bottom") },
+                        { "id": "left", "label": I18n.tr("Left") },
+                        { "id": "right", "label": I18n.tr("Right") }
                     ]
 
                     delegate: Rectangle {
@@ -534,7 +534,7 @@ PanelWindow {
                                 id: edgeZoneLbl
                                 anchors.centerIn: parent
                                 text: isHot
-                                    ? qsTr("Move %1 to %2").arg(edgeDropZonesLayer.targetLabel).arg(modelData.label)
+                                    ? I18n.tr("Move %1 to %2").arg(edgeDropZonesLayer.targetLabel).arg(modelData.label)
                                     : modelData.label
                                 font.family: "Google Sans"
                                 font.pixelSize: Math.max(11, Math.round(12 * edgeDropZonesLayer.uiComp))

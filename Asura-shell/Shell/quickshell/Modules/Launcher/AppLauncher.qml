@@ -1,11 +1,13 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Io
 import qs.Animations
 import qs.Asura
 import qs.Services
 import "LauncherVariants.js" as LauncherVariants
+import "LauncherUtils.js" as LauncherUtils
 
 Item {
     id: root
@@ -71,8 +73,201 @@ Item {
     readonly property bool isCalculatorMode: trimmedQuery.startsWith("=")
     readonly property bool isShellMode: trimmedQuery.startsWith("!")
     readonly property bool isWebSearchMode: trimmedQuery.startsWith("?")
-    readonly property string activeModeIcon: isCalculatorMode ? "calculate" : isShellMode ? "terminal" : isCommandMode ? "keyboard_command_key" : isWebSearchMode ? "public" : (gridMode ? "apps" : "search")
-    readonly property string placeholderText: gridMode ? "All Applications" : "Search apps…"
+    readonly property bool isClipboardMode: /^(cb|clip)(\s|$)/i.test(trimmedQuery)
+    readonly property bool isWindowMode: trimmedQuery.startsWith("@")
+    readonly property bool isQuickTaskMode: trimmedQuery.startsWith("+") || /^todo(\s|$)/i.test(trimmedQuery)
+    readonly property bool isQuickTimerMode: /^(timer|pomo|pomodoro|stopwatch)(\s|$)/i.test(trimmedQuery)
+    readonly property bool isEmojiMode: trimmedQuery.startsWith(":") || /^emoji(\s|$)/i.test(trimmedQuery)
+    readonly property string activeModeIcon: isCalculatorMode ? "calculate"
+        : isShellMode ? "terminal"
+        : isCommandMode ? "keyboard_command_key"
+        : isWebSearchMode ? "public"
+        : isClipboardMode ? "content_paste"
+        : isWindowMode ? "tab"
+        : isQuickTaskMode ? "add_task"
+        : isQuickTimerMode ? "timer"
+        : isEmojiMode ? "mood"
+        : (gridMode ? "apps" : "search")
+    readonly property string placeholderText: gridMode ? I18n.tr("All Applications") : I18n.tr("Search apps…")
+
+    function copyToClipboard(txt) {
+        var val = String(txt || "");
+        if (val.length === 0)
+            return;
+        if (typeof Quickshell.clipboardText !== "undefined")
+            Quickshell.clipboardText = val;
+        Quickshell.execDetached(["wl-copy", "--", val]);
+    }
+
+    onIsClipboardModeChanged: {
+        if (isClipboardMode)
+            ClipboardService.refresh();
+    }
+
+    property var _pendingFocusToplevel: null
+    property string _pendingFocusAddr: ""
+    property string _pendingFocusWs: ""
+    property bool caffeineActive: false
+    property bool gameModeActive: false
+    property var _tzOffsetCache: ({})
+    property string _tzPendingName: ""
+    property string _tzStdoutBuf: ""
+
+    function requestTimezoneOffset(tzName) {
+        if (!tzName || _tzOffsetCache[tzName] !== undefined)
+            return;
+        if (launcherTzProc.running && _tzPendingName === tzName)
+            return;
+        _tzPendingName = tzName;
+        _tzStdoutBuf = "";
+        var py = "import json,sys\nfrom datetime import datetime\nfrom zoneinfo import ZoneInfo\n"
+            + "tz=sys.argv[1]\noff=datetime.now().astimezone().astimezone(ZoneInfo(tz)).utcoffset()\n"
+            + "print(json.dumps({tz: int(off.total_seconds()//60) if off is not None else 0}))";
+        launcherTzProc.running = false;
+        launcherTzProc.command = ["python3", "-c", py, tzName];
+        launcherTzProc.running = true;
+    }
+
+    Process {
+        id: launcherTzProc
+
+        stdout: SplitParser {
+            onRead: (data) => {
+                root._tzStdoutBuf += data;
+            }
+        }
+        onExited: (exitCode) => {
+            if (exitCode !== 0 || root._tzStdoutBuf.trim().length === 0)
+                return;
+            try {
+                var parsed = JSON.parse(root._tzStdoutBuf.trim());
+                if (parsed && typeof parsed === "object") {
+                    var next = Object.assign({}, root._tzOffsetCache, parsed);
+                    root._tzOffsetCache = next;
+                }
+            } catch (e) {
+            }
+        }
+    }
+
+    function refreshControlToggleStates() {
+        if (!checkCaffeineProc.running)
+            checkCaffeineProc.running = true;
+        if (!checkGameModeProc.running)
+            checkGameModeProc.running = true;
+    }
+
+    Process {
+        id: checkCaffeineProc
+
+        command: ["pidof", "hypridle"]
+        running: false
+        onExited: (exitCode) => {
+            root.caffeineActive = (exitCode !== 0);
+            running = false;
+        }
+    }
+
+    Process {
+        id: checkGameModeProc
+
+        command: ["test", "-f", "/tmp/gamemode_on"]
+        running: false
+        onExited: (exitCode) => {
+            root.gameModeActive = (exitCode === 0);
+            running = false;
+        }
+    }
+
+    Process {
+        id: runCaffeineProc
+
+        command: [
+            "bash", "-c",
+            "if [ -f \"$HOME/.config/hypr/scripts/caffeine.sh\" ]; then bash \"$HOME/.config/hypr/scripts/caffeine.sh\"; elif pidof hypridle >/dev/null 2>&1; then pkill hypridle; else nohup hypridle >/dev/null 2>&1 & fi"
+        ]
+        running: false
+        onExited: {
+            running = false;
+            checkCaffeineProc.running = true;
+        }
+    }
+
+    Process {
+        id: runGameModeProc
+
+        command: [
+            "bash", "-c",
+            "if [ -f \"$HOME/.config/hypr/scripts/gamemode.sh\" ]; then bash \"$HOME/.config/hypr/scripts/gamemode.sh\"; elif [ -f /tmp/gamemode_on ]; then rm -f /tmp/gamemode_on && hyprctl reload; else touch /tmp/gamemode_on && hyprctl reload; fi"
+        ]
+        running: false
+        onExited: {
+            running = false;
+            checkGameModeProc.running = true;
+        }
+    }
+
+    Timer {
+        id: windowFocusTimer
+
+        interval: 80
+        repeat: false
+        onTriggered: {
+            var tl = root._pendingFocusToplevel;
+            var addr = root._pendingFocusAddr;
+            var ws = root._pendingFocusWs;
+            root._pendingFocusToplevel = null;
+            root._pendingFocusAddr = "";
+            root._pendingFocusWs = "";
+            if (ws !== "")
+                Hyprland.dispatch("workspace " + ws);
+            if (tl && tl.wayland)
+                tl.wayland.activate();
+            if (addr !== "")
+                Hyprland.dispatch("focuswindow address:" + addr);
+        }
+    }
+
+    onIsWindowModeChanged: {
+        if (isWindowMode)
+            Hyprland.refreshToplevels();
+    }
+
+    function parseDurationSeconds(raw) {
+        var s = (raw || "").trim().toLowerCase();
+        if (s.length === 0)
+            return 0;
+        if (/^\d+$/.test(s))
+            return parseInt(s, 10) * 60;
+        var total = 0;
+        var matched = false;
+        var re = /(\d+)\s*(h|hr|hrs|m|min|mins|s|sec|secs)/g;
+        var m;
+        while ((m = re.exec(s)) !== null) {
+            matched = true;
+            var val = parseInt(m[1], 10);
+            var unit = m[2].charAt(0);
+            if (unit === "h")
+                total += val * 3600;
+            else if (unit === "m")
+                total += val * 60;
+            else if (unit === "s")
+                total += val;
+        }
+        return matched ? total : 0;
+    }
+
+    function formatTimerDuration(secs) {
+        var s = Math.max(0, Math.round(secs || 0));
+        var h = Math.floor(s / 3600);
+        var m = Math.floor((s % 3600) / 60);
+        var r = s % 60;
+        if (h > 0)
+            return h + "h" + (m > 0 ? (" " + m + "m") : "");
+        if (m > 0)
+            return m + "m" + (r > 0 ? (" " + r + "s") : "");
+        return r + "s";
+    }
 
     IpcHandler {
         target: "applauncher"
@@ -92,7 +287,7 @@ Item {
             "switchesView": true,
             "customIcon": true,
             "id": "cmd_wallpaper",
-            "name": "Wallpaper",
+            "name": I18n.tr("Wallpaper"),
             "icon": "󰸉",
             "badge": "",
             "execute": function() {
@@ -104,7 +299,7 @@ Item {
             "switchesView": true,
             "customIcon": true,
             "id": "cmd_presets",
-            "name": "Themes",
+            "name": I18n.tr("Themes"),
             "icon": "󰸌",
             "badge": "",
             "execute": function() {
@@ -115,7 +310,7 @@ Item {
             "isCommand": true,
             "customIcon": true,
             "id": "cmd_lock",
-            "name": "Lock Screen",
+            "name": I18n.tr("Lock Screen"),
             "icon": "󰌾",
             "badge": "",
             "execute": function() {
@@ -127,7 +322,7 @@ Item {
             "isCommand": true,
             "customIcon": true,
             "id": "cmd_config",
-            "name": "Settings",
+            "name": I18n.tr("Settings"),
             "icon": "󰒓",
             "badge": "",
             "execute": function() {
@@ -139,7 +334,7 @@ Item {
             "isCommand": true,
             "customIcon": true,
             "id": "cmd_shortcuts_keybinds_atalhos",
-            "name": "Shortcuts & Keybinds",
+            "name": I18n.tr("Shortcuts & Keybinds"),
             "icon": "󰌌",
             "badge": "OSD",
             "execute": function() {
@@ -151,7 +346,7 @@ Item {
             "isCommand": true,
             "customIcon": true,
             "id": "cmd_dark",
-            "name": "Dark Mode",
+            "name": I18n.tr("Dark Mode"),
             "icon": "󰖔",
             "badge": cfg && cfg.isDarkMode ? "on" : "off",
             "execute": function() {
@@ -165,7 +360,7 @@ Item {
             "isCommand": true,
             "customIcon": true,
             "id": "cmd_light",
-            "name": "Light Mode",
+            "name": I18n.tr("Light Mode"),
             "icon": "󰖙",
             "badge": cfg && !cfg.isDarkMode ? "on" : "off",
             "execute": function() {
@@ -180,7 +375,7 @@ Item {
             "customIcon": true,
             "stayOpen": true,
             "id": "cmd_palette",
-            "name": "Palette",
+            "name": I18n.tr("Palette"),
             "icon": "󰏘",
             "badge": isDynamic ? "dynamic" : currentTheme,
             "execute": function() {
@@ -192,7 +387,7 @@ Item {
             "customIcon": true,
             "stayOpen": true,
             "id": "cmd_scheme",
-            "name": "Scheme",
+            "name": I18n.tr("Scheme"),
             "icon": "󰸌",
             "badge": isDynamic ? currentScheme : "",
             "execute": function() {
@@ -203,7 +398,7 @@ Item {
             "isCommand": true,
             "customIcon": true,
             "id": "cmd_tasks_todo_tarefas",
-            "name": "Open Tasks (TODO.md)",
+            "name": I18n.tr("Open Tasks (TODO.md)"),
             "icon": "󰄲",
             "badge": "TASKS",
             "execute": function() {
@@ -216,7 +411,7 @@ Item {
             "customIcon": true,
             "stayOpen": true,
             "id": "cmd_power_menu_desligar",
-            "name": "Power Menu",
+            "name": I18n.tr("Power Menu"),
             "icon": "󰐥",
             "badge": "POWER",
             "execute": function() {
@@ -227,7 +422,7 @@ Item {
             "isCommand": true,
             "customIcon": true,
             "id": "cmd_suspend",
-            "name": "Suspend",
+            "name": I18n.tr("Suspend"),
             "icon": "󰤄",
             "badge": "POWER",
             "execute": function() {
@@ -239,7 +434,7 @@ Item {
             "isCommand": true,
             "customIcon": true,
             "id": "cmd_hibernate",
-            "name": "Hibernate",
+            "name": I18n.tr("Hibernate"),
             "icon": "󰒲",
             "badge": "POWER",
             "execute": function() {
@@ -251,7 +446,7 @@ Item {
             "isCommand": true,
             "customIcon": true,
             "id": "cmd_logout",
-            "name": "Log Out",
+            "name": I18n.tr("Log Out"),
             "icon": "󰍃",
             "badge": "SESSION",
             "execute": function() {
@@ -263,7 +458,7 @@ Item {
             "isCommand": true,
             "customIcon": true,
             "id": "cmd_reboot",
-            "name": "Reboot",
+            "name": I18n.tr("Reboot"),
             "icon": "󰜉",
             "badge": "POWER",
             "execute": function() {
@@ -275,7 +470,7 @@ Item {
             "isCommand": true,
             "customIcon": true,
             "id": "cmd_shutdown",
-            "name": "Shut Down",
+            "name": I18n.tr("Shut Down"),
             "icon": "󰐥",
             "badge": "POWER",
             "execute": function() {
@@ -286,8 +481,242 @@ Item {
         menus.push({
             "isCommand": true,
             "customIcon": true,
+            "id": "cmd_wifi_toggle",
+            "name": I18n.tr("Toggle Wi-Fi"),
+            "icon": WifiService.wifiEnabled ? "wifi" : "wifi_off",
+            "badge": WifiService.wifiEnabled ? "on" : "off",
+            "execute": function() {
+                WifiService.toggleWifi(!WifiService.wifiEnabled);
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_bluetooth_toggle",
+            "name": I18n.tr("Toggle Bluetooth"),
+            "icon": BluetoothService.bluetoothEnabled ? "bluetooth" : "bluetooth_disabled",
+            "badge": BluetoothService.bluetoothEnabled ? "on" : "off",
+            "execute": function() {
+                BluetoothService.togglePower();
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_night_light_toggle",
+            "name": I18n.tr("Toggle Night Light"),
+            "icon": "nightlight",
+            "badge": NightLightService.active ? "on" : "off",
+            "execute": function() {
+                NightLightService.toggle();
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_caffeine_toggle",
+            "name": I18n.tr("Toggle Caffeine"),
+            "icon": "coffee",
+            "badge": root.caffeineActive ? "on" : "off",
+            "execute": function() {
+                if (!runCaffeineProc.running)
+                    runCaffeineProc.running = true;
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_gamemode_toggle",
+            "name": I18n.tr("Toggle Game Mode"),
+            "icon": "gamepad",
+            "badge": root.gameModeActive ? "on" : "off",
+            "execute": function() {
+                if (!runGameModeProc.running)
+                    runGameModeProc.running = true;
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_mic_toggle",
+            "name": I18n.tr("Toggle Microphone"),
+            "icon": AudioService.micMuted ? "mic_off" : "mic",
+            "badge": AudioService.micMuted ? "off" : "on",
+            "execute": function() {
+                AudioService.toggleMicMute();
+                root.hideLauncher();
+            }
+        });
+        var dndActive = (Config.cfg && Config.cfg.alertsPopups !== undefined) ? !Config.cfg.alertsPopups : false;
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_dnd_toggle",
+            "name": I18n.tr("Toggle Do Not Disturb"),
+            "icon": dndActive ? "do_not_disturb_on" : "do_not_disturb_off",
+            "badge": dndActive ? "on" : "off",
+            "execute": function() {
+                Config.cfg.alertsPopups = !Config.cfg.alertsPopups;
+                Config.save();
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_recorder_toggle",
+            "name": I18n.tr("Toggle Screen Recording"),
+            "icon": RecorderService.isRecording ? "stop" : "screen_record",
+            "badge": RecorderService.isRecording ? "on" : "off",
+            "execute": function() {
+                RecorderService.toggleRecording();
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_power_profile_performance",
+            "name": I18n.tr("Power Profile: Performance"),
+            "icon": "bolt",
+            "badge": PowerProfileService.currentProfile === "performance" ? "active" : "",
+            "execute": function() {
+                PowerProfileService.setProfile("performance");
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_power_profile_balanced",
+            "name": I18n.tr("Power Profile: Balanced"),
+            "icon": "balance",
+            "badge": PowerProfileService.currentProfile === "balanced" ? "active" : "",
+            "execute": function() {
+                PowerProfileService.setProfile("balanced");
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_power_profile_saver",
+            "name": I18n.tr("Power Profile: Power Saver"),
+            "icon": "eco",
+            "badge": PowerProfileService.currentProfile === "power-saver" ? "active" : "",
+            "execute": function() {
+                PowerProfileService.setProfile("power-saver");
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "stayOpen": true,
+            "id": "cmd_language_idioma",
+            "name": I18n.tr("Language"),
+            "icon": "translate",
+            "badge": I18n.language,
+            "execute": function() {
+                root.commandSubMode = "language";
+                root.searchQuery = "";
+                searchInput.text = "";
+                root.selectedIndex = 0;
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_emoji_picker",
+            "name": I18n.tr("Emoji Picker"),
+            "icon": "mood",
+            "badge": ":",
+            "execute": function() {
+                root.setExternalQuery(":");
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_open_clipboard",
+            "name": I18n.tr("Open Clipboard History"),
+            "icon": "content_paste",
+            "badge": "",
+            "execute": function() {
+                root.requestOpenMenu("clipboard", "");
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_pomodoro_toggle",
+            "name": TimerService.pomodoroRunning ? I18n.tr("Pause Pomodoro") : I18n.tr("Start Pomodoro"),
+            "icon": "timelapse",
+            "badge": root.formatTimerDuration(TimerService.pomodoroSecondsLeft),
+            "execute": function() {
+                TimerService.activeMode = "pomodoro";
+                TimerService.togglePomodoro();
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_stopwatch_toggle",
+            "name": TimerService.stopwatchRunning ? I18n.tr("Pause Stopwatch") : I18n.tr("Start Stopwatch"),
+            "icon": "pace",
+            "badge": root.formatTimerDuration(TimerService.stopwatchSeconds),
+            "execute": function() {
+                TimerService.activeMode = "stopwatch";
+                TimerService.toggleStopwatch();
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_timer_toggle",
+            "name": TimerService.timerRunning ? I18n.tr("Pause Timer") : I18n.tr("Start Timer"),
+            "icon": "timer",
+            "badge": root.formatTimerDuration(TimerService.timerSecondsLeft),
+            "execute": function() {
+                TimerService.activeMode = "timer";
+                TimerService.toggleTimer();
+                root.hideLauncher();
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_open_timer",
+            "name": I18n.tr("Open Timer & Pomodoro"),
+            "icon": "timer",
+            "badge": "",
+            "execute": function() {
+                root.requestOpenMenu("controlpanel", "timer");
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
+            "id": "cmd_open_notifications",
+            "name": I18n.tr("Open Notifications"),
+            "icon": "notifications",
+            "badge": "",
+            "execute": function() {
+                root.requestOpenMenu("controlpanel", "notifications");
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
             "id": "cmd_reload",
-            "name": "Reload Asura",
+            "name": I18n.tr("Reload Asura"),
             "icon": "󰑓",
             "badge": "",
             "execute": function() {
@@ -299,6 +728,272 @@ Item {
 
     readonly property var filteredApps: {
         var q = searchQuery.trim();
+        if (isEmojiMode) {
+            var emojiFilter = q.startsWith(":") ? q.substring(1).trim() : q.replace(/^emoji\s*/i, "").trim();
+            var matches = LauncherUtils.searchEmojis(emojiFilter);
+            var emojiResults = [];
+            for (var ei = 0; ei < matches.length; ei++) {
+                (function(em) {
+                    emojiResults.push({
+                        "isCommand": true,
+                        "isEmoji": true,
+                        "customIcon": false,
+                        "isCalculator": false,
+                        "id": "emoji_" + ei,
+                        "name": em.n,
+                        "emojiGlyph": em.e,
+                        "badge": "EMOJI",
+                        "icon": "",
+                        "execute": function() {
+                            root.copyToClipboard(em.e);
+                            root.hideLauncher();
+                            AppLauncherState.hide();
+                        }
+                    });
+                })(matches[ei]);
+            }
+            if (emojiResults.length === 0) {
+                emojiResults.push({
+                    "isCommand": true,
+                    "customIcon": true,
+                    "isCalculator": false,
+                    "id": "emoji_empty",
+                    "name": I18n.tr("No emojis matching \"%1\"").arg(emojiFilter),
+                    "badge": "EMOJI",
+                    "icon": "mood",
+                    "execute": function() {}
+                });
+            }
+            return emojiResults;
+        }
+        if (isClipboardMode) {
+            var cbFilter = q.replace(/^(cb|clip)\s*/i, "").trim().toLowerCase();
+            var cbItems = ClipboardService.items || [];
+            var cbResults = [];
+            for (var ci = 0; ci < cbItems.length && cbResults.length < 15; ci++) {
+                var item = cbItems[ci];
+                var label = String(item.preview || item.text || "").replace(/\s+/g, " ").trim();
+                if (label.length === 0)
+                    label = item.isImage ? "Image" : ("Clipboard #" + item.id);
+                if (cbFilter.length === 0 || label.toLowerCase().indexOf(cbFilter) !== -1) {
+                    (function(entryId, entryLabel, isImg) {
+                        cbResults.push({
+                            "isCommand": true,
+                            "customIcon": true,
+                            "isCalculator": false,
+                            "id": "clip_" + entryId,
+                            "name": entryLabel,
+                            "badge": isImg ? "IMG" : "CLIP",
+                            "icon": isImg ? "image" : "content_paste",
+                            "execute": function() {
+                                ClipboardService.pasteItem(entryId);
+                                root.hideLauncher();
+                            }
+                        });
+                    })(item.id, label, Boolean(item.isImage));
+                }
+            }
+            if (cbResults.length === 0) {
+                cbResults.push({
+                    "isCommand": true,
+                    "customIcon": true,
+                    "isCalculator": false,
+                    "id": "clip_empty",
+                    "name": cbFilter.length > 0 ? I18n.tr("No clipboard items matching \"%1\"").arg(cbFilter) : I18n.tr("Clipboard history is empty"),
+                    "badge": "CLIP",
+                    "icon": "content_paste",
+                    "execute": function() {}
+                });
+            }
+            return cbResults;
+        }
+        if (isWindowMode) {
+            var winFilter = q.substring(1).trim().toLowerCase();
+            var tls = (Hyprland.toplevels && Hyprland.toplevels.values) ? Hyprland.toplevels.values : [];
+            var winResults = [];
+            for (var wi = 0; wi < tls.length; wi++) {
+                var tl = tls[wi];
+                if (!tl)
+                    continue;
+                if (!tl.workspace || tl.workspace.id === undefined || tl.workspace.id <= 0)
+                    continue;
+                if (tl.lastIpcObject && (tl.lastIpcObject.mapped === false || tl.lastIpcObject.hidden === true))
+                    continue;
+                var wTitle = String(tl.title || "").trim();
+                var wClass = String((tl.lastIpcObject && tl.lastIpcObject.class) ? tl.lastIpcObject.class : (tl.appId || "")).trim();
+                if (wTitle === "" || wClass === "")
+                    continue;
+                var wsId = tl.workspace.id;
+                var rawAddr = tl.address ? String(tl.address).replace(/^0x/, "") : "";
+                if (rawAddr === "")
+                    continue;
+                var fullAddr = "0x" + rawAddr;
+                if (winFilter.length === 0
+                    || wTitle.toLowerCase().indexOf(winFilter) !== -1
+                    || wClass.toLowerCase().indexOf(winFilter) !== -1) {
+                    (function(targetTl, targetAddr, displayTitle, displayClass, displayWs) {
+                        winResults.push({
+                            "isCommand": true,
+                            "customIcon": true,
+                            "isCalculator": false,
+                            "id": "win_" + targetAddr,
+                            "name": displayTitle !== "" ? displayTitle : (displayClass !== "" ? displayClass : "Window"),
+                            "badge": displayWs !== "" ? ("WS " + displayWs) : "WIN",
+                            "icon": "tab",
+                            "execute": function() {
+                                root._pendingFocusToplevel = targetTl;
+                                root._pendingFocusAddr = targetAddr;
+                                root._pendingFocusWs = displayWs !== "" ? String(displayWs) : "";
+                                root.hideLauncher();
+                                AppLauncherState.hide();
+                                windowFocusTimer.restart();
+                            }
+                        });
+                    })(tl, fullAddr, wTitle, wClass, wsId);
+                }
+            }
+            if (winResults.length === 0) {
+                winResults.push({
+                    "isCommand": true,
+                    "customIcon": true,
+                    "isCalculator": false,
+                    "id": "win_empty",
+                    "name": winFilter.length > 0 ? I18n.tr("No open windows matching \"%1\"").arg(winFilter) : I18n.tr("No open windows"),
+                    "badge": "WIN",
+                    "icon": "tab",
+                    "execute": function() {}
+                });
+            }
+            return winResults;
+        }
+        if (isQuickTaskMode) {
+            var taskTitle = q.startsWith("+") ? q.substring(1).trim() : q.replace(/^todo\s*/i, "").trim();
+            return [{
+                "isCommand": true,
+                "customIcon": true,
+                "isCalculator": false,
+                "id": "quick_task_add",
+                "name": taskTitle.length > 0 ? I18n.tr("Add task: %1").arg(taskTitle) : I18n.tr("Type a task title to add for today..."),
+                "badge": "Today",
+                "icon": "add_task",
+                "execute": function() {
+                    if (taskTitle.length === 0)
+                        return;
+                    var now = new Date();
+                    var dateKey = TaskService.formatDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+                    TaskService.addTask(taskTitle, dateKey, "", "", false, "none");
+                    root.hideLauncher();
+                }
+            }];
+        }
+        if (isQuickTimerMode) {
+            var lowerQ = q.toLowerCase();
+            if (lowerQ.startsWith("pomo")) {
+                var pomoStatus = TimerService.pomodoroRunning
+                    ? ("Pause • " + root.formatTimerDuration(TimerService.pomodoroSecondsLeft))
+                    : ("Start • " + root.formatTimerDuration(TimerService.pomodoroSecondsLeft));
+                return [{
+                    "isCommand": true,
+                    "customIcon": true,
+                    "isCalculator": false,
+                    "id": "quick_pomo_toggle",
+                    "name": TimerService.pomodoroRunning ? I18n.tr("Pause Pomodoro") : I18n.tr("Start Pomodoro"),
+                    "badge": pomoStatus,
+                    "icon": "timelapse",
+                    "execute": function() {
+                        TimerService.activeMode = "pomodoro";
+                        TimerService.togglePomodoro();
+                        root.hideLauncher();
+                    }
+                }, {
+                    "isCommand": true,
+                    "customIcon": true,
+                    "isCalculator": false,
+                    "id": "quick_pomo_reset",
+                    "name": I18n.tr("Reset Pomodoro"),
+                    "badge": "POMO",
+                    "icon": "restart_alt",
+                    "execute": function() {
+                        TimerService.resetPomodoro();
+                        root.hideLauncher();
+                    }
+                }];
+            }
+            if (lowerQ.startsWith("stopwatch")) {
+                return [{
+                    "isCommand": true,
+                    "customIcon": true,
+                    "isCalculator": false,
+                    "id": "quick_sw_toggle",
+                    "name": TimerService.stopwatchRunning ? I18n.tr("Pause Stopwatch") : I18n.tr("Start Stopwatch"),
+                    "badge": root.formatTimerDuration(TimerService.stopwatchSeconds),
+                    "icon": "pace",
+                    "execute": function() {
+                        TimerService.activeMode = "stopwatch";
+                        TimerService.toggleStopwatch();
+                        root.hideLauncher();
+                    }
+                }];
+            }
+            var durArg = q.replace(/^timer\s*/i, "").trim();
+            var secs = root.parseDurationSeconds(durArg);
+            if (secs > 0) {
+                var durLabel = root.formatTimerDuration(secs);
+                return [{
+                    "isCommand": true,
+                    "customIcon": true,
+                    "isCalculator": false,
+                    "id": "quick_timer_start_" + secs,
+                    "name": I18n.tr("Start %1 timer").arg(durLabel),
+                    "badge": durLabel,
+                    "icon": "timer",
+                    "execute": function() {
+                        TimerService.activeMode = "timer";
+                        TimerService.setTimerDuration(secs);
+                        TimerService.startTimer();
+                        root.hideLauncher();
+                    }
+                }];
+            }
+            var timerList = [];
+            if (TimerService.timerRunning || TimerService.timerSecondsLeft !== TimerService.timerTotalSeconds) {
+                timerList.push({
+                    "isCommand": true,
+                    "customIcon": true,
+                    "isCalculator": false,
+                    "id": "quick_timer_toggle",
+                    "name": TimerService.timerRunning ? I18n.tr("Pause current timer") : I18n.tr("Resume current timer"),
+                    "badge": root.formatTimerDuration(TimerService.timerSecondsLeft),
+                    "icon": TimerService.timerRunning ? "pause" : "play_arrow",
+                    "execute": function() {
+                        TimerService.activeMode = "timer";
+                        TimerService.toggleTimer();
+                        root.hideLauncher();
+                    }
+                });
+            }
+            var presets = [5, 15, 25];
+            for (var pi = 0; pi < presets.length; pi++) {
+                (function(mins) {
+                    timerList.push({
+                        "isCommand": true,
+                        "customIcon": true,
+                        "isCalculator": false,
+                        "id": "quick_timer_preset_" + mins,
+                        "name": I18n.tr("Start %1m timer").arg(mins),
+                        "badge": mins + "m",
+                        "icon": "timer",
+                        "execute": function() {
+                            TimerService.activeMode = "timer";
+                            TimerService.setTimerDuration(mins * 60);
+                            TimerService.startTimer();
+                            root.hideLauncher();
+                        }
+                    });
+                })(presets[pi]);
+            }
+            return timerList;
+        }
         if (isShellMode) {
             var shellCommand = q.substring(1).trim();
             return [{
@@ -307,7 +1002,7 @@ Item {
                 "isCalculator": false,
                 "customIcon": true,
                 "id": "shell_command",
-                "name": shellCommand !== "" ? shellCommand : "Digite um comando...",
+                "name": shellCommand !== "" ? shellCommand : I18n.tr("Type a command..."),
                 "icon": "",
                 "execute": function() {
                     root.executeShellCommand(shellCommand);
@@ -322,7 +1017,7 @@ Item {
                 "isCommand": false,
                 "isCalculator": false,
                 "id": "web_search",
-                "name": webQuery !== "" ? qsTr("Search web for \"%1\"").arg(webQuery) : qsTr("Type to search the web..."),
+                "name": webQuery !== "" ? I18n.tr("Search web for \"%1\"").arg(webQuery) : I18n.tr("Type to search the web..."),
                 "expression": webQuery,
                 "badge": "WEB",
                 "icon": "󰖟",
@@ -351,8 +1046,47 @@ Item {
                 }
             }];
         }
-        if (isCommandMode || root.commandSubMode === "palette" || root.commandSubMode === "scheme" || root.commandSubMode === "power") {
+        if (isCommandMode || root.commandSubMode === "palette" || root.commandSubMode === "scheme" || root.commandSubMode === "power" || root.commandSubMode === "language") {
             var cmdQuery = isCommandMode ? q.substring(1).trim().toLowerCase() : q.toLowerCase();
+            if (root.commandSubMode === "language") {
+                var langItems = [{
+                    "isCommand": true,
+                    "customIcon": true,
+                    "stayOpen": true,
+                    "id": "cmd_back",
+                    "name": I18n.tr("Back to Commands"),
+                    "icon": "arrow_back",
+                    "badge": "",
+                    "execute": function() {
+                        root.commandSubMode = "";
+                        root.searchQuery = ">";
+                        searchInput.text = ">";
+                        root.selectedIndex = 0;
+                    }
+                }];
+                var langs = I18n.availableLanguages;
+                for (var li = 0; li < langs.length; li++) {
+                    (function(lang) {
+                        langItems.push({
+                            "isCommand": true,
+                            "customIcon": true,
+                            "stayOpen": true,
+                            "id": "cmd_lang_" + lang.code,
+                            "name": lang.nativeName + (lang.nativeName !== lang.englishName ? (" (" + lang.englishName + ")") : ""),
+                            "icon": "translate",
+                            "badge": I18n.language === lang.code ? "active" : lang.code,
+                            "execute": function() {
+                                I18n.setLanguage(lang.code);
+                            }
+                        });
+                    })(langs[li]);
+                }
+                if (cmdQuery === "")
+                    return langItems;
+                return langItems.filter(function(c) {
+                    return c.id === "cmd_back" || c.name.toLowerCase().indexOf(cmdQuery) !== -1 || c.id.toLowerCase().indexOf(cmdQuery) !== -1;
+                });
+            }
             var schemes = ["tonal-spot", "content", "expressive", "fidelity", "fruit-salad", "monochrome", "neutral", "rainbow", "vibrant"];
             var cfg = Config.cfg;
             var pinnedList = (Colors.pinnedPalettes && Array.isArray(Colors.pinnedPalettes)) ? Colors.pinnedPalettes : [];
@@ -380,7 +1114,7 @@ Item {
                     "customIcon": true,
                     "stayOpen": true,
                     "id": "cmd_palette_dynamic",
-                    "name": "Dynamic Palette",
+                    "name": I18n.tr("Dynamic Palette"),
                     "icon": "󰏘",
                     "badge": isDynamic ? "on" : "off",
                     "execute": function() {
@@ -489,7 +1223,7 @@ Item {
                     "isCommand": true,
                     "customIcon": true,
                     "id": "cmd_power_suspend",
-                    "name": "Suspend",
+                    "name": I18n.tr("Suspend"),
                     "icon": "󰤄",
                     "badge": "POWER",
                     "execute": function() {
@@ -501,7 +1235,7 @@ Item {
                     "isCommand": true,
                     "customIcon": true,
                     "id": "cmd_power_hibernate",
-                    "name": "Hibernate",
+                    "name": I18n.tr("Hibernate"),
                     "icon": "󰒲",
                     "badge": "POWER",
                     "execute": function() {
@@ -513,7 +1247,7 @@ Item {
                     "isCommand": true,
                     "customIcon": true,
                     "id": "cmd_power_logout",
-                    "name": "Log Out",
+                    "name": I18n.tr("Log Out"),
                     "icon": "󰍃",
                     "badge": "SESSION",
                     "execute": function() {
@@ -525,7 +1259,7 @@ Item {
                     "isCommand": true,
                     "customIcon": true,
                     "id": "cmd_power_reboot",
-                    "name": "Reboot",
+                    "name": I18n.tr("Reboot"),
                     "icon": "󰜉",
                     "badge": "POWER",
                     "execute": function() {
@@ -537,7 +1271,7 @@ Item {
                     "isCommand": true,
                     "customIcon": true,
                     "id": "cmd_power_shutdown",
-                    "name": "Shut Down",
+                    "name": I18n.tr("Shut Down"),
                     "icon": "󰐥",
                     "badge": "POWER",
                     "execute": function() {
@@ -549,7 +1283,7 @@ Item {
                     "isCommand": true,
                     "customIcon": true,
                     "id": "cmd_power_menu_widget",
-                    "name": "Open Bar Power Menu",
+                    "name": I18n.tr("Open Bar Power Menu"),
                     "icon": "󰐥",
                     "badge": "BAR",
                     "execute": function() {
@@ -627,8 +1361,131 @@ Item {
             });
         }
 
+        var utilityItems = [];
+        var colorRes = LauncherUtils.parseColorQuery(q);
+        if (colorRes) {
+            utilityItems.push({
+                "isCommand": true,
+                "isHeroCard": true,
+                "heroSwatchColor": colorRes.swatch,
+                "heroIcon": "palette",
+                "customIcon": true,
+                "isCalculator": false,
+                "id": "color_hex",
+                "name": colorRes.hex,
+                "expression": colorRes.rgb + "  •  " + colorRes.hsl,
+                "badge": "HEX",
+                "icon": "palette",
+                "execute": function() {
+                    root.copyToClipboard(colorRes.hex);
+                    root.hideLauncher();
+                    AppLauncherState.hide();
+                }
+            });
+            utilityItems.push({
+                "isCommand": true,
+                "customIcon": true,
+                "isCalculator": false,
+                "id": "color_rgb",
+                "name": colorRes.rgb,
+                "badge": "RGB",
+                "icon": "content_copy",
+                "execute": function() {
+                    root.copyToClipboard(colorRes.rgb);
+                    root.hideLauncher();
+                    AppLauncherState.hide();
+                }
+            });
+            utilityItems.push({
+                "isCommand": true,
+                "customIcon": true,
+                "isCalculator": false,
+                "id": "color_hsl",
+                "name": colorRes.hsl,
+                "badge": "HSL",
+                "icon": "content_copy",
+                "execute": function() {
+                    root.copyToClipboard(colorRes.hsl);
+                    root.hideLauncher();
+                    AppLauncherState.hide();
+                }
+            });
+        }
+
+        if (utilityItems.length === 0) {
+            var unitRes = LauncherUtils.convertUnits(q);
+            if (unitRes) {
+                utilityItems.push({
+                    "isCommand": true,
+                    "isHeroCard": true,
+                    "heroIcon": "straighten",
+                    "customIcon": true,
+                    "isCalculator": false,
+                    "id": "unit_convert",
+                    "name": unitRes.result,
+                    "expression": unitRes.expression,
+                    "badge": "UNIT",
+                    "icon": "straighten",
+                    "execute": function() {
+                        root.copyToClipboard(unitRes.copyText);
+                        root.hideLauncher();
+                        AppLauncherState.hide();
+                    }
+                });
+            }
+        }
+
+        if (utilityItems.length === 0) {
+            var use24 = (Config.cfg && Config.cfg.clock24h !== undefined) ? Config.cfg.clock24h : false;
+            var worldTimeRes = LauncherUtils.parseWorldTimeQuery(q, new Date(), root._tzOffsetCache, use24);
+            if (worldTimeRes) {
+                if (!worldTimeRes.hasExactOffset)
+                    Qt.callLater(function() { root.requestTimezoneOffset(worldTimeRes.tz); });
+                utilityItems.push({
+                    "isCommand": true,
+                    "isHeroCard": true,
+                    "heroIcon": "public",
+                    "customIcon": true,
+                    "isCalculator": false,
+                    "id": "world_time_" + worldTimeRes.tz,
+                    "name": worldTimeRes.result,
+                    "expression": worldTimeRes.expression,
+                    "badge": "TIME",
+                    "icon": "public",
+                    "execute": function() {
+                        root.copyToClipboard(worldTimeRes.copyText);
+                        root.hideLauncher();
+                        AppLauncherState.hide();
+                    }
+                });
+            }
+        }
+
+        if (utilityItems.length === 0) {
+            var dateRes = LauncherUtils.parseDateQuery(q, new Date());
+            if (dateRes) {
+                utilityItems.push({
+                    "isCommand": true,
+                    "isHeroCard": true,
+                    "heroIcon": "calendar_today",
+                    "customIcon": true,
+                    "isCalculator": false,
+                    "id": "date_convert",
+                    "name": dateRes.result,
+                    "expression": dateRes.expression,
+                    "badge": "DATE",
+                    "icon": "calendar_today",
+                    "execute": function() {
+                        root.copyToClipboard(dateRes.copyText);
+                        root.hideLauncher();
+                        AppLauncherState.hide();
+                    }
+                });
+            }
+        }
+
         var calcItems = [];
-        if (Config.cfg && Config.cfg.launcherCalculatorNoPrefix) {
+        if (utilityItems.length === 0 && Config.cfg && Config.cfg.launcherCalculatorNoPrefix) {
             var hasMathOp = /[+\-*\/%^]|(sqrt|sin|cos|tan|abs|ceil|floor|round|log|pi)\b/i.test(q);
             if (hasMathOp) {
                 var calcVal = root.calculateExpression(q);
@@ -643,9 +1500,7 @@ Item {
                         "badge": q,
                         "icon": "󰃬",
                         "execute": function() {
-                            if (typeof Quickshell.clipboardText !== "undefined") {
-                                Quickshell.clipboardText = calcVal;
-                            }
+                            root.copyToClipboard(calcVal);
                         }
                     });
                 }
@@ -660,7 +1515,7 @@ Item {
                 "isCommand": false,
                 "isCalculator": false,
                 "id": "web_search_direct",
-                "name": qsTr("Search web for \"%1\"").arg(q),
+                "name": I18n.tr("Search web for \"%1\"").arg(q),
                 "expression": q,
                 "badge": "WEB",
                 "icon": "󰖟",
@@ -670,7 +1525,7 @@ Item {
             });
         }
 
-        return calcItems.concat(matchingCommands).concat(matchingApps).concat(webItems);
+        return utilityItems.concat(calcItems).concat(matchingCommands).concat(matchingApps).concat(webItems);
     }
     readonly property color background: Colors.m3Surface
     readonly property color primary: Colors.cfg.primary
@@ -682,13 +1537,17 @@ Item {
     readonly property int _coverContentH: (coverLoader.item && coverLoader.item.implicitHeight > 0)
         ? Math.ceil(coverLoader.item.implicitHeight)
         : Math.round(230 * uiScale)
+    readonly property bool _firstIsHero: filteredApps.length > 0 && Boolean(filteredApps[0] && (filteredApps[0].isCalculator || filteredApps[0].isHeroCard))
+    readonly property int _heroItemH: Math.round(92 * uiScale)
     readonly property int panelH: showingShellOutput
         ? (_searchChromeH + Math.round(308 * uiScale))
         : (root.gridMode
             ? (_searchChromeH + Math.round(340 * uiScale))
             : (root.showingCover
                 ? (_searchChromeH + _coverContentH)
-                : (_searchChromeH + Math.min(filteredApps.length, maxVisible) * itemH)))
+                : (_searchChromeH + (_firstIsHero
+                    ? (_heroItemH + Math.max(0, Math.min(filteredApps.length - 1, maxVisible - 2)) * itemH)
+                    : (Math.min(filteredApps.length, maxVisible) * itemH)))))
 
     function setExternalQuery(txt) {
         var next = String(txt || "");
@@ -1080,6 +1939,7 @@ Item {
     onIsOpenChanged: {
         if (isOpen) {
             syncLauncherIcons();
+            refreshControlToggleStates();
             searchInput.text = "";
             root.searchQuery = "";
             root.selectedIndex = 0;
@@ -1674,9 +2534,14 @@ Item {
             ListView {
                 id: listView
 
+                readonly property bool hasCalcFirst: root._firstIsHero
+                readonly property int calcItemH: root._heroItemH
+
                 visible: !root.showingShellOutput && !root.gridMode && !root.showingCover
                 width: parent.width
-                height: Math.min(root.filteredApps.length, root.maxVisible) * root.itemH
+                height: hasCalcFirst
+                    ? (calcItemH + Math.max(0, Math.min(root.filteredApps.length - 1, root.maxVisible - 2)) * root.itemH)
+                    : (Math.min(root.filteredApps.length, root.maxVisible) * root.itemH)
                 model: root.filteredApps
                 clip: true
                 interactive: false
@@ -1685,7 +2550,14 @@ Item {
                 Rectangle {
                     id: morphHighlight
 
-                    property real targetY: (root.selectedIndex >= 0 && root.filteredApps.length > 0) ? (root.selectedIndex * root.itemH + Math.round(2 * uiScale)) : Math.round(2 * uiScale)
+                    readonly property bool selIsCalc: listView.hasCalcFirst && root.selectedIndex === 0
+                    property real targetY: {
+                        if (root.selectedIndex < 0 || root.filteredApps.length === 0)
+                            return Math.round(2 * uiScale);
+                        if (listView.hasCalcFirst && root.selectedIndex > 0)
+                            return listView.calcItemH + (root.selectedIndex - 1) * root.itemH + Math.round(2 * uiScale);
+                        return root.selectedIndex * root.itemH + Math.round(2 * uiScale);
+                    }
 
                     parent: listView.contentItem
                     z: 0
@@ -1693,7 +2565,7 @@ Item {
                     opacity: (listView.count > 0 && root.selectedIndex >= 0) ? 1 : 0
                     x: 0
                     width: listView.width
-                    height: root.itemH - Math.round(4 * uiScale)
+                    height: (selIsCalc ? listView.calcItemH : root.itemH) - Math.round(4 * uiScale)
                     radius: Config.m3ItemRadius
                     color: Colors.m3SecondaryContainer
                     y: targetY
@@ -1731,7 +2603,7 @@ Item {
                     anchors.centerIn: parent
                     visible: opacity > 0.001
                     opacity: root.filteredApps.length === 0 ? 0.35 : 0
-                    text: "No apps found"
+                    text: I18n.tr("No apps found")
                     color: root.text
 
                     font {
@@ -1752,10 +2624,14 @@ Item {
                     id: appRow
 
                     readonly property bool sel: root.selectedIndex === index
+                    readonly property bool isCalcItem: Boolean(modelData && (modelData.isCalculator || modelData.isHeroCard))
+                    readonly property bool isEmojiItem: Boolean(modelData && modelData.isEmoji)
+                    readonly property bool isToggleItem: Boolean(modelData && (modelData.isToggle === true || modelData.badge === "on" || modelData.badge === "off"))
+                    readonly property bool toggleChecked: Boolean(modelData && (modelData.toggleState === true || modelData.badge === "on"))
                     readonly property bool isRecent: !root.isSearching && AppLauncherState.recentIds.indexOf(modelData.id) !== -1 && AppLauncherState.recentIds.indexOf(modelData.id) < 5
 
                     width: listView.width
-                    height: root.itemH
+                    height: isCalcItem ? listView.calcItemH : root.itemH
                     z: 1
                     opacity: root.getItemOpacity(index)
 
@@ -1785,7 +2661,106 @@ Item {
 
                         }
 
+                        // Hero Calculator Result Card
+                        RowLayout {
+                            visible: appRow.isCalcItem
+                            anchors {
+                                fill: parent
+                                leftMargin: Math.round(14 * uiScale)
+                                rightMargin: Math.round(14 * uiScale)
+                                topMargin: Math.round(8 * uiScale)
+                                bottomMargin: Math.round(8 * uiScale)
+                            }
+                            spacing: Math.round(14 * uiScale)
+
+                            Rectangle {
+                                implicitWidth: Math.round(44 * uiScale)
+                                implicitHeight: Math.round(44 * uiScale)
+                                radius: Config.m3PillRadius(width)
+                                color: (modelData && modelData.heroSwatchColor)
+                                    ? modelData.heroSwatchColor
+                                    : (appRow.sel
+                                        ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.14)
+                                        : Qt.alpha(root.primary, 0.16))
+                                border.width: (modelData && modelData.heroSwatchColor) ? 2 : 0
+                                border.color: Qt.alpha(Colors.cfg.textBright, 0.35)
+
+                                Text {
+                                    visible: !(modelData && modelData.heroSwatchColor)
+                                    anchors.centerIn: parent
+                                    text: (modelData && modelData.heroIcon) ? modelData.heroIcon : "calculate"
+                                    font.family: "Material Symbols Rounded"
+                                    font.pixelSize: Math.round(22 * uiScale)
+                                    color: appRow.sel ? Colors.m3OnSecondaryContainer : root.primary
+                                }
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: Math.round(2 * uiScale)
+
+                                Text {
+                                    Layout.fillWidth: true
+                                    visible: Boolean(modelData && modelData.expression && modelData.expression.length > 0)
+                                    text: (modelData && modelData.isCalculator)
+                                        ? ((modelData.expression || "") + " =")
+                                        : (modelData && modelData.expression ? modelData.expression : "")
+                                    font.family: "Google Sans"
+                                    font.pixelSize: Math.round(12 * uiScale)
+                                    font.weight: Font.Medium
+                                    color: appRow.sel
+                                        ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.72)
+                                        : Colors.cfg.textSecondary
+                                    elide: Text.ElideRight
+                                }
+
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: modelData ? modelData.name : ""
+                                    font.family: "Google Sans"
+                                    font.pixelSize: Math.round((modelData && modelData.name && modelData.name.length > 16 ? 20 : 28) * uiScale)
+                                    font.weight: Font.Bold
+                                    color: appRow.sel ? Colors.m3OnSecondaryContainer : root.primary
+                                    elide: Text.ElideRight
+                                }
+                            }
+
+                            Rectangle {
+                                visible: Boolean(modelData && modelData.name && modelData.name !== "Erro")
+                                implicitWidth: copyHintRow.implicitWidth + Math.round(14 * uiScale)
+                                implicitHeight: Math.round(24 * uiScale)
+                                radius: Config.m3PillRadius(height)
+                                color: appRow.sel
+                                    ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.14)
+                                    : Colors.m3SurfaceContainerHigh
+
+                                Row {
+                                    id: copyHintRow
+                                    anchors.centerIn: parent
+                                    spacing: Math.round(4 * uiScale)
+
+                                    Text {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        text: "content_copy"
+                                        font.family: "Material Symbols Rounded"
+                                        font.pixelSize: Math.round(12 * uiScale)
+                                        color: appRow.sel ? Colors.m3OnSecondaryContainer : Colors.cfg.textSecondary
+                                    }
+
+                                    Text {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        text: I18n.tr("Copy")
+                                        font.family: "Google Sans"
+                                        font.pixelSize: Math.round(10 * uiScale)
+                                        font.weight: Font.DemiBold
+                                        color: appRow.sel ? Colors.m3OnSecondaryContainer : Colors.cfg.textSecondary
+                                    }
+                                }
+                            }
+                        }
+
                         Row {
+                            visible: !appRow.isCalcItem
                             spacing: Math.round(12 * uiScale)
 
                             anchors {
@@ -1805,7 +2780,14 @@ Item {
 
                                 Text {
                                     anchors.centerIn: parent
-                                    visible: modelData.customIcon === true && !modelData.paletteData
+                                    visible: appRow.isEmojiItem
+                                    text: (modelData && modelData.emojiGlyph) ? modelData.emojiGlyph : ""
+                                    font.pixelSize: Math.round(22 * uiScale)
+                                }
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    visible: modelData.customIcon === true && !modelData.paletteData && !appRow.isEmojiItem
                                     text: modelData.icon || ""
                                     color: appRow.sel ? Colors.m3OnSecondaryContainer : root.primary
 
@@ -1909,7 +2891,7 @@ Item {
 
                                 Rectangle {
 
-                                    visible:typeof modelData.badge === "string" && modelData.badge.length > 0
+                                    visible: !appRow.isToggleItem && typeof modelData.badge === "string" && modelData.badge.length > 0
                                     anchors.verticalCenter: parent.verticalCenter
                                     height: Math.round(18 * uiScale)
                                     width: badgeText.implicitWidth + Math.round(12 * uiScale)
@@ -1950,6 +2932,39 @@ Item {
 
                             }
 
+                        }
+
+                        // Right-aligned M3 Toggle Switch for toggle commands
+                        Rectangle {
+                            visible: appRow.isToggleItem && !appRow.isCalcItem
+                            anchors.right: parent.right
+                            anchors.rightMargin: Math.round(12 * uiScale)
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: Math.round(40 * uiScale)
+                            height: Math.round(22 * uiScale)
+                            radius: Config.m3PillRadius(height)
+                            color: appRow.toggleChecked
+                                ? Colors.cfg.primary
+                                : (appRow.sel
+                                    ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.22)
+                                    : Qt.alpha(Colors.m3SurfaceContainerHigh, Math.max(0.75, Config.effectiveGeneralOpacity)))
+
+                            Behavior on color { ColorAnimation { duration: 160; easing.type: Easing.OutCubic } }
+
+                            Rectangle {
+                                width: Math.round(16 * uiScale)
+                                height: Math.round(16 * uiScale)
+                                radius: width / 2
+                                anchors.verticalCenter: parent.verticalCenter
+                                x: appRow.toggleChecked
+                                    ? (parent.width - width - Math.round(3 * uiScale))
+                                    : Math.round(3 * uiScale)
+                                color: appRow.toggleChecked
+                                    ? Colors.cfg.on_primary
+                                    : (appRow.sel ? Colors.m3OnSecondaryContainer : Colors.cfg.textSecondary)
+
+                                Behavior on x { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
+                            }
                         }
 
                         MouseArea {

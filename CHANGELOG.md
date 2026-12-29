@@ -2,6 +2,35 @@
 
 All notable changes to **ASURA Linux** are documented in this file.
 
+## [1.1.2] - 2026-12-28
+
+### Added
+- **Complete Multi-Language Internationalization (7 Languages):** Added reactive `I18n.qml` singleton (`qs.Asura`) with instant live switching (no shell reload required) across **English** *(default)*, **Português (Brasil)** (`pt_BR`), **Español** (`es`), **Français** (`fr`), **Deutsch** (`de`), **日本語** (`ja`), and **हिन्दी** (`hi`), covering 1,644 UI keys (including dates/months/weekdays, Default Apps, and 42 Hyprland shortcuts) backed by automated coverage auditing (`scripts/i18n_audit.py`) and `tests/test_i18n.py`.
+- **Settings → General management Hierarchy:** Added a dedicated **General management** hub (`GeneralManagementTab.qml`) grouping **Language** (`LanguageSubpage.qml`) and **Mouse & Keyboard** (`KeyboardTab.qml`) with backward-compatible deep links.
+- **Dedicated Clock Applet Popout (`ClockMenu.qml`):** Added a compact Windows 11-inspired popout anchored to both horizontal and vertical bars featuring an interactive monthly calendar with task dots, a selected-day agenda (`TaskService`) with inline quick-add, and auto-hiding DST-accurate World Clocks (`zoneinfo`, persisted in `Config.cfg.clockWorldClocks`).
+- **Spotlight / Raycast-Style Launcher Integrations & Utilities (`LauncherUtils.js`):**
+  - Direct integrations: Clipboard history search & paste (`cb` / `clip`), Hyprland open-window switcher (`@`), quick today tasks (`+` / `todo`), 1-line Timer/Pomodoro/Stopwatch commands (`timer 15m`, `pomo`, `stopwatch`), incremental command matching, and all 8 Control Panel quick toggles with right-aligned M3 switches (Wi-Fi, Bluetooth, Night Light, Caffeine, Game Mode, Microphone, Do Not Disturb, Screen Recording) plus `>language`.
+  - Quick utilities: bilingual Emoji Picker (`:` / `emoji`), real-time Unit Converter (length, mass, temperature, volume, data, time, speed, area), Color Converter (`#HEX`, `rgb()`, `hsl()` with live swatch preview), Date & Unix Timestamp Converter (`timestamp`, relative days/weeks, countdowns), and World Time queries (`hora em <local>` / `time in <place>` with cached DST offsets).
+  - Highlighted 92px Spotlight-style hero cards for calculator, unit, color, date, and world-time results with quick-copy (`Enter`).
+- **macOS-Inspired Power Menu (`BarPowerMenu.qml`):** Replaced the 2×3 card grid with a compact vertical list grouped by impact with dividers, hover `Hold` hint, hold-to-activate progressive fill, and quick-click shake feedback.
+- **Unified Launcher Search Bar (`LauncherSearchBar.qml`):** Shared search capsule across Bar, Vertical Bar, Dock, Edge, and Center hosts for Apps, Wallpapers, and Themes.
+
+### Changed
+- **GPU & CPU Performance Optimizations:** Reduced idle GPU and CPU consumption across desktop widgets, services (`system_monitor.py --daemon`), `shell.qml`, and Hyprland configuration.
+- **UI Consistency & Responsive Polish:**
+  - Swapped Power applet icon to `ASURA-LOGO.svg` and Launcher applet icon to Material `apps`.
+  - Updated default Clock layout (`clockTimeFirst: false` with invert toggle) and responsive `Flow` layouts in Clock config modals.
+  - Renamed Settings **Wallpaper Auto-Theme** toggle to **Dynamic Palette** (`ThemeTab.qml`) for consistency across the shell.
+  - Aligned `BrightnessMenu.qml` header with `VolumeMenu.qml`, stabilized `BluetoothMenu.qml` status updates in the header subtitle (eliminating height oscillation), and fixed muted icon/text contrast in `VolumeMenu.qml`.
+  - Improved `DashboardTab.qml` responsiveness in longer translations (`No music playing` horizontal fit, compact Task composer pills, clipped/non-overlapping Kanban column tabs).
+  - Matched Hyprland workspace switch animation direction to the configured default layout (`slidevert` for `scrolling`, `slide` for `dwindle`/`master`).
+
+### Fixed
+- Fixed `Asura.Liquid` Qt 6.11 pipeline state error by compiling `liquid_blob.vert` with `--batchable` and GLSL `330` in `Asura-shell/plugin/CMakeLists.txt`.
+- Fixed live color reload and switching between static and dynamic (auto-generated) palettes (`Colors.qml`, `Config.qml`, `PresetService.qml`, `preset_manager.py`, `SettingsWindow.qml`, `shell.qml`).
+- Fixed bar-attached Wallpaper/Theme selectors closing immediately and `VerticalBar.qml` selector attachment position.
+- Removed deprecated `misc.vfr` key in `Asura-shell/hypr/hyprland/misc.lua`.
+
 ## [1.1.1] - 2026-12-23
 
 ### Added

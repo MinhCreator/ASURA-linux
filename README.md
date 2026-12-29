@@ -54,17 +54,18 @@
 
 <h2><sub><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Star.png" alt="Star" width="25" height="25" /></sub> Features</h2>
 
-- **Material You Dynamic Theming**: Colors dynamically extracted from your active wallpaper, producing harmonic Material Design 3 palettes that immediately sync across the shell, GTK applications, and Hyprland window borders.
+- **Material You Dynamic Theming**: Dynamic palettes extracted from your active wallpaper or curated static Base16 palettes that immediately sync across the shell, GTK applications, and Hyprland window borders.
+- **Multi-Language Support (7 Languages)**: Instant live UI translation with **English** *(default)*, **Português (Brasil)**, **Español**, **Français**, **Deutsch**, **日本語**, and **हिन्दी**, switchable without restarting the shell in **Settings → General management → Language** or via Launcher (`>language`).
 - **Modular Shell Widgets (Quickshell)**:
-  - **Status Bar**: Multi-monitor compatible, modular bar with workspaces, system tray, battery, network, clock, and hardware monitors.
-  - **Application Launcher**: Searchable launcher for installed applications and quick actions.
-  - **Control Panel & Quick Settings**: Quick toggles for Wi-Fi, Bluetooth, Audio devices, Caffeine, Night Light, and performance modes.
+  - **Status Bar**: Multi-monitor compatible horizontal & vertical bar with workspaces, system tray, battery, network, clock popout (calendar, daily task agenda, and DST-accurate world clocks), macOS-inspired hold-to-activate power menu, and hardware monitors.
+  - **Spotlight-Style Application Launcher**: Unified search capsule across Bar, Dock, Edge, and Center hosts with app search, hero-card calculator, unit/color/date/timestamp/world-time converters, bilingual emoji picker (`:`), clipboard search (`cb`), Hyprland window switcher (`@`), quick tasks (`+`), timers (`timer`/`pomo`), and live system toggles.
+  - **Control Panel & Quick Settings**: Quick toggles for Wi-Fi, Bluetooth, Audio devices, Caffeine, Night Light, Game Mode, Do Not Disturb, Screen Recording, Tasks Kanban, Pomodoro/Timer/Alarms, and system monitor.
   - **Media Player & Visualizer**: Interactive media widget with full playback controls and CAVA audio visualizer integration.
-  - **Wallpaper Selector**: Interactive wallpaper browser with live blur previews and background daemon management (`awww` / `swww`).
+  - **Wallpaper & Theme Selectors**: Interactive wallpaper and preset browsers integrated directly into the unified launcher search bar with live blur previews (`awww` / `swww`).
   - **Clipboard History**: Searchable clipboard manager panel with fast paste access.
-  - **Lock Screen & OSDs**: Elegant lock screen and responsive on-screen display overlays for volume, brightness, and player status.
+  - **Lock Screen & OSDs**: Elegant lock screen and responsive on-screen display overlays for volume, brightness, shortcuts cheatsheet, and player status.
   - **Window Switcher**: Smooth visual window switcher (`Alt + Tab`).
-- **Comprehensive GUI Settings**: Full configuration suite to customize themes, display setups, bar layout, notifications, widget positions, GTK themes, and custom keybindings.
+- **Comprehensive GUI Settings**: Full configuration suite to customize themes, display setups, bar/dock layout, general management (language, mouse & keyboard), notifications, desktop widgets, GTK themes, default apps, and custom keybindings.
 - **Performance Modes**:
   - **Game Mode (`Super + G`)**: Instantly disables animations and blur for maximum gaming FPS.
   - **Caffeine Mode (`Super + Alt + C`)**: Keeps the display awake and inhibits idle lock/sleep.

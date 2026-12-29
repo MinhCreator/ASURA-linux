@@ -328,7 +328,7 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: overlayRoot.pendingRemove
-                    ? qsTr("Drop to remove")
+                    ? I18n.tr("Drop to remove")
                     : (overlayRoot.pressedApplet ? BarAppletService.getAppletInfo(overlayRoot.pressedApplet.type).name : "")
                 font.family: "Google Sans"
                 font.pixelSize: Math.max(10, Math.round(11 * overlayRoot.uiCompensation))

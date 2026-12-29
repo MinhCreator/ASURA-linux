@@ -40,11 +40,11 @@ ColumnLayout {
         if (!item)
             return "";
         var p = String(item.path || "");
-        var origin = (p.indexOf("/home/") === 0 || p.indexOf("~") === 0) ? qsTr("User") : qsTr("System");
+        var origin = (p.indexOf("/home/") === 0 || p.indexOf("~") === 0) ? I18n.tr("User") : I18n.tr("System");
         var low = String(item.name || "").toLowerCase();
         var variant = low.indexOf("dark") !== -1
-            ? qsTr("Dark")
-            : (low.indexOf("light") !== -1 ? qsTr("Light") : qsTr("Adaptive"));
+            ? I18n.tr("Dark")
+            : (low.indexOf("light") !== -1 ? I18n.tr("Light") : I18n.tr("Adaptive"));
         return origin + " • " + variant;
     }
 
@@ -81,7 +81,7 @@ ColumnLayout {
                 spacing: 10
 
                 Text {
-                    text: qsTr("Icon Pack Preview")
+                    text: I18n.tr("Icon Pack Preview")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.bold: true
@@ -200,7 +200,7 @@ ColumnLayout {
 
                     Text {
                         anchors.fill: parent
-                        text: qsTr("Filter icon themes...")
+                        text: I18n.tr("Filter icon themes...")
                         color: Qt.alpha(root.textBright, 0.56)
                         font.family: "Google Sans"
                         font.pixelSize: 12
@@ -238,7 +238,7 @@ ColumnLayout {
         SettingButton {
             Layout.alignment: Qt.AlignVCenter
             icon: "refresh"
-            text: qsTr("Refresh")
+            text: I18n.tr("Refresh")
             variant: "secondary"
             compact: true
             onClicked: GtkThemeService.loadCatalog(true)
@@ -251,7 +251,7 @@ ColumnLayout {
         spacing: 8
 
         Text {
-            text: qsTr("Installed Icon Packs")
+            text: I18n.tr("Installed Icon Packs")
             font.family: "Google Sans"
             font.pixelSize: 13
             font.bold: true
@@ -386,7 +386,7 @@ ColumnLayout {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         GtkThemeService.applySettings({ "iconTheme": iconCard.modelData.name }, false);
-                        root.showToast(qsTr("Icon theme set to %1").arg(iconCard.modelData.displayName || iconCard.modelData.name), "apps");
+                        root.showToast(I18n.tr("Icon theme set to %1").arg(iconCard.modelData.displayName || iconCard.modelData.name), "apps");
                     }
                 }
             }

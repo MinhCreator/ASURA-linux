@@ -19,7 +19,7 @@ Item {
     property real scrollAccumulator: 0
     property bool externalSearchBar: false
     readonly property string activeModeIcon: "palette"
-    readonly property string placeholderText: qsTr("Search themes…")
+    readonly property string placeholderText: I18n.tr("Search themes…")
 
     implicitWidth: 1050
     implicitHeight: root.externalSearchBar ? 350 : 395
@@ -344,7 +344,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Search themes…")
+                    text: I18n.tr("Search themes…")
                     color: root.primary
                     opacity: 0.35
                     font.pixelSize: 15
@@ -423,7 +423,7 @@ Item {
             }
 
             Text {
-                text: root.appliedPresetName ? qsTr("Theme '%1' Applied").arg(root.appliedPresetName) : qsTr("Theme Applied")
+                text: root.appliedPresetName ? I18n.tr("Theme '%1' Applied").arg(root.appliedPresetName) : I18n.tr("Theme Applied")
                 font.pixelSize: 12
                 font.bold: true
                 color: Colors.cfg.textBright || "white"
@@ -526,9 +526,9 @@ Item {
             visible: root.filteredPresets.length === 0
             text: (root.allPresets.length > 0)
                 ? (root.showOnlyFavorites
-                    ? qsTr("No favorite themes yet\nPress 'Ctrl' to favorite a theme")
-                    : qsTr("No themes found matching '%1'").arg(searchInput.text.trim()))
-                : qsTr("No themes saved yet\nSave themes in Settings > Themes > My themes")
+                    ? I18n.tr("No favorite themes yet\nPress 'Ctrl' to favorite a theme")
+                    : I18n.tr("No themes found matching '%1'").arg(searchInput.text.trim()))
+                : I18n.tr("No themes saved yet\nSave themes in Settings > Themes > My themes")
             horizontalAlignment: Text.AlignHCenter
             font.pixelSize: 15
             color: root.primary
@@ -733,7 +733,7 @@ Item {
                         }
 
                         Text {
-                            text: qsTr("ACTIVE")
+                            text: I18n.tr("ACTIVE")
                             font.pixelSize: 9
                             font.bold: true
                             color: Colors.cfg.on_primary
@@ -779,11 +779,11 @@ Item {
                                     var count = (delegateRoot.presetActiveCapsules.left !== false ? 1 : 0) +
                                                 (delegateRoot.presetActiveCapsules.center !== false ? 1 : 0) +
                                                 (delegateRoot.presetActiveCapsules.right !== false ? 1 : 0);
-                                    return capPos + " • " + qsTr("Capsules (%1)").arg(count);
+                                    return capPos + " • " + I18n.tr("Capsules (%1)").arg(count);
                                 } else if (delegateRoot.presetBarMode === 0) {
-                                    return capPos + " • " + qsTr("Island");
+                                    return capPos + " • " + I18n.tr("Island");
                                 } else {
-                                    return capPos + " • " + qsTr("Full");
+                                    return capPos + " • " + I18n.tr("Full");
                                 }
                             }
                             font.pixelSize: 9
@@ -1009,11 +1009,11 @@ Item {
                                 var count = (delegateRoot.presetActiveCapsules.left !== false ? 1 : 0) +
                                             (delegateRoot.presetActiveCapsules.center !== false ? 1 : 0) +
                                             (delegateRoot.presetActiveCapsules.right !== false ? 1 : 0);
-                                return capPos + " " + qsTr("Capsules (%1)").arg(count);
+                                return capPos + " " + I18n.tr("Capsules (%1)").arg(count);
                             } else if (delegateRoot.presetBarMode === 0) {
-                                return capPos + " " + qsTr("Island");
+                                return capPos + " " + I18n.tr("Island");
                             } else {
-                                return capPos + " " + qsTr("Full Bar");
+                                return capPos + " " + I18n.tr("Full Bar");
                             }
                         }
                         font.pixelSize: 11
@@ -1203,7 +1203,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Navigate")
+                    text: I18n.tr("Navigate")
                     font.pixelSize: 11
                     color: Colors.cfg.textSecondary
                 }
@@ -1230,7 +1230,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Apply")
+                    text: I18n.tr("Apply")
                     font.pixelSize: 11
                     color: Colors.cfg.textSecondary
                 }
@@ -1267,7 +1267,7 @@ Item {
                     }
 
                     Text {
-                        text: qsTr("Favorite")
+                        text: I18n.tr("Favorite")
                         font.pixelSize: 11
                         color: Colors.cfg.textSecondary
                     }
@@ -1312,7 +1312,7 @@ Item {
                         }
 
                         Text {
-                            text: root.showOnlyFavorites ? qsTr("Favorites (Active)") : qsTr("Filter Favorites")
+                            text: root.showOnlyFavorites ? I18n.tr("Favorites (Active)") : I18n.tr("Filter Favorites")
                             font.pixelSize: 11
                             font.bold: root.showOnlyFavorites
                             color: root.showOnlyFavorites ? root.primary : Colors.cfg.textSecondary
@@ -1348,7 +1348,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Close")
+                    text: I18n.tr("Close")
                     font.pixelSize: 11
                     color: Colors.cfg.textSecondary
                 }

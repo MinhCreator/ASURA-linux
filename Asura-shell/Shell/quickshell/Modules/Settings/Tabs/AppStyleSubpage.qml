@@ -60,7 +60,7 @@ ColumnLayout {
             spacing: 10
 
             Text {
-                text: qsTr("Live Style Preview")
+                text: I18n.tr("Live Style Preview")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.bold: true
@@ -114,7 +114,7 @@ ColumnLayout {
                         spacing: 8
 
                         Text {
-                            text: qsTr("Sample Application")
+                            text: I18n.tr("Sample Application")
                             font.family: GtkThemeService.fontFamily
                             font.pixelSize: 12
                             font.bold: true
@@ -172,10 +172,10 @@ ColumnLayout {
 
                         Repeater {
                             model: [
-                                { "icon": "folder_open", "label": qsTr("Open") },
-                                { "icon": "save", "label": qsTr("Save") },
-                                { "icon": "content_copy", "label": qsTr("Copy") },
-                                { "icon": "settings", "label": qsTr("Prefs") }
+                                { "icon": "folder_open", "label": I18n.tr("Open") },
+                                { "icon": "save", "label": I18n.tr("Save") },
+                                { "icon": "content_copy", "label": I18n.tr("Copy") },
+                                { "icon": "settings", "label": I18n.tr("Prefs") }
                             ]
 
                             delegate: Rectangle {
@@ -265,7 +265,7 @@ ColumnLayout {
                                 anchors.verticalCenter: parent.verticalCenter
                                 anchors.left: parent.left
                                 anchors.leftMargin: 10
-                                text: qsTr("Text input field...")
+                                text: I18n.tr("Text input field...")
                                 font.family: GtkThemeService.fontFamily
                                 font.pixelSize: 11
                                 color: Qt.alpha(subRoot.pal.fg, 0.55)
@@ -296,7 +296,7 @@ ColumnLayout {
                                 }
 
                                 Text {
-                                    text: qsTr("Enabled")
+                                    text: I18n.tr("Enabled")
                                     font.family: GtkThemeService.fontFamily
                                     font.pixelSize: 11
                                     color: subRoot.pal.fg
@@ -322,7 +322,7 @@ ColumnLayout {
                                 }
 
                                 Text {
-                                    text: qsTr("Selected")
+                                    text: I18n.tr("Selected")
                                     font.family: GtkThemeService.fontFamily
                                     font.pixelSize: 11
                                     color: subRoot.pal.fg
@@ -374,7 +374,7 @@ ColumnLayout {
                                     }
 
                                     Text {
-                                        text: qsTr("Apply")
+                                        text: I18n.tr("Apply")
                                         font.family: GtkThemeService.fontFamily
                                         font.pixelSize: 11
                                         font.bold: true
@@ -403,7 +403,7 @@ ColumnLayout {
                                     }
 
                                     Text {
-                                        text: qsTr("Cancel")
+                                        text: I18n.tr("Cancel")
                                         font.family: GtkThemeService.fontFamily
                                         font.pixelSize: 11
                                         color: subRoot.pal.fg
@@ -432,9 +432,9 @@ ColumnLayout {
 
                             Repeater {
                                 model: [
-                                    { "icon": "content_cut", "label": qsTr("Cut"), "hl": false },
-                                    { "icon": "content_copy", "label": qsTr("Copy"), "hl": true },
-                                    { "icon": "content_paste", "label": qsTr("Paste"), "hl": false }
+                                    { "icon": "content_cut", "label": I18n.tr("Cut"), "hl": false },
+                                    { "icon": "content_copy", "label": I18n.tr("Copy"), "hl": true },
+                                    { "icon": "content_paste", "label": I18n.tr("Paste"), "hl": false }
                                 ]
 
                                 delegate: Rectangle {
@@ -512,7 +512,7 @@ ColumnLayout {
 
                     Text {
                         anchors.fill: parent
-                        text: qsTr("Filter app styles...")
+                        text: I18n.tr("Filter app styles...")
                         color: root.textMuted
                         font.family: "Google Sans"
                         font.pixelSize: 12
@@ -549,7 +549,7 @@ ColumnLayout {
 
         SettingButton {
             icon: "refresh"
-            text: qsTr("Refresh")
+            text: I18n.tr("Refresh")
             variant: "secondary"
             compact: true
             onClicked: GtkThemeService.loadCatalog(true)
@@ -566,7 +566,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Application Theme")
+                text: I18n.tr("Application Theme")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.bold: true
@@ -668,7 +668,7 @@ ColumnLayout {
                             }
 
                             Text {
-                                text: themeCard.modelData.isDark ? qsTr("Dark style") : qsTr("Light / Adaptive style")
+                                text: themeCard.modelData.isDark ? I18n.tr("Dark style") : I18n.tr("Light / Adaptive style")
                                 font.family: "Google Sans"
                                 font.pixelSize: 10
                                 color: themeCard.isActive
@@ -691,7 +691,7 @@ ColumnLayout {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: {
                             GtkThemeService.applySettings({ "gtkTheme": themeCard.modelData.name }, false);
-                            root.showToast(qsTr("App style set to %1").arg(themeCard.modelData.name), "style");
+                            root.showToast(I18n.tr("App style set to %1").arg(themeCard.modelData.name), "style");
                         }
                     }
                 }
@@ -705,7 +705,7 @@ ColumnLayout {
         spacing: 10
 
         Text {
-            text: qsTr("Toolbars & Controls")
+            text: I18n.tr("Toolbars & Controls")
             font.family: "Google Sans"
             font.pixelSize: 13
             font.bold: true
@@ -715,14 +715,14 @@ ColumnLayout {
         SettingCard {
             SettingPills {
                 icon: "view_agenda"
-                title: qsTr("Toolbar Style")
-                hint: qsTr("Choose how buttons appear on classic app toolbars")
+                title: I18n.tr("Toolbar Style")
+                hint: I18n.tr("Choose how buttons appear on classic app toolbars")
                 currentValue: GtkThemeService.toolbarStyle
                 model: [
-                    { "label": qsTr("Icons"), "val": "icons" },
-                    { "label": qsTr("Text"), "val": "text" },
-                    { "label": qsTr("Both"), "val": "both" },
-                    { "label": qsTr("Horizontal"), "val": "both-horiz" }
+                    { "label": I18n.tr("Icons"), "val": "icons" },
+                    { "label": I18n.tr("Text"), "val": "text" },
+                    { "label": I18n.tr("Both"), "val": "both" },
+                    { "label": I18n.tr("Horizontal"), "val": "both-horiz" }
                 ]
                 onSelected: (val) => GtkThemeService.applySettings({ "toolbarStyle": val }, false)
             }
@@ -731,12 +731,12 @@ ColumnLayout {
 
             SettingPills {
                 icon: "photo_size_select_large"
-                title: qsTr("Toolbar Icon Size")
-                hint: qsTr("Preferred icon size inside application toolbars")
+                title: I18n.tr("Toolbar Icon Size")
+                hint: I18n.tr("Preferred icon size inside application toolbars")
                 currentValue: GtkThemeService.toolbarIconSize
                 model: [
-                    { "label": qsTr("Small"), "val": "small" },
-                    { "label": qsTr("Large"), "val": "large" }
+                    { "label": I18n.tr("Small"), "val": "small" },
+                    { "label": I18n.tr("Large"), "val": "large" }
                 ]
                 onSelected: (val) => GtkThemeService.applySettings({ "toolbarIconSize": val }, false)
             }
@@ -745,8 +745,8 @@ ColumnLayout {
 
             SettingToggle {
                 icon: "smart_button"
-                title: qsTr("Icons on Buttons")
-                hint: qsTr("Show icons next to labels inside standard dialog buttons")
+                title: I18n.tr("Icons on Buttons")
+                hint: I18n.tr("Show icons next to labels inside standard dialog buttons")
                 checked: GtkThemeService.buttonImages
                 onToggled: (val) => GtkThemeService.applySettings({ "buttonImages": val }, false)
             }
@@ -755,8 +755,8 @@ ColumnLayout {
 
             SettingToggle {
                 icon: "menu"
-                title: qsTr("Icons in Menus")
-                hint: qsTr("Show icons next to items inside application context menus")
+                title: I18n.tr("Icons in Menus")
+                hint: I18n.tr("Show icons next to items inside application context menus")
                 checked: GtkThemeService.menuImages
                 onToggled: (val) => GtkThemeService.applySettings({ "menuImages": val }, false)
             }

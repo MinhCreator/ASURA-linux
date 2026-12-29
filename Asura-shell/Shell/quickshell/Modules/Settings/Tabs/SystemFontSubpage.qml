@@ -15,16 +15,16 @@ ColumnLayout {
     property string fontSearchQuery: ""
 
     readonly property var hintingOptions: [
-        { "val": "none", "label": qsTr("None") },
-        { "val": "slight", "label": qsTr("Slight") },
-        { "val": "medium", "label": qsTr("Medium") },
-        { "val": "full", "label": qsTr("Full") }
+        { "val": "none", "label": I18n.tr("None") },
+        { "val": "slight", "label": I18n.tr("Slight") },
+        { "val": "medium", "label": I18n.tr("Medium") },
+        { "val": "full", "label": I18n.tr("Full") }
     ]
 
     readonly property var antialiasOptions: [
-        { "val": "none", "label": qsTr("None") },
-        { "val": "grayscale", "label": qsTr("Grayscale") },
-        { "val": "rgba", "label": qsTr("Subpixel (RGBA)") }
+        { "val": "none", "label": I18n.tr("None") },
+        { "val": "grayscale", "label": I18n.tr("Grayscale") },
+        { "val": "rgba", "label": I18n.tr("Subpixel (RGBA)") }
     ]
 
     readonly property var rgbaOptions: [
@@ -32,7 +32,7 @@ ColumnLayout {
         { "val": "bgr", "label": "BGR" },
         { "val": "vrgb", "label": "VRGB" },
         { "val": "vbgr", "label": "VBGR" },
-        { "val": "none", "label": qsTr("None") }
+        { "val": "none", "label": I18n.tr("None") }
     ]
 
     readonly property var filteredFonts: {
@@ -95,7 +95,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: qsTr("%1 pt • %2× scale • %3 hinting")
+                    text: I18n.tr("%1 pt • %2× scale • %3 hinting")
                         .arg(GtkThemeService.fontSize)
                         .arg(GtkThemeService.textScalingFactor.toFixed(2))
                         .arg(subRoot.optionLabel(subRoot.hintingOptions, GtkThemeService.fontHinting))
@@ -122,7 +122,7 @@ ColumnLayout {
 
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("The quick brown fox jumps over the lazy dog")
+                    text: I18n.tr("The quick brown fox jumps over the lazy dog")
                     font.family: GtkThemeService.fontFamily
                     font.pixelSize: Math.max(10, Math.min(28, Math.round(GtkThemeService.fontSize * GtkThemeService.textScalingFactor * 1.25)))
                     color: root.textBright
@@ -131,7 +131,7 @@ ColumnLayout {
 
                 Text {
                     Layout.fillWidth: true
-                    text: "Aa Bb Cc 0123456789 — ASURA Desktop Environment"
+                    text: "Aa Bb Cc 0123456789 — ASURA Desktop Environment" // i18n-ignore
                     font.family: GtkThemeService.fontFamily
                     font.pixelSize: Math.max(9, Math.min(22, Math.round(GtkThemeService.fontSize * GtkThemeService.textScalingFactor)))
                     color: root.textMuted
@@ -147,7 +147,7 @@ ColumnLayout {
         spacing: 10
 
         Text {
-            text: qsTr("Typeface & Size")
+            text: I18n.tr("Typeface & Size")
             font.family: "Google Sans"
             font.pixelSize: 13
             font.bold: true
@@ -165,7 +165,7 @@ ColumnLayout {
                     spacing: 2
 
                     Text {
-                        text: qsTr("Default Font")
+                        text: I18n.tr("Default Font")
                         font.family: "Google Sans"
                         font.pixelSize: 13
                         font.weight: Font.Medium
@@ -173,7 +173,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Primary interface typeface used across applications")
+                        text: I18n.tr("Primary interface typeface used across applications")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         color: root.textMuted
@@ -293,7 +293,7 @@ ColumnLayout {
 
                                         Text {
                                             anchors.fill: parent
-                                            text: qsTr("Search %1 fonts...").arg((GtkThemeService.availableFonts || []).length)
+                                            text: I18n.tr("Search %1 fonts...").arg((GtkThemeService.availableFonts || []).length)
                                             color: root.textMuted
                                             font.family: "Google Sans"
                                             font.pixelSize: 11
@@ -366,7 +366,7 @@ ColumnLayout {
                                                 cursorShape: Qt.PointingHandCursor
                                                 onClicked: {
                                                     GtkThemeService.applySettings({ "fontFamily": fontOpt.modelData }, false);
-                                                    root.showToast(qsTr("System font set to %1").arg(fontOpt.modelData), "font_download");
+                                                    root.showToast(I18n.tr("System font set to %1").arg(fontOpt.modelData), "font_download");
                                                     fontFamilyPopup.close();
                                                 }
                                             }
@@ -382,7 +382,7 @@ ColumnLayout {
             SettingDivider {}
 
             SettingSlider {
-                title: qsTr("Font Size")
+                title: I18n.tr("Font Size")
                 from: 8
                 to: 20
                 stepSize: 1
@@ -397,7 +397,7 @@ ColumnLayout {
             SettingDivider {}
 
             SettingSlider {
-                title: qsTr("Text Scaling Factor")
+                title: I18n.tr("Text Scaling Factor")
                 from: 0.75
                 to: 1.50
                 stepSize: 0.05
@@ -417,7 +417,7 @@ ColumnLayout {
         spacing: 10
 
         Text {
-            text: qsTr("Font Rendering")
+            text: I18n.tr("Font Rendering")
             font.family: "Google Sans"
             font.pixelSize: 13
             font.bold: true
@@ -435,7 +435,7 @@ ColumnLayout {
                     spacing: 2
 
                     Text {
-                        text: qsTr("Hinting")
+                        text: I18n.tr("Hinting")
                         font.family: "Google Sans"
                         font.pixelSize: 13
                         font.weight: Font.Medium
@@ -443,7 +443,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Controls how sharply text aligns to screen pixels")
+                        text: I18n.tr("Controls how sharply text aligns to screen pixels")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         color: root.textMuted
@@ -589,7 +589,7 @@ ColumnLayout {
                     spacing: 2
 
                     Text {
-                        text: qsTr("Antialiasing")
+                        text: I18n.tr("Antialiasing")
                         font.family: "Google Sans"
                         font.pixelSize: 13
                         font.weight: Font.Medium
@@ -597,7 +597,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Smooths jagged edges on text glyphs")
+                        text: I18n.tr("Smooths jagged edges on text glyphs")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         color: root.textMuted
@@ -743,7 +743,7 @@ ColumnLayout {
                     spacing: 2
 
                     Text {
-                        text: qsTr("Subpixel Order")
+                        text: I18n.tr("Subpixel Order")
                         font.family: "Google Sans"
                         font.pixelSize: 13
                         font.weight: Font.Medium
@@ -751,7 +751,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Display subpixel layout when subpixel smoothing is active")
+                        text: I18n.tr("Display subpixel layout when subpixel smoothing is active")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         color: root.textMuted

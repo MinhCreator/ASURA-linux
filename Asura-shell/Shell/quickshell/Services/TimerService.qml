@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Services
+import qs.Asura
 
 Singleton {
     id: root
@@ -286,7 +287,7 @@ Singleton {
         if (activeMode === "pomodoro") return formatSeconds(pomodoroSecondsLeft);
         if (activeMode === "timer") return formatSeconds(timerSecondsLeft);
         if (activeMode === "stopwatch") return formatSeconds(stopwatchSeconds);
-        return AlarmService.isRinging ? "Ringing!" : AlarmService.nextAlarmCountdown;
+        return AlarmService.isRinging ? I18n.tr("Ringing!") : AlarmService.nextAlarmCountdown;
     }
 
     readonly property bool activeIsRunning: {

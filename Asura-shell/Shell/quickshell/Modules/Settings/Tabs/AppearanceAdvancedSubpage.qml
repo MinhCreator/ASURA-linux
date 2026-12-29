@@ -16,8 +16,8 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "animation"
-        title: qsTr("Wallpaper Transition")
-        description: qsTr("Transition animation style and duration when switching wallpapers")
+        title: I18n.tr("Wallpaper Transition")
+        description: I18n.tr("Transition animation style and duration when switching wallpapers")
     }
 
     SettingCard {
@@ -25,7 +25,7 @@ ColumnLayout {
             Layout.fillWidth: true
 
             Text {
-                text: qsTr("Transition Style")
+                text: I18n.tr("Transition Style")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.bold: true
@@ -34,7 +34,10 @@ ColumnLayout {
             }
 
             Text {
-                text: ((Config.cfg && Config.cfg.wallpaperAnimation) ? Config.cfg.wallpaperAnimation : "wave").toUpperCase()
+                text: {
+                    var raw = (Config.cfg && Config.cfg.wallpaperAnimation) ? Config.cfg.wallpaperAnimation : "wave";
+                    return I18n.tr(raw.charAt(0).toUpperCase() + raw.slice(1)).toUpperCase();
+                }
                 font.family: "Google Sans"
                 font.pixelSize: 10
                 font.bold: true
@@ -65,7 +68,7 @@ ColumnLayout {
                     Text {
                         id: animLbl
                         anchors.centerIn: parent
-                        text: modelData.charAt(0).toUpperCase() + modelData.slice(1)
+                        text: I18n.tr(modelData.charAt(0).toUpperCase() + modelData.slice(1))
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.bold: isSelected
@@ -89,7 +92,7 @@ ColumnLayout {
         SettingDivider {}
 
         SettingSlider {
-            title: qsTr("Transition Duration")
+            title: I18n.tr("Transition Duration")
             from: 0.5
             to: 5
             stepSize: 0.25
@@ -110,13 +113,13 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "rounded_corner"
-        title: qsTr("Shapes & Curvature Geometry")
-        description: qsTr("Corner roundness for all shell menus, launchers, notifications, and floating windows")
+        title: I18n.tr("Shapes & Curvature Geometry")
+        description: I18n.tr("Corner roundness for all shell menus, launchers, notifications, and floating windows")
     }
 
     SettingCard {
         SettingSlider {
-            title: qsTr("General Corner Curvature")
+            title: I18n.tr("General Corner Curvature")
             value: Config.effectiveGeneralRadius
             from: 0
             to: 36
@@ -137,11 +140,11 @@ ColumnLayout {
         SettingPills {
             currentValue: Config.effectiveGeneralRadius
             model: [
-                { "label": qsTr("Sharp"), "val": 0 },
-                { "label": qsTr("Subtle"), "val": 10 },
-                { "label": qsTr("Modern"), "val": 20 },
-                { "label": qsTr("Smooth"), "val": 28 },
-                { "label": qsTr("Pill"), "val": 36 }
+                { "label": I18n.tr("Sharp"), "val": 0 },
+                { "label": I18n.tr("Subtle"), "val": 10 },
+                { "label": I18n.tr("Modern"), "val": 20 },
+                { "label": I18n.tr("Smooth"), "val": 28 },
+                { "label": I18n.tr("Pill"), "val": 36 }
             ]
             onSelected: (val) => {
                 Config.cfg.generalRadius = val;
@@ -156,49 +159,49 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "palette"
-        title: qsTr("System Styling")
-        description: qsTr("Application styles, icon packs, mouse cursors, and system fonts")
+        title: I18n.tr("System Styling")
+        description: I18n.tr("Application styles, icon packs, mouse cursors, and system fonts")
     }
 
     SettingNavGroup {
         SettingNavItem {
             icon: "style"
-            title: qsTr("App Style")
-            description: qsTr("Application theme, toolbars, and control icons")
+            title: I18n.tr("App Style")
+            description: I18n.tr("Application theme, toolbars, and control icons")
             statusText: GtkThemeService.gtkTheme || ""
             isFirstInGroup: true
             isLastInGroup: false
-            onClicked: root.pushSubpage("advanced_app_style", qsTr("App Style"), "style")
+            onClicked: root.pushSubpage("advanced_app_style", I18n.tr("App Style"), "style")
         }
 
         SettingNavItem {
             icon: "apps"
-            title: qsTr("Icon Theme")
-            description: qsTr("Desktop and application icon packs")
+            title: I18n.tr("Icon Theme")
+            description: I18n.tr("Desktop and application icon packs")
             statusText: GtkThemeService.iconTheme || ""
             isFirstInGroup: false
             isLastInGroup: false
-            onClicked: root.pushSubpage("advanced_icon_theme", qsTr("Icon Theme"), "apps")
+            onClicked: root.pushSubpage("advanced_icon_theme", I18n.tr("Icon Theme"), "apps")
         }
 
         SettingNavItem {
             icon: "mouse"
-            title: qsTr("Mouse Cursor")
-            description: qsTr("Pointer theme and cursor size")
+            title: I18n.tr("Mouse Cursor")
+            description: I18n.tr("Pointer theme and cursor size")
             statusText: (GtkThemeService.cursorTheme || "Bibata-Modern-Ice") + " • " + GtkThemeService.cursorSize + " px"
             isFirstInGroup: false
             isLastInGroup: false
-            onClicked: root.pushSubpage("advanced_mouse_cursor", qsTr("Mouse Cursor"), "mouse")
+            onClicked: root.pushSubpage("advanced_mouse_cursor", I18n.tr("Mouse Cursor"), "mouse")
         }
 
         SettingNavItem {
             icon: "font_download"
-            title: qsTr("System Font")
-            description: qsTr("Interface typeface, scaling, and rendering")
+            title: I18n.tr("System Font")
+            description: I18n.tr("Interface typeface, scaling, and rendering")
             statusText: (GtkThemeService.fontFamily || "Roboto Flex") + " • " + GtkThemeService.fontSize + " pt"
             isFirstInGroup: false
             isLastInGroup: true
-            onClicked: root.pushSubpage("advanced_system_font", qsTr("System Font"), "font_download")
+            onClicked: root.pushSubpage("advanced_system_font", I18n.tr("System Font"), "font_download")
         }
     }
 }

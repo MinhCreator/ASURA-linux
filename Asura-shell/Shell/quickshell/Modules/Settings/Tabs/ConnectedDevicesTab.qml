@@ -15,39 +15,39 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "devices"
-        title: qsTr("Connected devices")
-        description: qsTr("Bluetooth peripherals, nearby sharing, and multi-device synchronization")
+        title: I18n.tr("Connected devices")
+        description: I18n.tr("Bluetooth peripherals, nearby sharing, and multi-device synchronization")
     }
 
     SettingNavGroup {
         SettingNavItem {
             icon: BluetoothService.bluetoothEnabled ? "bluetooth" : "bluetooth_disabled"
-            title: qsTr("Bluetooth")
+            title: I18n.tr("Bluetooth")
             description: BluetoothService.hasConnectedDevice
-                ? qsTr("Connected to %1").arg(BluetoothService.activeDeviceName)
-                : (BluetoothService.bluetoothEnabled ? qsTr("Enabled • Ready to pair") : qsTr("Disabled"))
+                ? I18n.tr("Connected to %1").arg(BluetoothService.activeDeviceName)
+                : (BluetoothService.bluetoothEnabled ? I18n.tr("Enabled • Ready to pair") : I18n.tr("Disabled"))
             statusText: BluetoothService.hasConnectedDevice
-                ? qsTr("%1 connected").arg(BluetoothService.connectedDevices.length)
-                : (BluetoothService.bluetoothEnabled ? qsTr("On") : qsTr("Off"))
+                ? I18n.tr("%1 connected").arg(BluetoothService.connectedDevices.length)
+                : (BluetoothService.bluetoothEnabled ? I18n.tr("On") : I18n.tr("Off"))
             statusAccent: BluetoothService.hasConnectedDevice
-            onClicked: root.pushSubpage("bluetooth", qsTr("Bluetooth"), "bluetooth")
+            onClicked: root.pushSubpage("bluetooth", I18n.tr("Bluetooth"), "bluetooth")
         }
 
         SettingNavItem {
             icon: "share"
-            title: qsTr("Asura share")
-            description: qsTr("Send files and links quickly to nearby devices")
+            title: I18n.tr("Asura share")
+            description: I18n.tr("Send files and links quickly to nearby devices")
             isInConstruction: true
-            onClicked: root.pushSubpage("asura_share", qsTr("Asura share"), "share")
+            onClicked: root.pushSubpage("asura_share", I18n.tr("Asura share"), "share")
         }
 
         SettingNavItem {
             icon: "sync"
-            title: qsTr("Asura sync")
-            description: qsTr("Sync clipboard, notifications, and shell preferences across devices")
+            title: I18n.tr("Asura sync")
+            description: I18n.tr("Sync clipboard, notifications, and shell preferences across devices")
             isInConstruction: true
             showDivider: false
-            onClicked: root.pushSubpage("asura_sync", qsTr("Asura sync"), "sync")
+            onClicked: root.pushSubpage("asura_sync", I18n.tr("Asura sync"), "sync")
         }
     }
 }

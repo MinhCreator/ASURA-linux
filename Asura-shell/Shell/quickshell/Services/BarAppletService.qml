@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Services
+import qs.Asura
 
 Singleton {
     id: root
@@ -82,25 +83,25 @@ Singleton {
     })
 
     readonly property var availableApplets: [
-        { "type": "window_mode", "name": "Window Layout", "icon": "\ue66b", "category": "status_capsule", "description": "Switch workspace window tiling layout (scrolling, dwindle, master, monocle)" },
-        { "type": "keyboard", "name": "Keyboard Layout", "icon": "\ue312", "category": "status_capsule", "description": "Keyboard language layout indicator and switcher" },
-        { "type": "volume", "name": "Volume", "icon": "\ue050", "category": "status_capsule", "description": "Audio output control and menu" },
-        { "type": "wifi", "name": "Wi-Fi Network", "icon": "\ue63e", "category": "status_capsule", "description": "Wireless network connections" },
-        { "type": "bluetooth", "name": "Bluetooth", "icon": "\ue1a7", "category": "status_capsule", "description": "Bluetooth devices pairing" },
-        { "type": "battery", "name": "Battery", "icon": "\ue1a3", "category": "status_capsule", "description": "Power and battery percentage" },
-        { "type": "clipboard", "name": "Clipboard", "icon": "\ue14f", "category": "status_capsule", "description": "Clipboard history and manager" },
-        { "type": "tasks", "name": "Tasks", "icon": "\ue85d", "category": "status_capsule", "description": "Upcoming and high-priority tasks monitor" },
-        { "type": "cpu", "name": "CPU Usage", "icon": "\ue322", "category": "status_capsule", "description": "CPU processor usage monitor" },
-        { "type": "ram", "name": "RAM Usage", "icon": "\ue1db", "category": "status_capsule", "description": "RAM memory usage monitor" },
-        { "type": "gpu", "name": "GPU Usage", "icon": "\ue30d", "category": "status_capsule", "description": "GPU graphics usage monitor" },
-        { "type": "launcher", "name": "App Launcher", "icon": "\ueb9b", "category": "general_icons", "description": "Application launcher and runner" },
-        { "type": "workspaces", "name": "Workspaces", "icon": "\ue9b0", "category": "general_icons", "description": "Hyprland workspace switcher" },
-        { "type": "player", "name": "Media Player", "icon": "\ue3a1", "category": "general_icons", "description": "Music player and timer controls" },
-        { "type": "clock", "name": "Clock", "icon": "\ue192", "category": "general_icons", "description": "Current time and date display" },
-        { "type": "tray", "name": "System Tray", "icon": "\ueb75", "category": "general_icons", "description": "Status notifier tray icons" },
-        { "type": "power", "name": "Power Button", "icon": "\ue8ac", "category": "general_icons", "description": "Power off, reboot, lock menu" },
-        { "type": "brightness", "name": "Brightness", "icon": "\ue1ae", "category": "status_capsule", "description": "Display screen backlight brightness" },
-        { "type": "disk", "name": "Disk Usage", "icon": "\ue875", "category": "status_capsule", "description": "Disk storage space usage monitor" }
+        { "type": "window_mode", "name": I18n.tr("Window Layout"), "icon": "\ue66b", "category": "status_capsule", "description": I18n.tr("Switch workspace window tiling layout (scrolling, dwindle, master, monocle)") },
+        { "type": "keyboard", "name": I18n.tr("Keyboard Layout"), "icon": "\ue312", "category": "status_capsule", "description": I18n.tr("Keyboard language layout indicator and switcher") },
+        { "type": "volume", "name": I18n.tr("Volume"), "icon": "\ue050", "category": "status_capsule", "description": I18n.tr("Audio output control and menu") },
+        { "type": "wifi", "name": I18n.tr("Wi-Fi Network"), "icon": "\ue63e", "category": "status_capsule", "description": I18n.tr("Wireless network connections") },
+        { "type": "bluetooth", "name": "Bluetooth", "icon": "\ue1a7", "category": "status_capsule", "description": I18n.tr("Bluetooth devices pairing") },
+        { "type": "battery", "name": I18n.tr("Battery"), "icon": "\ue1a3", "category": "status_capsule", "description": I18n.tr("Power and battery percentage") },
+        { "type": "clipboard", "name": I18n.tr("Clipboard"), "icon": "\ue14f", "category": "status_capsule", "description": I18n.tr("Clipboard history and manager") },
+        { "type": "tasks", "name": I18n.tr("Tasks"), "icon": "\ue85d", "category": "status_capsule", "description": I18n.tr("Upcoming and high-priority tasks monitor") },
+        { "type": "cpu", "name": I18n.tr("CPU Usage"), "icon": "\ue322", "category": "status_capsule", "description": I18n.tr("CPU processor usage monitor") },
+        { "type": "ram", "name": I18n.tr("RAM Usage"), "icon": "\ue1db", "category": "status_capsule", "description": I18n.tr("RAM memory usage monitor") },
+        { "type": "gpu", "name": I18n.tr("GPU Usage"), "icon": "\ue30d", "category": "status_capsule", "description": I18n.tr("GPU graphics usage monitor") },
+        { "type": "launcher", "name": I18n.tr("App Launcher"), "icon": "\ueb9b", "category": "general_icons", "description": I18n.tr("Application launcher and runner") },
+        { "type": "workspaces", "name": I18n.tr("Workspaces"), "icon": "\ue9b0", "category": "general_icons", "description": I18n.tr("Hyprland workspace switcher") },
+        { "type": "player", "name": I18n.tr("Media Player"), "icon": "\ue3a1", "category": "general_icons", "description": I18n.tr("Music player and timer controls") },
+        { "type": "clock", "name": I18n.tr("Clock"), "icon": "\ue192", "category": "general_icons", "description": I18n.tr("Current time and date display") },
+        { "type": "tray", "name": I18n.tr("System Tray"), "icon": "\ueb75", "category": "general_icons", "description": I18n.tr("Status notifier tray icons") },
+        { "type": "power", "name": I18n.tr("Power Button"), "icon": "\ue8ac", "category": "general_icons", "description": I18n.tr("Power off, reboot, lock menu") },
+        { "type": "brightness", "name": I18n.tr("Brightness"), "icon": "\ue1ae", "category": "status_capsule", "description": I18n.tr("Display screen backlight brightness") },
+        { "type": "disk", "name": I18n.tr("Disk Usage"), "icon": "\ue875", "category": "status_capsule", "description": I18n.tr("Disk storage space usage monitor") }
     ]
 
     function generateId() {

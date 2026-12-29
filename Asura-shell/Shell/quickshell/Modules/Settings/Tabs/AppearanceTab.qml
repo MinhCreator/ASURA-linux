@@ -34,7 +34,7 @@ ColumnLayout {
             onStreamFinished: {
                 if (this.text && this.text.trim() === "OK") {
                     tabRoot.avatarVersion++;
-                    root.showToast(qsTr("Profile picture updated"), "account_circle");
+                    root.showToast(I18n.tr("Profile picture updated"), "account_circle");
                 }
             }
         }
@@ -43,8 +43,8 @@ ColumnLayout {
     // Main Page Header (reserved exclusively for page title)
     SettingSectionHeader {
         icon: "palette"
-        title: qsTr("Appearance")
-        description: qsTr("Wallpaper, color mode, themes, bar, launcher, and window styling")
+        title: I18n.tr("Appearance")
+        description: I18n.tr("Wallpaper, color mode, themes, bar, launcher, and window styling")
     }
 
     // Unified 2-Column Hero Section (~55% Wallpaper Preview | ~45% Color Mode + Wallpaper Folder)
@@ -203,7 +203,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Change Wallpaper")
+                        text: I18n.tr("Change Wallpaper")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.weight: Font.Medium
@@ -368,7 +368,7 @@ ColumnLayout {
 
                         Text {
                             Layout.alignment: Qt.AlignHCenter
-                            text: qsTr("Light Mode")
+                            text: I18n.tr("Light Mode")
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             font.weight: !Config.cfg.isDarkMode ? Font.DemiBold : Font.Medium
@@ -420,7 +420,7 @@ ColumnLayout {
 
                         Text {
                             Layout.alignment: Qt.AlignHCenter
-                            text: qsTr("Dark Mode")
+                            text: I18n.tr("Dark Mode")
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             font.weight: Config.cfg.isDarkMode ? Font.DemiBold : Font.Medium
@@ -465,7 +465,7 @@ ColumnLayout {
 
                         Text {
                             Layout.fillWidth: true
-                            text: qsTr("Wallpaper Folder")
+                            text: I18n.tr("Wallpaper Folder")
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             font.weight: Font.DemiBold
@@ -507,7 +507,7 @@ ColumnLayout {
                             }
 
                             Text {
-                                text: qsTr("Browse")
+                                text: I18n.tr("Browse")
                                 font.family: "Google Sans"
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
@@ -544,7 +544,7 @@ ColumnLayout {
         spacing: 8
 
         Text {
-            text: qsTr("Customization")
+            text: I18n.tr("Customization")
             font.family: "Google Sans"
             font.pixelSize: 12
             font.weight: Font.DemiBold
@@ -555,58 +555,58 @@ ColumnLayout {
         SettingNavGroup {
             SettingNavItem {
                 icon: "color_lens"
-                title: qsTr("Colors")
-                description: qsTr("Adaptive wallpaper colors, color palettes, and accent tones")
-                statusText: (Config.cfg && Config.cfg.colorsAutoGenerate) ? qsTr("Dynamic") : (Config.cfg && Config.cfg.theme ? Config.cfg.theme : "")
-                onClicked: root.pushSubpage("colors", qsTr("Colors"), "color_lens")
+                title: I18n.tr("Colors")
+                description: I18n.tr("Adaptive wallpaper colors, color palettes, and accent tones")
+                statusText: (Config.cfg && Config.cfg.colorsAutoGenerate) ? I18n.tr("Dynamic") : (Config.cfg && Config.cfg.theme ? Config.cfg.theme : "")
+                onClicked: root.pushSubpage("colors", I18n.tr("Colors"), "color_lens")
             }
 
             SettingNavItem {
                 icon: "format_paint"
-                title: qsTr("App auto theming")
-                description: qsTr("Template color sync for terminal, editors, and desktop apps")
-                statusText: qsTr("%1 active").arg(root.activeTemplatesCount)
-                onClicked: root.pushSubpage("apptheming", qsTr("App auto theming"), "format_paint")
+                title: I18n.tr("App auto theming")
+                description: I18n.tr("Template color sync for terminal, editors, and desktop apps")
+                statusText: I18n.tr("%1 active").arg(root.activeTemplatesCount)
+                onClicked: root.pushSubpage("apptheming", I18n.tr("App auto theming"), "format_paint")
             }
 
             SettingNavItem {
                 icon: "toolbar"
-                title: qsTr("Bar")
-                description: qsTr("Layout, position, applets, capsules, and melt effects")
+                title: I18n.tr("Bar")
+                description: I18n.tr("Layout, position, applets, capsules, and melt effects")
                 statusText: Config.barPosition ? Config.barPosition.charAt(0).toUpperCase() + Config.barPosition.slice(1) : ""
-                onClicked: root.pushSubpage("bar", qsTr("Bar"), "toolbar")
+                onClicked: root.pushSubpage("bar", I18n.tr("Bar"), "toolbar")
             }
 
             SettingNavItem {
                 icon: "dock_to_bottom"
-                title: qsTr("Dock")
-                description: qsTr("Floating application dock, edge position, auto-hide, and pinned apps")
+                title: I18n.tr("Dock")
+                description: I18n.tr("Floating application dock, edge position, auto-hide, and pinned apps")
                 statusText: Config.dockEnabled
                     ? (Config.dockPosition.charAt(0).toUpperCase() + Config.dockPosition.slice(1))
-                    : qsTr("Off")
-                onClicked: root.pushSubpage("dock", qsTr("Dock"), "dock_to_bottom")
+                    : I18n.tr("Off")
+                onClicked: root.pushSubpage("dock", I18n.tr("Dock"), "dock_to_bottom")
             }
 
             SettingNavItem {
                 icon: "rocket_launch"
-                title: qsTr("App Launcher")
-                description: qsTr("Launcher style, position, calculator, and command prefixes")
-                onClicked: root.pushSubpage("launcher", qsTr("App Launcher"), "rocket_launch")
+                title: I18n.tr("App Launcher")
+                description: I18n.tr("Launcher style, position, calculator, and command prefixes")
+                onClicked: root.pushSubpage("launcher", I18n.tr("App Launcher"), "rocket_launch")
             }
 
             SettingNavItem {
                 icon: "space_dashboard"
-                title: qsTr("Windows")
-                description: qsTr("Window spacing, borders, shadows, and tiling layout")
-                onClicked: root.pushSubpage("windows", qsTr("Windows"), "space_dashboard")
+                title: I18n.tr("Windows")
+                description: I18n.tr("Window spacing, borders, shadows, and tiling layout")
+                onClicked: root.pushSubpage("windows", I18n.tr("Windows"), "space_dashboard")
             }
 
             SettingNavItem {
                 icon: "tune"
-                title: qsTr("Advanced")
-                description: qsTr("Wallpaper transitions, corner curvature, and app style")
+                title: I18n.tr("Advanced")
+                description: I18n.tr("Wallpaper transitions, corner curvature, and app style")
                 showDivider: false
-                onClicked: root.pushSubpage("appearance_advanced", qsTr("Advanced"), "tune")
+                onClicked: root.pushSubpage("appearance_advanced", I18n.tr("Advanced"), "tune")
             }
         }
     }
@@ -617,7 +617,7 @@ ColumnLayout {
         spacing: 8
 
         Text {
-            text: qsTr("Glassmorphism & Translucency")
+            text: I18n.tr("Glassmorphism & Translucency")
             font.family: "Google Sans"
             font.pixelSize: 12
             font.weight: Font.DemiBold
@@ -627,8 +627,8 @@ ColumnLayout {
 
         SettingCard {
             SettingSlider {
-                title: qsTr("General Interface Opacity")
-                description: qsTr("Adjust window transparency across the interface")
+                title: I18n.tr("General Interface Opacity")
+                description: I18n.tr("Adjust window transparency across the interface")
                 value: Config.effectiveGeneralOpacity
                 from: 0.3
                 to: 1
@@ -649,8 +649,8 @@ ColumnLayout {
             SettingDivider {}
 
             SettingToggle {
-                title: qsTr("Interface Blur (Glassmorphism)")
-                description: qsTr("Soften backgrounds behind menus and panels")
+                title: I18n.tr("Interface Blur (Glassmorphism)")
+                description: I18n.tr("Soften backgrounds behind menus and panels")
                 checked: (Config.cfg && Config.cfg.blurEnabled !== undefined) ? Config.cfg.blurEnabled : true
                 onToggled: (newState) => {
                     Config.cfg.blurEnabled = newState;
@@ -675,7 +675,7 @@ ColumnLayout {
                 }
 
                 visible: Config.cfg && (Config.cfg.blurEnabled === undefined || Config.cfg.blurEnabled)
-                title: qsTr("Blur Intensity")
+                title: I18n.tr("Blur Intensity")
                 value: currentBlurSize
                 from: minBlur
                 to: maxBlur

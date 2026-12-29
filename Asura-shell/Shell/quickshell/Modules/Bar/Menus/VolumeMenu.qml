@@ -19,9 +19,11 @@ Item {
     property color secondary: Colors.cfg.secondary
     property color warning: Colors.cfg.warning
     property color success: Colors.cfg.success
+    property color errorColor: Colors.cfg.error
 
-    readonly property color errorContainer: Qt.alpha(Colors.cfg.error, 0.22)
-    readonly property color onErrorContainer: Colors.cfg.error
+    readonly property color errorContainer: root.errorColor
+    readonly property color onErrorContainer: Colors.cfg.textBright
+    readonly property color mutedTextColor: root.errorColor
     readonly property int cardRadius: Math.min(18, Config.m3CardRadius)
     readonly property int maxPopoverHeight: 520
     readonly property int maxAppsViewportHeight: 220
@@ -84,7 +86,7 @@ Item {
                 spacing: 8
 
                 Text {
-                    text: qsTr("Audio Control")
+                    text: I18n.tr("Audio Control")
                     font.family: "Google Sans"
                     font.pixelSize: 16
                     font.bold: true
@@ -148,7 +150,7 @@ Item {
                             spacing: 6
 
                             Text {
-                                text: qsTr("Master Output")
+                                text: I18n.tr("Master Output")
                                 font.family: "Google Sans"
                                 font.pixelSize: 12
                                 font.bold: true
@@ -212,11 +214,11 @@ Item {
                             Item { Layout.fillWidth: true }
 
                             Text {
-                                text: AudioService.masterMuted ? qsTr("Muted") : (AudioService.masterVolume + "%")
+                                text: AudioService.masterMuted ? I18n.tr("Muted") : (AudioService.masterVolume + "%")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 font.bold: true
-                                color: AudioService.masterMuted ? root.onErrorContainer : Colors.cfg.primary
+                                color: AudioService.masterMuted ? root.mutedTextColor : Colors.cfg.primary
                             }
                         }
 
@@ -351,7 +353,7 @@ Item {
                             spacing: 6
 
                             Text {
-                                text: qsTr("Input")
+                                text: I18n.tr("Input")
                                 font.family: "Google Sans"
                                 font.pixelSize: 12
                                 font.bold: true
@@ -415,11 +417,11 @@ Item {
                             Item { Layout.fillWidth: true }
 
                             Text {
-                                text: AudioService.micMuted ? qsTr("Muted") : (AudioService.micVolume + "%")
+                                text: AudioService.micMuted ? I18n.tr("Muted") : (AudioService.micVolume + "%")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 font.bold: true
-                                color: AudioService.micMuted ? root.onErrorContainer : Colors.cfg.primary
+                                color: AudioService.micMuted ? root.mutedTextColor : Colors.cfg.primary
                             }
                         }
 
@@ -553,7 +555,7 @@ Item {
                 spacing: 8
 
                 Text {
-                    text: qsTr("Applications")
+                    text: I18n.tr("Applications")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.bold: true
@@ -655,11 +657,11 @@ Item {
                                     }
 
                                     Text {
-                                        text: appCardRoot.currentMute ? qsTr("Muted") : (appCardRoot.currentVol + "%")
+                                        text: appCardRoot.currentMute ? I18n.tr("Muted") : (appCardRoot.currentVol + "%")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         font.bold: true
-                                        color: appCardRoot.currentMute ? root.onErrorContainer : Colors.cfg.primary
+                                        color: appCardRoot.currentMute ? root.mutedTextColor : Colors.cfg.primary
                                     }
                                 }
 

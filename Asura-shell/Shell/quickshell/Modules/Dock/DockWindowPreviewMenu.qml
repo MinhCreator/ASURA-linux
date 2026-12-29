@@ -69,7 +69,7 @@ PanelWindow {
             entries.push({
                 "address": w.address,
                 "cleanAddr": norm,
-                "title": w.title || item.name || qsTr("Window"),
+                "title": w.title || item.name || I18n.tr("Window"),
                 "workspaceId": w.workspaceId || 0,
                 "workspaceName": w.workspaceName || "",
                 "isSpecial": Boolean(w.isSpecial),
@@ -194,7 +194,7 @@ PanelWindow {
                         Text {
                             id: countBadgeLbl
                             anchors.centerIn: parent
-                            text: qsTr("%1 windows").arg(previewWin.windowEntries.length)
+                            text: I18n.tr("%1 windows").arg(previewWin.windowEntries.length)
                             font.family: "Google Sans"
                             font.pixelSize: 10
                             font.bold: true

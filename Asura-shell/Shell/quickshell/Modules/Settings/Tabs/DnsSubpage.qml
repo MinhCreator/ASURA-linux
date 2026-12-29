@@ -13,7 +13,7 @@ ColumnLayout {
     property string customDnsInput: ""
 
     readonly property var dnsPresets: [
-        { "id": "auto", "label": qsTr("Automatic (DHCP)"), "servers": "auto" },
+        { "id": "auto", "label": I18n.tr("Automatic (DHCP)"), "servers": "auto" },
         { "id": "cloudflare", "label": "Cloudflare (1.1.1.1)", "servers": "1.1.1.1 1.0.0.1" },
         { "id": "google", "label": "Google (8.8.8.8)", "servers": "8.8.8.8 8.8.4.4" },
         { "id": "quad9", "label": "Quad9 (9.9.9.9)", "servers": "9.9.9.9 149.112.112.112" },
@@ -72,8 +72,8 @@ ColumnLayout {
 
                 Text {
                     text: WifiService.dnsConnection !== ""
-                        ? qsTr("Active Connection: %1").arg(WifiService.dnsConnection)
-                        : qsTr("No Active Connection")
+                        ? I18n.tr("Active Connection: %1").arg(WifiService.dnsConnection)
+                        : I18n.tr("No Active Connection")
                     font.family: "Google Sans"
                     font.pixelSize: 14
                     font.bold: true
@@ -82,8 +82,8 @@ ColumnLayout {
 
                 Text {
                     text: WifiService.dnsEffective && WifiService.dnsEffective.length > 0
-                        ? qsTr("Current DNS: %1").arg(WifiService.dnsEffective.join(", "))
-                        : qsTr("Using system / DHCP default DNS")
+                        ? I18n.tr("Current DNS: %1").arg(WifiService.dnsEffective.join(", "))
+                        : I18n.tr("Using system / DHCP default DNS")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     color: Colors.cfg.textSecondary
@@ -93,7 +93,7 @@ ColumnLayout {
             }
 
             SettingButton {
-                text: qsTr("Refresh")
+                text: I18n.tr("Refresh")
                 icon: "refresh"
                 variant: "secondary"
                 compact: true
@@ -108,7 +108,7 @@ ColumnLayout {
         spacing: 10
 
         Text {
-            text: qsTr("DNS Provider Presets")
+            text: I18n.tr("DNS Provider Presets")
             font.family: "Google Sans"
             font.pixelSize: 13
             font.bold: true
@@ -181,7 +181,7 @@ ColumnLayout {
 
     SettingCard {
         Text {
-            text: qsTr("Custom DNS Servers")
+            text: I18n.tr("Custom DNS Servers")
             font.family: "Google Sans"
             font.pixelSize: 14
             font.bold: true
@@ -216,7 +216,7 @@ ColumnLayout {
                         anchors.fill: parent
                         verticalAlignment: TextInput.AlignVCenter
                         visible: !customDnsEdit.text
-                        text: qsTr("e.g. 1.1.1.1, 8.8.8.8")
+                        text: I18n.tr("e.g. 1.1.1.1, 8.8.8.8")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         color: Colors.cfg.textSecondary
@@ -225,7 +225,7 @@ ColumnLayout {
             }
 
             SettingButton {
-                text: qsTr("Apply")
+                text: I18n.tr("Apply")
                 icon: "check"
                 variant: "primary"
                 compact: true

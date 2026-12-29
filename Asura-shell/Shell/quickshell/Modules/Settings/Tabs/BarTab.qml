@@ -23,10 +23,10 @@ ColumnLayout {
         id: sec1Header
 
         icon: "space_bar"
-        title: qsTr("Bar Layout & Positioning")
-        description: qsTr("Edge anchor, display mode, thickness, and desktop space")
+        title: I18n.tr("Bar Layout & Positioning")
+        description: I18n.tr("Edge anchor, display mode, thickness, and desktop space")
         collapsible: true
-        hint: qsTr("Position the bar on your display edge, adjust thickness, and configure desktop space reservations")
+        hint: I18n.tr("Position the bar on your display edge, adjust thickness, and configure desktop space reservations")
         targetContent: sec1Content
     }
 
@@ -39,24 +39,24 @@ ColumnLayout {
         SettingCard {
             SettingPills {
                 icon: "desktop_windows"
-                title: qsTr("Screen Edge Position")
-                hint: qsTr("Anchors the bar to top, bottom, left or right edge of your monitor")
+                title: I18n.tr("Screen Edge Position")
+                hint: I18n.tr("Anchors the bar to top, bottom, left or right edge of your monitor")
                 currentValue: Config.barPosition
                 model: [{
                     "id": "top",
-                    "label": qsTr("Top (Default)"),
+                    "label": I18n.tr("Top (Default)"),
                     "icon": "arrow_upward"
                 }, {
                     "id": "bottom",
-                    "label": qsTr("Bottom"),
+                    "label": I18n.tr("Bottom"),
                     "icon": "arrow_downward"
                 }, {
                     "id": "left",
-                    "label": qsTr("Left"),
+                    "label": I18n.tr("Left"),
                     "icon": "arrow_back"
                 }, {
                     "id": "right",
-                    "label": qsTr("Right"),
+                    "label": I18n.tr("Right"),
                     "icon": "arrow_forward"
                 }]
                 onSelected: (val) => {
@@ -70,20 +70,20 @@ ColumnLayout {
 
             SettingPills {
                 icon: "dock"
-                title: qsTr("Bar Display Style")
-                hint: qsTr("Switch between single continuous bar, floating island or individual applet capsules")
+                title: I18n.tr("Bar Display Style")
+                hint: I18n.tr("Switch between single continuous bar, floating island or individual applet capsules")
                 currentValue: Config.cfg ? Config.cfg.barMode : 1
                 model: [{
                     "id": 1,
-                    "label": qsTr("Full Screen"),
+                    "label": I18n.tr("Full Screen"),
                     "icon": "fullscreen"
                 }, {
                     "id": 0,
-                    "label": qsTr("Island"),
+                    "label": I18n.tr("Island"),
                     "icon": "crop_landscape"
                 }, {
                     "id": 2,
-                    "label": qsTr("Capsules"),
+                    "label": I18n.tr("Capsules"),
                     "icon": "view_column"
                 }]
                 onSelected: (val) => {
@@ -96,8 +96,8 @@ ColumnLayout {
             }
 
             SettingSlider {
-                title: qsTr("Bar Thickness")
-                hint: qsTr("Controls overall bar thickness in pixels")
+                title: I18n.tr("Bar Thickness")
+                hint: I18n.tr("Controls overall bar thickness in pixels")
                 from: 24
                 to: 54
                 stepSize: 2
@@ -119,8 +119,8 @@ ColumnLayout {
             }
 
             SettingSlider {
-                title: qsTr("Bar Icon Scale")
-                hint: qsTr("Scales applet glyphs and icons without altering the bar outer dimensions")
+                title: I18n.tr("Bar Icon Scale")
+                hint: I18n.tr("Scales applet glyphs and icons without altering the bar outer dimensions")
                 from: 0.7
                 to: 1.4
                 stepSize: 0.05
@@ -144,8 +144,8 @@ ColumnLayout {
 
             SettingSlider {
                 visible: Config.cfg && Config.cfg.barMode === 0
-                title: qsTr("Island Width Proportion")
-                hint: qsTr("Proportion of screen width occupied by the floating island")
+                title: I18n.tr("Island Width Proportion")
+                hint: I18n.tr("Proportion of screen width occupied by the floating island")
                 from: 0.4
                 to: 1
                 stepSize: 0.01
@@ -171,8 +171,8 @@ ColumnLayout {
 
                 SettingToggle {
                     icon: "desktop_windows"
-                    title: qsTr("Exclusive Mode")
-                    hint: qsTr("When enabled, windows will not cover the bar when maximized or tiled")
+                    title: I18n.tr("Exclusive Mode")
+                    hint: I18n.tr("When enabled, windows will not cover the bar when maximized or tiled")
                     checked: Config.cfg ? Config.cfg.exclusiveMode : false
                     onToggled: (val) => {
                         Config.cfg.exclusiveMode = val;
@@ -187,8 +187,8 @@ ColumnLayout {
 
                 SettingToggle {
                     icon: "visibility_off"
-                    title: qsTr("Auto-Hide Bar")
-                    hint: qsTr("Bar hides until you move your cursor to the anchored screen edge")
+                    title: I18n.tr("Auto-Hide Bar")
+                    hint: I18n.tr("Bar hides until you move your cursor to the anchored screen edge")
                     checked: Config.cfg ? Config.cfg.autoHide : false
                     onToggled: (val) => {
                         Config.cfg.autoHide = val;
@@ -207,10 +207,10 @@ ColumnLayout {
         id: sec4Header
 
         icon: "widgets"
-        title: qsTr("Bar Applets & Capsules")
-        description: qsTr("Capsule arrangement, zone placement, and applet catalog")
+        title: I18n.tr("Bar Applets & Capsules")
+        description: I18n.tr("Capsule arrangement, zone placement, and applet catalog")
         collapsible: true
-        hint: qsTr("Add, configure, and reorder applets across the left, center, and right capsules")
+        hint: I18n.tr("Add, configure, and reorder applets across the left, center, and right capsules")
         targetContent: sec4Content
     }
 
@@ -226,8 +226,8 @@ ColumnLayout {
 
                 SettingToggle {
                     icon: "label"
-                    title: qsTr("Hover Labels & Values")
-                    hint: qsTr("Reveals descriptive names and numeric stats when mouse hovers over bar items")
+                    title: I18n.tr("Hover Labels & Values")
+                    hint: I18n.tr("Reveals descriptive names and numeric stats when mouse hovers over bar items")
                     checked: Config.barWidgetHoverTextEnabled
                     onToggled: (val) => {
                         Config.cfg.barWidgetHoverTextEnabled = val;
@@ -242,8 +242,8 @@ ColumnLayout {
 
                 SettingToggle {
                     icon: "touch_app"
-                    title: qsTr("Open Menus on Hover")
-                    hint: qsTr("Opens Control Panel, Launcher, or applet popups simply by hovering them without clicking")
+                    title: I18n.tr("Open Menus on Hover")
+                    hint: I18n.tr("Opens Control Panel, Launcher, or applet popups simply by hovering them without clicking")
                     checked: Config.barHoverMenusEnabled
                     onToggled: (val) => {
                         Config.cfg.barHoverMenusEnabled = val;
@@ -277,7 +277,7 @@ ColumnLayout {
                         spacing: 3
 
                         Text {
-                            text: qsTr("Bar Applets Management")
+                            text: I18n.tr("Bar Applets Management")
                             font.family: "Google Sans"
                             font.pixelSize: 15
                             font.bold: true
@@ -285,7 +285,7 @@ ColumnLayout {
                         }
 
                         Text {
-                            text: qsTr("Drag to reorder or move between capsules, and use + on any capsule to add applets")
+                            text: I18n.tr("Drag to reorder or move between capsules, and use + on any capsule to add applets")
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             color: Colors.cfg.textSecondary
@@ -294,7 +294,7 @@ ColumnLayout {
                     }
 
                     SettingButton {
-                        text: qsTr("Reset Defaults")
+                        text: I18n.tr("Reset Defaults")
                         icon: "restart_alt"
                         variant: "ghost"
                         compact: true
@@ -324,7 +324,7 @@ ColumnLayout {
                             spacing: 10
 
                             Text {
-                                text: qsTr("Select Applet to Add")
+                                text: I18n.tr("Select Applet to Add")
                                 font.family: "Google Sans"
                                 font.pixelSize: 13
                                 font.bold: true
@@ -336,7 +336,7 @@ ColumnLayout {
                             }
 
                             Text {
-                                text: qsTr("Target Zone:")
+                                text: I18n.tr("Target Zone:")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 font.bold: true
@@ -348,15 +348,15 @@ ColumnLayout {
                                 currentValue: root.selectedAddZone
                                 model: [{
                                     "id": "left",
-                                    "label": qsTr("Left"),
+                                    "label": I18n.tr("Left"),
                                     "icon": "\uf7e5"
                                 }, {
                                     "id": "center",
-                                    "label": qsTr("Center"),
+                                    "label": I18n.tr("Center"),
                                     "icon": "\ue00f"
                                 }, {
                                     "id": "right",
-                                    "label": qsTr("Right"),
+                                    "label": I18n.tr("Right"),
                                     "icon": "\uf7e4"
                                 }]
                                 onSelected: (val) => {
@@ -406,7 +406,7 @@ ColumnLayout {
                                 }
 
                                 Text {
-                                    text: qsTr("Status Capsule Applets")
+                                    text: I18n.tr("Status Capsule Applets")
                                     font.family: "Google Sans"
                                     font.pixelSize: 12
                                     font.bold: true
@@ -414,7 +414,7 @@ ColumnLayout {
                                 }
 
                                 Text {
-                                    text: qsTr("(Groupable into pill capsules)")
+                                    text: I18n.tr("(Groupable into pill capsules)")
                                     font.family: "Google Sans"
                                     font.pixelSize: 11
                                     color: Colors.cfg.textSecondary
@@ -471,7 +471,7 @@ ColumnLayout {
                                                 }
 
                                                 Text {
-                                                    text: qsTr("Add applet")
+                                                    text: I18n.tr("Add applet")
                                                     font.family: "Google Sans"
                                                     font.pixelSize: 10
                                                     color: addStatusH.hovered ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.78) : Colors.cfg.textSecondary
@@ -512,7 +512,7 @@ ColumnLayout {
                                 }
 
                                 Text {
-                                    text: qsTr("General Icons")
+                                    text: I18n.tr("General Icons")
                                     font.family: "Google Sans"
                                     font.pixelSize: 12
                                     font.bold: true
@@ -520,7 +520,7 @@ ColumnLayout {
                                 }
 
                                 Text {
-                                    text: qsTr("(Standard bar controls)")
+                                    text: I18n.tr("(Standard bar controls)")
                                     font.family: "Google Sans"
                                     font.pixelSize: 11
                                     color: Colors.cfg.textSecondary
@@ -577,7 +577,7 @@ ColumnLayout {
                                                 }
 
                                                 Text {
-                                                    text: qsTr("Add applet")
+                                                    text: I18n.tr("Add applet")
                                                     font.family: "Google Sans"
                                                     font.pixelSize: 10
                                                     color: addGenH.hovered ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.78) : Colors.cfg.textSecondary
@@ -616,7 +616,7 @@ ColumnLayout {
 
                         settingsRoot: tabRoot.settingsRoot
                         zoneName: "left"
-                        zoneTitle: qsTr("Left Capsule")
+                        zoneTitle: I18n.tr("Left Capsule")
                         zoneIcon: "\uf7e5"
                         appletsList: BarAppletService.leftApplets
                         Layout.fillWidth: true
@@ -629,7 +629,7 @@ ColumnLayout {
 
                         settingsRoot: tabRoot.settingsRoot
                         zoneName: "center"
-                        zoneTitle: qsTr("Center Capsule")
+                        zoneTitle: I18n.tr("Center Capsule")
                         zoneIcon: "\ue00f"
                         appletsList: BarAppletService.centerApplets
                         Layout.fillWidth: true
@@ -642,7 +642,7 @@ ColumnLayout {
 
                         settingsRoot: tabRoot.settingsRoot
                         zoneName: "right"
-                        zoneTitle: qsTr("Right Capsule")
+                        zoneTitle: I18n.tr("Right Capsule")
                         zoneIcon: "\uf7e4"
                         appletsList: BarAppletService.rightApplets
                         Layout.fillWidth: true
@@ -663,10 +663,10 @@ ColumnLayout {
         id: sec2Header
 
         icon: "rounded_corner"
-        title: qsTr("Geometry & Spacing")
-        description: qsTr("Corner curvature, outer margins, paddings, and applet gaps")
+        title: I18n.tr("Geometry & Spacing")
+        description: I18n.tr("Corner curvature, outer margins, paddings, and applet gaps")
         collapsible: true
-        hint: qsTr("Configure capsule corner rounding, screen edge gaps, and applet spacing")
+        hint: I18n.tr("Configure capsule corner rounding, screen edge gaps, and applet spacing")
         targetContent: sec2Content
     }
 
@@ -678,7 +678,7 @@ ColumnLayout {
 
         SettingCard {
             SettingToggle {
-                title: qsTr("Sync Bar Curvature with General Setting")
+                title: I18n.tr("Sync Bar Curvature with General Setting")
                 checked: (Config.cfg && Config.cfg.barFollowsGeneralRadius !== undefined) ? Config.cfg.barFollowsGeneralRadius : true
                 onToggled: (val) => {
                     Config.cfg.barFollowsGeneralRadius = val;
@@ -695,7 +695,7 @@ ColumnLayout {
                 }
 
                 SettingSlider {
-                    title: qsTr("Bar Outer Corner Radius")
+                    title: I18n.tr("Bar Outer Corner Radius")
                     from: 0
                     to: 24
                     stepSize: 1
@@ -716,16 +716,16 @@ ColumnLayout {
                 SettingPills {
                     currentValue: (Config.cfg && Config.cfg.barCapsuleRadius !== undefined) ? Config.cfg.barCapsuleRadius : 24
                     model: [{
-                        "label": qsTr("Square"),
+                        "label": I18n.tr("Square"),
                         "val": 0
                     }, {
-                        "label": qsTr("Subtle"),
+                        "label": I18n.tr("Subtle"),
                         "val": 6
                     }, {
-                        "label": qsTr("Standard"),
+                        "label": I18n.tr("Standard"),
                         "val": 15
                     }, {
-                        "label": qsTr("Pill"),
+                        "label": I18n.tr("Pill"),
                         "val": 24
                     }]
                     onSelected: (val) => {
@@ -740,7 +740,7 @@ ColumnLayout {
             }
 
             SettingToggle {
-                title: qsTr("Sync Applet Capsules with Bar Curvature")
+                title: I18n.tr("Sync Applet Capsules with Bar Curvature")
                 checked: (Config.cfg && Config.cfg.barWidgetCapsuleFollowsBarRadius !== undefined) ? Config.cfg.barWidgetCapsuleFollowsBarRadius : true
                 onToggled: (val) => {
                     Config.cfg.barWidgetCapsuleFollowsBarRadius = val;
@@ -757,7 +757,7 @@ ColumnLayout {
                 }
 
                 SettingSlider {
-                    title: qsTr("Applet Capsule Corner Radius")
+                    title: I18n.tr("Applet Capsule Corner Radius")
                     from: 0
                     to: 24
                     stepSize: 1
@@ -778,16 +778,16 @@ ColumnLayout {
                 SettingPills {
                     currentValue: (Config.cfg && Config.cfg.barWidgetCapsuleRadius !== undefined) ? Config.cfg.barWidgetCapsuleRadius : 24
                     model: [{
-                        "label": qsTr("Square"),
+                        "label": I18n.tr("Square"),
                         "val": 0
                     }, {
-                        "label": qsTr("Subtle"),
+                        "label": I18n.tr("Subtle"),
                         "val": 6
                     }, {
-                        "label": qsTr("Standard"),
+                        "label": I18n.tr("Standard"),
                         "val": 15
                     }, {
-                        "label": qsTr("Pill"),
+                        "label": I18n.tr("Pill"),
                         "val": 24
                     }]
                     onSelected: (val) => {
@@ -802,7 +802,7 @@ ColumnLayout {
 
         SettingCard {
             SettingSlider {
-                title: qsTr("Bar Edge Spacing")
+                title: I18n.tr("Bar Edge Spacing")
                 from: 0
                 to: 32
                 stepSize: 1
@@ -823,19 +823,19 @@ ColumnLayout {
             SettingPills {
                 currentValue: Config.effectiveBarEdgeSpacing
                 model: [{
-                    "label": qsTr("Flush"),
+                    "label": I18n.tr("Flush"),
                     "val": 0
                 }, {
-                    "label": qsTr("Compact"),
+                    "label": I18n.tr("Compact"),
                     "val": 6
                 }, {
-                    "label": qsTr("Standard"),
+                    "label": I18n.tr("Standard"),
                     "val": 10
                 }, {
-                    "label": qsTr("Spacious"),
+                    "label": I18n.tr("Spacious"),
                     "val": 16
                 }, {
-                    "label": qsTr("Wide"),
+                    "label": I18n.tr("Wide"),
                     "val": 24
                 }]
                 onSelected: (val) => {
@@ -848,7 +848,7 @@ ColumnLayout {
             }
 
             SettingSlider {
-                title: qsTr("Capsule Corner Padding")
+                title: I18n.tr("Capsule Corner Padding")
                 from: 0
                 to: 20
                 stepSize: 1
@@ -869,19 +869,19 @@ ColumnLayout {
             SettingPills {
                 currentValue: Config.effectiveBarCapsulePadding
                 model: [{
-                    "label": qsTr("Flush"),
+                    "label": I18n.tr("Flush"),
                     "val": 0
                 }, {
-                    "label": qsTr("Snug"),
+                    "label": I18n.tr("Snug"),
                     "val": 4
                 }, {
-                    "label": qsTr("Standard"),
+                    "label": I18n.tr("Standard"),
                     "val": 6
                 }, {
-                    "label": qsTr("Relaxed"),
+                    "label": I18n.tr("Relaxed"),
                     "val": 10
                 }, {
-                    "label": qsTr("Padded"),
+                    "label": I18n.tr("Padded"),
                     "val": 14
                 }]
                 onSelected: (val) => {
@@ -894,7 +894,7 @@ ColumnLayout {
             }
 
             SettingSlider {
-                title: qsTr("Bar Applet Spacing")
+                title: I18n.tr("Bar Applet Spacing")
                 from: 0
                 to: 24
                 stepSize: 1
@@ -915,22 +915,22 @@ ColumnLayout {
             SettingPills {
                 currentValue: Config.effectiveBarWidgetSpacing
                 model: [{
-                    "label": qsTr("Flush"),
+                    "label": I18n.tr("Flush"),
                     "val": 0
                 }, {
-                    "label": qsTr("Compact"),
+                    "label": I18n.tr("Compact"),
                     "val": 2
                 }, {
-                    "label": qsTr("Standard"),
+                    "label": I18n.tr("Standard"),
                     "val": 4
                 }, {
-                    "label": qsTr("Comfortable"),
+                    "label": I18n.tr("Comfortable"),
                     "val": 8
                 }, {
-                    "label": qsTr("Spacious"),
+                    "label": I18n.tr("Spacious"),
                     "val": 12
                 }, {
-                    "label": qsTr("Wide"),
+                    "label": I18n.tr("Wide"),
                     "val": 16
                 }]
                 onSelected: (val) => {
@@ -943,7 +943,7 @@ ColumnLayout {
             }
 
             SettingSlider {
-                title: qsTr("Capsule Applet Spacing")
+                title: I18n.tr("Capsule Applet Spacing")
                 from: 0
                 to: 16
                 stepSize: 1
@@ -964,19 +964,19 @@ ColumnLayout {
             SettingPills {
                 currentValue: Config.effectiveBarCapsuleWidgetSpacing
                 model: [{
-                    "label": qsTr("Flush"),
+                    "label": I18n.tr("Flush"),
                     "val": 0
                 }, {
-                    "label": qsTr("Tight"),
+                    "label": I18n.tr("Tight"),
                     "val": 2
                 }, {
-                    "label": qsTr("Standard"),
+                    "label": I18n.tr("Standard"),
                     "val": 4
                 }, {
-                    "label": qsTr("Relaxed"),
+                    "label": I18n.tr("Relaxed"),
                     "val": 6
                 }, {
-                    "label": qsTr("Spacious"),
+                    "label": I18n.tr("Spacious"),
                     "val": 8
                 }]
                 onSelected: (val) => {
@@ -994,10 +994,10 @@ ColumnLayout {
         id: sec3Header
 
         icon: "opacity"
-        title: qsTr("Appearance & Visual Effects")
-        description: qsTr("Translucency and organic edge fillets")
+        title: I18n.tr("Appearance & Visual Effects")
+        description: I18n.tr("Translucency and organic edge fillets")
         collapsible: true
-        hint: qsTr("Tune translucency, blur effects, and organic corner fillets")
+        hint: I18n.tr("Tune translucency, blur effects, and organic corner fillets")
         targetContent: sec3Content
     }
 
@@ -1009,7 +1009,7 @@ ColumnLayout {
 
         SettingCard {
             SettingToggle {
-                title: qsTr("Sync Bar with General Opacity")
+                title: I18n.tr("Sync Bar with General Opacity")
                 checked: (Config.cfg && Config.cfg.barFollowsGeneralOpacity !== undefined) ? Config.cfg.barFollowsGeneralOpacity : true
                 onToggled: (val) => {
                     Config.cfg.barFollowsGeneralOpacity = val;
@@ -1026,7 +1026,7 @@ ColumnLayout {
                 }
 
                 SettingSlider {
-                    title: qsTr("Bar Background Opacity")
+                    title: I18n.tr("Bar Background Opacity")
                     from: 0.1
                     to: 1
                     stepSize: 0.01
@@ -1050,7 +1050,7 @@ ColumnLayout {
 
         SettingCard {
             SettingToggle {
-                title: qsTr("Bar Edge Melt (Organic Fillet)")
+                title: I18n.tr("Bar Edge Melt (Organic Fillet)")
                 checked: (Config.cfg && Config.cfg.barMeltEnabled !== undefined) ? Config.cfg.barMeltEnabled : true
                 onToggled: (val) => {
                     Config.cfg.barMeltEnabled = val;
@@ -1067,7 +1067,7 @@ ColumnLayout {
                 }
 
                 SettingSlider {
-                    title: qsTr("Melt Fillet Radius")
+                    title: I18n.tr("Melt Fillet Radius")
                     from: 8
                     to: 48
                     stepSize: 1
@@ -1089,14 +1089,14 @@ ColumnLayout {
                 }
 
                 SettingPills {
-                    title: qsTr("Melt Curve Profile")
+                    title: I18n.tr("Melt Curve Profile")
                     currentValue: Config.effectiveBarMeltStyle
                     model: [{
                         "id": "organic",
-                        "label": qsTr("Organic (Liquid SDF)")
+                        "label": I18n.tr("Organic (Liquid SDF)")
                     }, {
                         "id": "circular",
-                        "label": qsTr("Circular (True Arc)")
+                        "label": I18n.tr("Circular (True Arc)")
                     }]
                     onSelected: (val) => {
                         Config.cfg.barMeltStyle = val;
@@ -1108,8 +1108,8 @@ ColumnLayout {
                 }
 
                 SettingToggle {
-                    title: qsTr("Organic Silhouette Outline")
-                    description: qsTr("Draws a subtle 1px rim tracing the continuous bar, concave fillets, and open menus")
+                    title: I18n.tr("Organic Silhouette Outline")
+                    description: I18n.tr("Draws a subtle 1px rim tracing the continuous bar, concave fillets, and open menus")
                     checked: Config.effectiveBarOrganicOutlineEnabled
                     onToggled: (val) => {
                         Config.cfg.barOrganicOutlineEnabled = val;
@@ -1123,8 +1123,8 @@ ColumnLayout {
             }
 
             SettingToggle {
-                title: qsTr("Liquid Spring Physics (Deform Inertia)")
-                description: qsTr("Adds subtle velocity-driven squash & stretch as menus open and glide along the bar")
+                title: I18n.tr("Liquid Spring Physics (Deform Inertia)")
+                description: I18n.tr("Adds subtle velocity-driven squash & stretch as menus open and glide along the bar")
                 checked: Config.effectiveBarLiquidPhysicsEnabled
                 onToggled: (val) => {
                     Config.cfg.barLiquidPhysicsEnabled = val;
@@ -1141,7 +1141,7 @@ ColumnLayout {
                 }
 
                 SettingSlider {
-                    title: qsTr("Liquid Deform Intensity")
+                    title: I18n.tr("Liquid Deform Intensity")
                     from: 0
                     to: 15
                     stepSize: 1
@@ -1165,8 +1165,8 @@ ColumnLayout {
             }
 
             SettingToggle {
-                title: qsTr("Reduce Motion")
-                description: qsTr("Disables spring physics and collapses bar/menu transitions to instant cuts")
+                title: I18n.tr("Reduce Motion")
+                description: I18n.tr("Disables spring physics and collapses bar/menu transitions to instant cuts")
                 checked: Config.effectiveReduceMotion
                 onToggled: (val) => {
                     Config.cfg.reduceMotion = val;
@@ -1183,7 +1183,7 @@ ColumnLayout {
                 }
 
                 SettingSlider {
-                    title: qsTr("Animation Speed")
+                    title: I18n.tr("Animation Speed")
                     from: 0.5
                     to: 1.8
                     stepSize: 0.05
@@ -1212,10 +1212,10 @@ ColumnLayout {
         id: visualizerHeader
 
         icon: "graphic_eq"
-        title: qsTr("Bar Audio Visualizer (in test)")
-        description: qsTr("Paints real-time audio spectrum across the bar background when music plays")
+        title: I18n.tr("Bar Audio Visualizer (in test)")
+        description: I18n.tr("Paints real-time audio spectrum across the bar background when music plays")
         collapsible: true
-        hint: qsTr("Configure Cava audio visualizer styles, height, opacity, and band density")
+        hint: I18n.tr("Configure Cava audio visualizer styles, height, opacity, and band density")
         targetContent: visualizerContent
     }
 
@@ -1228,8 +1228,8 @@ ColumnLayout {
         SettingCard {
             SettingToggle {
                 icon: "graphic_eq"
-                title: qsTr("Bar Audio Visualizer (in test)")
-                description: qsTr("Paints real-time audio spectrum across the bar background when music plays")
+                title: I18n.tr("Bar Audio Visualizer (in test)")
+                description: I18n.tr("Paints real-time audio spectrum across the bar background when music plays")
                 checked: Config.cfg ? Config.cfg.barVisualizerEnabled : false
                 onToggled: (val) => {
                     Config.cfg.barVisualizerEnabled = val;
@@ -1246,14 +1246,14 @@ ColumnLayout {
                 }
 
                 SettingPills {
-                    title: qsTr("Visualizer Style")
+                    title: I18n.tr("Visualizer Style")
                     currentValue: Config.cfg ? Config.cfg.barVisualizerType : "bars"
                     model: [{
                         "id": "bars",
-                        "label": qsTr("Bars (Dynamic bands)")
+                        "label": I18n.tr("Bars (Dynamic bands)")
                     }, {
                         "id": "wave",
-                        "label": qsTr("Wave (Spline wave)")
+                        "label": I18n.tr("Wave (Spline wave)")
                     }]
                     onSelected: (val) => {
                         Config.cfg.barVisualizerType = val;
@@ -1262,20 +1262,20 @@ ColumnLayout {
                 }
 
                 SettingPills {
-                    title: qsTr("Spectrum Origin & Alignment")
+                    title: I18n.tr("Spectrum Origin & Alignment")
                     currentValue: Config.cfg ? Config.cfg.barVisualizerBarsOrigin : "bottom"
                     model: [{
                         "id": "bottom",
-                        "label": qsTr("Bottom")
+                        "label": I18n.tr("Bottom")
                     }, {
                         "id": "center",
-                        "label": qsTr("Center")
+                        "label": I18n.tr("Center")
                     }, {
                         "id": "mirror",
-                        "label": qsTr("Mirrored")
+                        "label": I18n.tr("Mirrored")
                     }, {
                         "id": "top",
-                        "label": qsTr("Top")
+                        "label": I18n.tr("Top")
                     }]
                     onSelected: (val) => {
                         Config.cfg.barVisualizerBarsOrigin = val;
@@ -1284,7 +1284,7 @@ ColumnLayout {
                 }
 
                 SettingSlider {
-                    title: qsTr("Visualizer Height")
+                    title: I18n.tr("Visualizer Height")
                     from: 0.1
                     to: 1
                     stepSize: 0.05
@@ -1301,7 +1301,7 @@ ColumnLayout {
                 }
 
                 SettingSlider {
-                    title: qsTr("Visualizer Opacity")
+                    title: I18n.tr("Visualizer Opacity")
                     from: 0.05
                     to: 1
                     stepSize: 0.05
@@ -1318,7 +1318,7 @@ ColumnLayout {
                 }
 
                 SettingSlider {
-                    title: qsTr("Band Density / Step")
+                    title: I18n.tr("Band Density / Step")
                     from: 4
                     to: 28
                     stepSize: 1

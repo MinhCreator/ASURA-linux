@@ -28,10 +28,10 @@ ColumnLayout {
     SettingCard {
         SettingToggle {
             icon: BluetoothService.bluetoothEnabled ? "bluetooth" : "bluetooth_disabled"
-            title: qsTr("Bluetooth")
+            title: I18n.tr("Bluetooth")
             description: BluetoothService.hasConnectedDevice
-                ? qsTr("%1 device(s) connected").arg(BluetoothService.connectedDevices.length)
-                : (BluetoothService.bluetoothEnabled ? qsTr("Discoverable and ready for connections") : qsTr("Bluetooth adapter is turned off"))
+                ? I18n.tr("%1 device(s) connected").arg(BluetoothService.connectedDevices.length)
+                : (BluetoothService.bluetoothEnabled ? I18n.tr("Discoverable and ready for connections") : I18n.tr("Bluetooth adapter is turned off"))
             checked: BluetoothService.bluetoothEnabled
             onToggled: BluetoothService.togglePower()
         }
@@ -98,7 +98,7 @@ ColumnLayout {
                                 Layout.fillWidth: true
                                 readonly property int btPct: BluetoothService.getDeviceBatteryPercent(connItem.modelData)
                                 text: [
-                                    qsTr("Connected"),
+                                    I18n.tr("Connected"),
                                     btPct >= 0 ? (btPct + "%") : "",
                                     connItem.modelData.address || ""
                                 ].filter(function(x) { return x && x !== ""; }).join(" • ")
@@ -115,7 +115,7 @@ ColumnLayout {
                             spacing: 8
 
                             SettingButton {
-                                text: qsTr("Disconnect")
+                                text: I18n.tr("Disconnect")
                                 icon: "link_off"
                                 variant: "secondary"
                                 compact: true
@@ -127,7 +127,7 @@ ColumnLayout {
                             }
 
                             SettingButton {
-                                text: qsTr("Forget")
+                                text: I18n.tr("Forget")
                                 icon: "delete"
                                 variant: "danger"
                                 compact: true
@@ -159,7 +159,7 @@ ColumnLayout {
                             Text {
                                 Layout.fillWidth: true
                                 Layout.minimumWidth: 0
-                                text: qsTr("Forget device?")
+                                text: I18n.tr("Forget device?")
                                 font.family: "Google Sans"
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
@@ -168,14 +168,14 @@ ColumnLayout {
                             }
 
                             SettingButton {
-                                text: qsTr("Cancel")
+                                text: I18n.tr("Cancel")
                                 variant: "secondary"
                                 compact: true
                                 onClicked: subRoot.confirmForgetAddress = ""
                             }
 
                             SettingButton {
-                                text: qsTr("Confirm")
+                                text: I18n.tr("Confirm")
                                 variant: "danger"
                                 compact: true
                                 onClicked: {
@@ -195,7 +195,7 @@ ColumnLayout {
         visible: BluetoothService.bluetoothEnabled && BluetoothService.pairedDevices.length > 0
 
         Text {
-            text: qsTr("Paired Devices")
+            text: I18n.tr("Paired Devices")
             font.family: "Google Sans"
             font.pixelSize: 14
             font.bold: true
@@ -268,7 +268,7 @@ ColumnLayout {
                                 Text {
                                     Layout.fillWidth: true
                                     text: [
-                                        qsTr("Paired"),
+                                        I18n.tr("Paired"),
                                         pairedRow.modelData.address || ""
                                     ].filter(function(x) { return x && x !== ""; }).join(" • ")
                                     font.family: "Google Sans"
@@ -281,7 +281,7 @@ ColumnLayout {
 
                             SettingButton {
                                 Layout.alignment: Qt.AlignVCenter
-                                text: BluetoothService.connectingAddress === pairedRow.modelData.address ? qsTr("Connecting...") : qsTr("Connect")
+                                text: BluetoothService.connectingAddress === pairedRow.modelData.address ? I18n.tr("Connecting...") : I18n.tr("Connect")
                                 variant: "primary"
                                 compact: true
                                 disabled: BluetoothService.connectingAddress === pairedRow.modelData.address
@@ -293,7 +293,7 @@ ColumnLayout {
 
                             SettingButton {
                                 Layout.alignment: Qt.AlignVCenter
-                                text: qsTr("Forget")
+                                text: I18n.tr("Forget")
                                 icon: "delete"
                                 variant: "danger"
                                 compact: true
@@ -310,7 +310,7 @@ ColumnLayout {
                             Text {
                                 Layout.fillWidth: true
                                 Layout.minimumWidth: 0
-                                text: qsTr("Forget device?")
+                                text: I18n.tr("Forget device?")
                                 font.family: "Google Sans"
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
@@ -319,14 +319,14 @@ ColumnLayout {
                             }
 
                             SettingButton {
-                                text: qsTr("Cancel")
+                                text: I18n.tr("Cancel")
                                 variant: "secondary"
                                 compact: true
                                 onClicked: subRoot.confirmForgetAddress = ""
                             }
 
                             SettingButton {
-                                text: qsTr("Confirm")
+                                text: I18n.tr("Confirm")
                                 variant: "danger"
                                 compact: true
                                 onClicked: {
@@ -350,7 +350,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Available Devices")
+                text: I18n.tr("Available Devices")
                 font.family: "Google Sans"
                 font.pixelSize: 14
                 font.bold: true
@@ -368,7 +368,7 @@ ColumnLayout {
             }
 
             SettingButton {
-                text: BluetoothService.isScanning ? qsTr("Stop Scan") : qsTr("Scan")
+                text: BluetoothService.isScanning ? I18n.tr("Stop Scan") : I18n.tr("Scan")
                 icon: BluetoothService.isScanning ? "stop" : "bluetooth_searching"
                 variant: BluetoothService.isScanning ? "primary" : "secondary"
                 compact: true
@@ -445,7 +445,7 @@ ColumnLayout {
 
                             SettingButton {
                                 Layout.alignment: Qt.AlignVCenter
-                                text: BluetoothService.connectingAddress === availRow.modelData.address ? qsTr("Pairing...") : qsTr("Pair")
+                                text: BluetoothService.connectingAddress === availRow.modelData.address ? I18n.tr("Pairing...") : I18n.tr("Pair")
                                 variant: "primary"
                                 compact: true
                                 disabled: BluetoothService.connectingAddress === availRow.modelData.address
@@ -460,7 +460,7 @@ ColumnLayout {
                 visible: BluetoothService.availableDevices.length === 0
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
-                text: BluetoothService.isScanning ? qsTr("Scanning for nearby Bluetooth devices...") : qsTr("Click Scan to discover new devices.")
+                text: BluetoothService.isScanning ? I18n.tr("Scanning for nearby Bluetooth devices...") : I18n.tr("Click Scan to discover new devices.")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 color: Colors.cfg.textSecondary

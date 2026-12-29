@@ -218,7 +218,7 @@ Item {
                     Layout.fillWidth: true
 
                     Text {
-                        text: root.targetItem ? (root.isCustom ? qsTr("Configure Custom Shortcut") : qsTr("Edit Shortcut: %1").arg(root.targetItem.label)) : qsTr("Key Recorder")
+                        text: root.targetItem ? (root.isCustom ? I18n.tr("Configure Custom Shortcut") : I18n.tr("Edit Shortcut: %1").arg(root.targetItem.label)) : I18n.tr("Key Recorder")
                         font.pixelSize: 15
                         font.bold: true
                         font.family: "Google Sans"
@@ -226,7 +226,7 @@ Item {
                     }
 
                     Text {
-                        text: qsTr("Press any key combination on your keyboard to record")
+                        text: I18n.tr("Press any key combination on your keyboard to record")
                         font.pixelSize: 11
                         font.family: "Google Sans"
                         color: Qt.alpha(Colors.cfg.textSecondary, 0.8)
@@ -270,7 +270,7 @@ Item {
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
-                        text: root.isRecording ? qsTr("Listening for keystrokes...") : qsTr("Recorded Combination:")
+                        text: root.isRecording ? I18n.tr("Listening for keystrokes...") : I18n.tr("Recorded Combination:")
                         font.pixelSize: 11
                         font.family: "Google Sans"
                         color: root.isRecording ? Colors.cfg.primary : Qt.alpha(Colors.cfg.textSecondary, 0.7)
@@ -306,7 +306,7 @@ Item {
 
                     Text {
                         Layout.fillWidth: true
-                        text: qsTr("Warning: This chord is already in use by another shortcut.")
+                        text: I18n.tr("Warning: This chord is already in use by another shortcut.")
                         font.pixelSize: 11
                         font.family: "Google Sans"
                         color: Colors.cfg.warning
@@ -320,7 +320,7 @@ Item {
                 spacing: 10
 
                 Text {
-                    text: qsTr("Shortcut Name")
+                    text: I18n.tr("Shortcut Name")
                     font.pixelSize: 11
                     font.family: "Google Sans"
                     color: Colors.cfg.textBright
@@ -330,7 +330,7 @@ Item {
                     id: labelInput
                     Layout.fillWidth: true
                     text: root.customLabel
-                    placeholderText: qsTr("e.g. Open Terminal, Screenshot Area...")
+                    placeholderText: I18n.tr("e.g. Open Terminal, Screenshot Area...")
                     font.pixelSize: 12
                     font.family: "Google Sans"
                     color: Colors.cfg.textBright
@@ -344,7 +344,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Action Type")
+                    text: I18n.tr("Action Type")
                     font.pixelSize: 11
                     font.family: "Google Sans"
                     color: Colors.cfg.textBright
@@ -356,10 +356,10 @@ Item {
 
                     Repeater {
                         model: [
-                            { id: "exec", label: qsTr("Command") },
-                            { id: "close", label: qsTr("Close Window") },
-                            { id: "float", label: qsTr("Float") },
-                            { id: "fullscreen", label: qsTr("Fullscreen") }
+                            { id: "exec", label: I18n.tr("Command") },
+                            { id: "close", label: I18n.tr("Close Window") },
+                            { id: "float", label: I18n.tr("Float") },
+                            { id: "fullscreen", label: I18n.tr("Fullscreen") }
                         ]
 
                         Rectangle {
@@ -394,7 +394,7 @@ Item {
                     spacing: 4
 
                     Text {
-                        text: qsTr("Command / Application Executable")
+                        text: I18n.tr("Command / Application Executable")
                         font.pixelSize: 11
                         font.family: "Google Sans"
                         color: Colors.cfg.textBright
@@ -404,7 +404,7 @@ Item {
                         id: valueInput
                         Layout.fillWidth: true
                         text: root.customValue
-                        placeholderText: qsTr("e.g. kitty, alacritty, rofi -show drun, firefox")
+                        placeholderText: I18n.tr("e.g. kitty, alacritty, rofi -show drun, firefox")
                         font.pixelSize: 12
                         font.family: "Google Sans"
                         color: Colors.cfg.textBright
@@ -425,7 +425,7 @@ Item {
 
                 SettingButton {
                     visible: !root.isCustom && root.targetItem && root.targetItem.var !== null
-                    text: qsTr("Reset Default")
+                    text: I18n.tr("Reset Default")
                     variant: "secondary"
                     compact: true
                     onClicked: {
@@ -439,14 +439,14 @@ Item {
                 Item { Layout.fillWidth: true }
 
                 SettingButton {
-                    text: qsTr("Cancel")
+                    text: I18n.tr("Cancel")
                     variant: "ghost"
                     compact: true
                     onClicked: root.dismiss()
                 }
 
                 SettingButton {
-                    text: qsTr("Apply Shortcut")
+                    text: I18n.tr("Apply Shortcut")
                     variant: "primary"
                     compact: true
                     enabled: root.recordedChord !== "" && (!root.isCustom || root.customLabel !== "")

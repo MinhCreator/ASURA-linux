@@ -155,7 +155,7 @@ Item {
     }
 
     ToolTip.visible: root.isVertical && root.expanded
-    ToolTip.text: root.percent + "%" + (root.isCharging ? " (" + qsTr("Charging") + ")" : (root.pluggedIn ? " (" + qsTr("Plugged in") + ")" : ""))
+    ToolTip.text: root.percent + "%" + (root.isCharging ? " (" + I18n.tr("Charging") + ")" : (root.pluggedIn ? " (" + I18n.tr("Plugged in") + ")" : ""))
     ToolTip.delay: 300
 
     Behavior on implicitWidth {

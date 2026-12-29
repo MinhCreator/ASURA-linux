@@ -37,10 +37,10 @@ ColumnLayout {
     SettingCard {
         SettingToggle {
             icon: WifiService.wifiEnabled ? "wifi" : "wifi_off"
-            title: qsTr("Wi-Fi")
+            title: I18n.tr("Wi-Fi")
             description: WifiService.connected
-                ? qsTr("Connected to %1 (%2)").arg(WifiService.activeSsid).arg(WifiService.activeIp || WifiService.activeBand)
-                : (WifiService.wifiEnabled ? qsTr("Searching for wireless networks") : qsTr("Wireless radio is turned off"))
+                ? I18n.tr("Connected to %1 (%2)").arg(WifiService.activeSsid).arg(WifiService.activeIp || WifiService.activeBand)
+                : (WifiService.wifiEnabled ? I18n.tr("Searching for wireless networks") : I18n.tr("Wireless radio is turned off"))
             checked: WifiService.wifiEnabled
             onToggled: (newState) => {
                 WifiService.toggleWifi(newState);
@@ -101,7 +101,7 @@ ColumnLayout {
                             WifiService.activeSignal + "%",
                             WifiService.activeBand,
                             WifiService.activeIp,
-                            WifiService.activeSecurity || qsTr("Open")
+                            WifiService.activeSecurity || I18n.tr("Open")
                         ].filter(function(x) { return x && x !== ""; }).join(" • ")
                         font.family: "Google Sans"
                         font.pixelSize: 11
@@ -116,7 +116,7 @@ ColumnLayout {
                     spacing: 8
 
                     SettingButton {
-                        text: qsTr("Disconnect")
+                        text: I18n.tr("Disconnect")
                         icon: "link_off"
                         variant: "secondary"
                         compact: true
@@ -127,7 +127,7 @@ ColumnLayout {
                     }
 
                     SettingButton {
-                        text: qsTr("Forget")
+                        text: I18n.tr("Forget")
                         icon: "delete"
                         variant: "danger"
                         compact: true
@@ -159,7 +159,7 @@ ColumnLayout {
                     Text {
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
-                        text: qsTr("Forget network?")
+                        text: I18n.tr("Forget network?")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         font.weight: Font.Medium
@@ -168,14 +168,14 @@ ColumnLayout {
                     }
 
                     SettingButton {
-                        text: qsTr("Cancel")
+                        text: I18n.tr("Cancel")
                         variant: "secondary"
                         compact: true
                         onClicked: subRoot.confirmForgetSsid = ""
                     }
 
                     SettingButton {
-                        text: qsTr("Confirm")
+                        text: I18n.tr("Confirm")
                         variant: "danger"
                         compact: true
                         onClicked: {
@@ -195,7 +195,7 @@ ColumnLayout {
             Layout.fillWidth: true
 
             Text {
-                text: qsTr("Available Networks")
+                text: I18n.tr("Available Networks")
                 font.family: "Google Sans"
                 font.pixelSize: 14
                 font.bold: true
@@ -213,7 +213,7 @@ ColumnLayout {
             }
 
             SettingButton {
-                text: WifiService.isScanning ? qsTr("Scanning...") : qsTr("Rescan")
+                text: WifiService.isScanning ? I18n.tr("Scanning...") : I18n.tr("Rescan")
                 icon: "refresh"
                 variant: "secondary"
                 compact: true
@@ -292,7 +292,7 @@ ColumnLayout {
                                     text: [
                                         netRow.modelData.signal + "%",
                                         netRow.modelData.band,
-                                        netRow.modelData.saved ? qsTr("Saved") : (netRow.modelData.secure ? (netRow.modelData.security || qsTr("Secured")) : qsTr("Open"))
+                                        netRow.modelData.saved ? I18n.tr("Saved") : (netRow.modelData.secure ? (netRow.modelData.security || I18n.tr("Secured")) : I18n.tr("Open"))
                                     ].filter(function(x) { return x && x !== ""; }).join(" • ")
                                     font.family: "Google Sans"
                                     font.pixelSize: 11
@@ -304,7 +304,7 @@ ColumnLayout {
 
                             SettingButton {
                                 Layout.alignment: Qt.AlignVCenter
-                                text: WifiService.connectingSsid === netRow.modelData.ssid ? qsTr("Connecting...") : qsTr("Connect")
+                                text: WifiService.connectingSsid === netRow.modelData.ssid ? I18n.tr("Connecting...") : I18n.tr("Connect")
                                 variant: "primary"
                                 compact: true
                                 disabled: WifiService.connectingSsid === netRow.modelData.ssid
@@ -323,7 +323,7 @@ ColumnLayout {
                             SettingButton {
                                 visible: netRow.modelData.saved
                                 Layout.alignment: Qt.AlignVCenter
-                                text: qsTr("Forget")
+                                text: I18n.tr("Forget")
                                 icon: "delete"
                                 variant: "danger"
                                 compact: true
@@ -343,7 +343,7 @@ ColumnLayout {
                             Text {
                                 Layout.fillWidth: true
                                 Layout.minimumWidth: 0
-                                text: qsTr("Forget network?")
+                                text: I18n.tr("Forget network?")
                                 font.family: "Google Sans"
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
@@ -352,14 +352,14 @@ ColumnLayout {
                             }
 
                             SettingButton {
-                                text: qsTr("Cancel")
+                                text: I18n.tr("Cancel")
                                 variant: "secondary"
                                 compact: true
                                 onClicked: subRoot.confirmForgetSsid = ""
                             }
 
                             SettingButton {
-                                text: qsTr("Confirm")
+                                text: I18n.tr("Confirm")
                                 variant: "danger"
                                 compact: true
                                 onClicked: {
@@ -402,7 +402,7 @@ ColumnLayout {
                                         anchors.fill: parent
                                         verticalAlignment: Text.AlignVCenter
                                         visible: !pwdInput.text
-                                        text: qsTr("Enter Wi-Fi password...")
+                                        text: I18n.tr("Enter Wi-Fi password...")
                                         font.family: "Google Sans"
                                         font.pixelSize: 12
                                         color: Colors.cfg.base04
@@ -411,7 +411,7 @@ ColumnLayout {
                             }
 
                             SettingButton {
-                                text: qsTr("Join")
+                                text: I18n.tr("Join")
                                 variant: "primary"
                                 compact: true
                                 onClicked: {
@@ -421,7 +421,7 @@ ColumnLayout {
                             }
 
                             SettingButton {
-                                text: qsTr("Cancel")
+                                text: I18n.tr("Cancel")
                                 variant: "secondary"
                                 compact: true
                                 onClicked: subRoot.passwordPromptSsid = ""
@@ -435,7 +435,7 @@ ColumnLayout {
                 visible: ((WifiService.networks || []).filter(function(n) { return !n.active; }).length === 0)
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
-                text: WifiService.isScanning ? qsTr("Scanning nearby networks...") : qsTr("No other Wi-Fi networks found.")
+                text: WifiService.isScanning ? I18n.tr("Scanning nearby networks...") : I18n.tr("No other Wi-Fi networks found.")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 color: Colors.cfg.textSecondary

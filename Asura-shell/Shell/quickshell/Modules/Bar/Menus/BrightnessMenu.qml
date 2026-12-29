@@ -41,61 +41,24 @@ Item {
 
         RowLayout {
             Layout.fillWidth: true
-            Layout.preferredHeight: 32
             spacing: 8
 
-            Rectangle {
-                implicitWidth: 32
-                implicitHeight: 32
-                radius: 16
-                color: Qt.alpha(root.primary, 0.15)
-
-                Text {
-                    anchors.centerIn: parent
-                    text: {
-                        var b = BrightnessService.brightness;
-                        if (b <= 25) return "brightness_low";
-                        if (b <= 70) return "brightness_medium";
-                        return "brightness_high";
-                    }
-                    font.family: "Material Symbols Rounded"
-                    font.pixelSize: 18
-                    color: root.primary
-                }
-            }
-
-            ColumnLayout {
+            Text {
+                text: I18n.tr("Display Brightness")
+                font.family: "Google Sans"
+                font.pixelSize: 16
+                font.bold: true
+                color: Colors.cfg.textBright
                 Layout.fillWidth: true
-                spacing: 1
-
-                Text {
-                    text: "Display Brightness"
-                    font.pixelSize: 15
-                    font.bold: true
-                    color: root.textColor
-                }
-
-                Text {
-                    text: "Screen backlight level"
-                    font.pixelSize: 11
-                    color: Qt.alpha(root.textColor, 0.6)
-                }
             }
 
-            Rectangle {
-                implicitWidth: percentText.implicitWidth + 14
-                implicitHeight: 24
-                radius: 12
-                color: Qt.alpha(root.primary, 0.15)
-
-                Text {
-                    id: percentText
-                    anchors.centerIn: parent
-                    text: BrightnessService.brightness + "%"
-                    font.pixelSize: 11
-                    font.bold: true
-                    color: root.primary
-                }
+            Text {
+                id: percentText
+                text: BrightnessService.brightness + "%"
+                font.family: "Google Sans"
+                font.pixelSize: 12
+                font.bold: true
+                color: Colors.cfg.primary
             }
         }
 

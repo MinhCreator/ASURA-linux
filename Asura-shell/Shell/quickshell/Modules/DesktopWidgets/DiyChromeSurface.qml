@@ -376,7 +376,7 @@ PanelWindow {
                     }
 
                     Text {
-                        text: qsTr("DIY Mode")
+                        text: I18n.tr("DIY Mode")
                         font.family: "Google Sans"
                         font.pixelSize: 13
                         font.weight: Font.DemiBold
@@ -405,13 +405,13 @@ PanelWindow {
                         Repeater {
                             model: chromeWin.hasDockHere
                                 ? [
-                                    { "id": "desktop", "label": qsTr("Desktop"), "icon": "widgets" },
-                                    { "id": "bar", "label": qsTr("Bar"), "icon": "toolbar" },
-                                    { "id": "dock", "label": qsTr("Dock"), "icon": "dock_to_bottom" }
+                                    { "id": "desktop", "label": I18n.tr("Desktop"), "icon": "widgets" },
+                                    { "id": "bar", "label": I18n.tr("Bar"), "icon": "toolbar" },
+                                    { "id": "dock", "label": I18n.tr("Dock"), "icon": "dock_to_bottom" }
                                 ]
                                 : [
-                                    { "id": "desktop", "label": qsTr("Desktop"), "icon": "widgets" },
-                                    { "id": "bar", "label": qsTr("Bar"), "icon": "toolbar" }
+                                    { "id": "desktop", "label": I18n.tr("Desktop"), "icon": "widgets" },
+                                    { "id": "bar", "label": I18n.tr("Bar"), "icon": "toolbar" }
                                 ]
 
                             delegate: Rectangle {
@@ -502,7 +502,7 @@ PanelWindow {
                         }
 
                         Text {
-                            text: qsTr("Snap")
+                            text: I18n.tr("Snap")
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             font.weight: Font.Medium
@@ -616,7 +616,7 @@ PanelWindow {
                         }
 
                         Text {
-                            text: qsTr("Done")
+                            text: I18n.tr("Done")
                             font.family: "Google Sans"
                             font.pixelSize: 13
                             font.weight: Font.DemiBold
@@ -784,8 +784,8 @@ PanelWindow {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: chromeWin.showingStyleGallery
-                                ? qsTr("%1 Styles").arg(chromeWin.selectedWidgetMeta ? chromeWin.selectedWidgetMeta.name : qsTr("Widget"))
-                                : qsTr("Desktop Widgets")
+                                ? I18n.tr("%1 Styles").arg(chromeWin.selectedWidgetMeta ? chromeWin.selectedWidgetMeta.name : I18n.tr("Widget"))
+                                : I18n.tr("Desktop Widgets")
                             font.family: "Google Sans"
                             font.pixelSize: 13
                             font.weight: Font.DemiBold
@@ -804,10 +804,10 @@ PanelWindow {
                                 id: wBadgeLbl
                                 anchors.centerIn: parent
                                 text: chromeWin.showingStyleGallery
-                                    ? qsTr("%1 styles").arg((chromeWin.selectedWidgetMeta && chromeWin.selectedWidgetMeta.styles) ? chromeWin.selectedWidgetMeta.styles.length : 0)
+                                    ? I18n.tr("%1 styles").arg((chromeWin.selectedWidgetMeta && chromeWin.selectedWidgetMeta.styles) ? chromeWin.selectedWidgetMeta.styles.length : 0)
                                     : (chromeWin.screenWidgets.length === 1
-                                        ? qsTr("1 placed")
-                                        : qsTr("%1 placed").arg(chromeWin.screenWidgets.length))
+                                        ? I18n.tr("1 placed")
+                                        : I18n.tr("%1 placed").arg(chromeWin.screenWidgets.length))
                                 font.family: "Google Sans"
                                 font.pixelSize: 10
                                 font.weight: Font.Medium
@@ -824,8 +824,8 @@ PanelWindow {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: chromeWin.showingStyleGallery
-                                ? qsTr("Click a style to apply · Scroll for more")
-                                : qsTr("Drag onto desktop, or click Bar / Dock above to edit them")
+                                ? I18n.tr("Click a style to apply · Scroll for more")
+                                : I18n.tr("Drag onto desktop, or click Bar / Dock above to edit them")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             color: Colors.cfg.textSecondary
@@ -856,7 +856,7 @@ PanelWindow {
                                     Text {
                                         id: stylesTabLbl
                                         anchors.centerIn: parent
-                                        text: qsTr("Styles")
+                                        text: I18n.tr("Styles")
                                         font.family: "Google Sans"
                                         font.pixelSize: 10
                                         font.weight: chromeWin.showingStyleGallery ? Font.DemiBold : Font.Medium
@@ -880,7 +880,7 @@ PanelWindow {
                                     Text {
                                         id: widgetsTabLbl
                                         anchors.centerIn: parent
-                                        text: qsTr("Widgets")
+                                        text: I18n.tr("Widgets")
                                         font.family: "Google Sans"
                                         font.pixelSize: 10
                                         font.weight: !chromeWin.showingStyleGallery ? Font.DemiBold : Font.Medium
@@ -1131,7 +1131,7 @@ PanelWindow {
                                         }
 
                                         Text {
-                                            text: modelData.description || qsTr("Add to desktop")
+                                            text: modelData.description || I18n.tr("Add to desktop")
                                             font.family: "Google Sans"
                                             font.pixelSize: 11
                                             color: trayCardMa.containsMouse ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.82) : Colors.cfg.textSecondary
@@ -1275,7 +1275,7 @@ PanelWindow {
 
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: qsTr("More widgets\ncoming soon")
+                                    text: I18n.tr("More widgets\ncoming soon")
                                     font.family: "Google Sans"
                                     font.pixelSize: 11
                                     color: Qt.alpha(Colors.cfg.textSecondary, 0.65)
@@ -1322,7 +1322,7 @@ PanelWindow {
 
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: qsTr("Bar Applets")
+                            text: I18n.tr("Bar Applets")
                             font.family: "Google Sans"
                             font.pixelSize: 13
                             font.weight: Font.DemiBold
@@ -1351,7 +1351,7 @@ PanelWindow {
                         Text {
                             visible: barTrayHeader.width > 740
                             anchors.verticalCenter: parent.verticalCenter
-                            text: qsTr("Click or drag onto Bar")
+                            text: I18n.tr("Click or drag onto Bar")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             color: Colors.cfg.textSecondary
@@ -1379,9 +1379,9 @@ PanelWindow {
 
                                 Repeater {
                                     model: [
-                                        { "id": "all", "label": qsTr("All") },
-                                        { "id": "available", "label": qsTr("Available") },
-                                        { "id": "active", "label": qsTr("Active") }
+                                        { "id": "all", "label": I18n.tr("All") },
+                                        { "id": "available", "label": I18n.tr("Available") },
+                                        { "id": "active", "label": I18n.tr("Active") }
                                     ]
 
                                     delegate: Rectangle {
@@ -1493,7 +1493,7 @@ PanelWindow {
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
                                     visible: appletSearchInput.text === ""
-                                    text: qsTr("Filter applets...")
+                                    text: I18n.tr("Filter applets...")
                                     font.family: "Google Sans"
                                     font.pixelSize: 11
                                     color: Qt.alpha(Colors.cfg.textSecondary, 0.72)
@@ -1731,7 +1731,7 @@ PanelWindow {
 
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: qsTr("No matching bar applets")
+                            text: I18n.tr("No matching bar applets")
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             color: Colors.cfg.textSecondary
@@ -1748,7 +1748,7 @@ PanelWindow {
                             Text {
                                 id: resetApLbl
                                 anchors.centerIn: parent
-                                text: qsTr("Reset filter")
+                                text: I18n.tr("Reset filter")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 font.weight: Font.Medium
@@ -1871,7 +1871,7 @@ PanelWindow {
 
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: qsTr("Dock Apps")
+                            text: I18n.tr("Dock Apps")
                             font.family: "Google Sans"
                             font.pixelSize: 13
                             font.weight: Font.DemiBold
@@ -1900,7 +1900,7 @@ PanelWindow {
                         Text {
                             visible: dockTrayHeader.width > 740
                             anchors.verticalCenter: parent.verticalCenter
-                            text: qsTr("Click or drag to pin on Dock")
+                            text: I18n.tr("Click or drag to pin on Dock")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             color: Colors.cfg.textSecondary
@@ -1928,9 +1928,9 @@ PanelWindow {
 
                                 Repeater {
                                     model: [
-                                        { "id": "all", "label": qsTr("All") },
-                                        { "id": "open", "label": qsTr("Open") },
-                                        { "id": "pinned", "label": qsTr("Pinned") }
+                                        { "id": "all", "label": I18n.tr("All") },
+                                        { "id": "open", "label": I18n.tr("Open") },
+                                        { "id": "pinned", "label": I18n.tr("Pinned") }
                                     ]
 
                                     delegate: Rectangle {
@@ -2042,7 +2042,7 @@ PanelWindow {
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
                                     visible: appSearchInput.text === ""
-                                    text: qsTr("Search apps...")
+                                    text: I18n.tr("Search apps...")
                                     font.family: "Google Sans"
                                     font.pixelSize: 11
                                     color: Qt.alpha(Colors.cfg.textSecondary, 0.72)
@@ -2298,7 +2298,7 @@ PanelWindow {
 
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: qsTr("No matching applications")
+                            text: I18n.tr("No matching applications")
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             color: Colors.cfg.textSecondary
@@ -2315,7 +2315,7 @@ PanelWindow {
                             Text {
                                 id: resetAppLbl
                                 anchors.centerIn: parent
-                                text: qsTr("Reset filter")
+                                text: I18n.tr("Reset filter")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 font.weight: Font.Medium

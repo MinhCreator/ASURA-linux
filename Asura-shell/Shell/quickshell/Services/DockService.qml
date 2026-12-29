@@ -102,7 +102,7 @@ Singleton {
             return {
                 "appId": "asura-settings",
                 "key": "asura-settings",
-                "name": qsTr("Asura Settings"),
+                "name": I18n.tr("Asura Settings"),
                 "icon": "systemsettings"
             };
         }

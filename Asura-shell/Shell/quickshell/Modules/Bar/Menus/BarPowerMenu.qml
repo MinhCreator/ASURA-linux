@@ -178,7 +178,7 @@ Item {
             Text {
                 id: holdHint
 
-                text: qsTr("Hold")
+                text: I18n.tr("Hold")
                 font.pixelSize: 10
                 font.weight: rowRoot.holdHintPulse > 0.1 ? Font.DemiBold : Font.Normal
                 font.family: "Google Sans"
@@ -312,13 +312,13 @@ Item {
         // Group 1: Sleep states
         PowerMenuRow {
             iconText: "bedtime"
-            titleText: qsTr("Suspend")
+            titleText: I18n.tr("Suspend")
             onTriggered: root.executeAction(["systemctl", "suspend"])
         }
 
         PowerMenuRow {
             iconText: "ac_unit"
-            titleText: qsTr("Hibernate")
+            titleText: I18n.tr("Hibernate")
             onTriggered: root.executeAction(["systemctl", "hibernate"])
         }
 
@@ -327,14 +327,14 @@ Item {
         // Group 2: Critical power actions
         PowerMenuRow {
             iconText: "restart_alt"
-            titleText: qsTr("Reboot")
+            titleText: I18n.tr("Reboot")
             isCritical: true
             onTriggered: root.executeAction(["systemctl", "reboot"])
         }
 
         PowerMenuRow {
             iconText: "power_settings_new"
-            titleText: qsTr("Shut Down")
+            titleText: I18n.tr("Shut Down")
             isCritical: true
             onTriggered: root.executeAction(["systemctl", "poweroff"])
         }
@@ -344,13 +344,13 @@ Item {
         // Group 3: Session actions
         PowerMenuRow {
             iconText: "lock"
-            titleText: qsTr("Lock")
+            titleText: I18n.tr("Lock")
             onTriggered: LockScreenService.lock()
         }
 
         PowerMenuRow {
             iconText: "logout"
-            titleText: qsTr("Log Out")
+            titleText: I18n.tr("Log Out")
             onTriggered: root.executeAction(["killall", "Hyprland"])
         }
     }

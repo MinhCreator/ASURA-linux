@@ -22,9 +22,9 @@ ColumnLayout {
     property var activePickerCategory: null
 
     readonly property var categoryGroups: [
-        { "id": "system", "title": qsTr("System & Core") },
-        { "id": "productivity", "title": qsTr("Productivity & Files") },
-        { "id": "media", "title": qsTr("Media") }
+        { "id": "system", "title": I18n.tr("System & Core") },
+        { "id": "productivity", "title": I18n.tr("Productivity & Files") },
+        { "id": "media", "title": I18n.tr("Media") }
     ]
 
     function categoriesForGroup(groupId) {
@@ -53,13 +53,13 @@ ColumnLayout {
     }
 
     function getSelectedAppInfo(cat) {
-        if (!cat) return { name: qsTr("Not configured"), icon: "", cmd: "" };
+        if (!cat) return { name: I18n.tr("Not configured"), icon: "", cmd: "" };
         var cur = (DefaultAppsService.currentApps && DefaultAppsService.currentApps[cat.key] !== undefined)
             ? DefaultAppsService.currentApps[cat.key]
             : (cat.current || "");
         cur = String(cur).trim();
         if (!cur) {
-            return { name: qsTr("Not configured"), icon: "", cmd: "" };
+            return { name: I18n.tr("Not configured"), icon: "", cmd: "" };
         }
 
         var curLower = cur.toLowerCase();
@@ -116,15 +116,15 @@ ColumnLayout {
     Connections {
         target: DefaultAppsService
         function onSettingsApplied() {
-            defaultAppsTabCol.statusMessage = qsTr("Default applications saved and updated!");
+            defaultAppsTabCol.statusMessage = I18n.tr("Default applications saved and updated!");
             statusClearTimer.restart();
         }
     }
 
     // Clean Main Header
     SettingSectionHeader {
-        title: qsTr("Applications")
-        description: qsTr("Configure default system applications and manage hidden launcher apps")
+        title: I18n.tr("Applications")
+        description: I18n.tr("Configure default system applications and manage hidden launcher apps")
         icon: "apps"
     }
 
@@ -144,8 +144,8 @@ ColumnLayout {
 
             Repeater {
                 model: [
-                    { "id": "defaults", "label": qsTr("Default Applications"), "icon": "apps" },
-                    { "id": "hidden", "label": qsTr("Hidden Applications"), "icon": "visibility_off" }
+                    { "id": "defaults", "label": I18n.tr("Default Applications"), "icon": "apps" },
+                    { "id": "hidden", "label": I18n.tr("Hidden Applications"), "icon": "visibility_off" }
                 ]
 
                 Rectangle {
@@ -363,7 +363,7 @@ ColumnLayout {
 
                                         Text {
                                             Layout.fillWidth: true
-                                            text: categoryRow.modelData.title
+                                            text: I18n.tr(categoryRow.modelData.title)
                                             font.family: "Google Sans"
                                             font.pixelSize: 12
                                             font.weight: Font.DemiBold
@@ -475,7 +475,7 @@ ColumnLayout {
                                         }
 
                                         Text {
-                                            text: qsTr("Change")
+                                            text: I18n.tr("Change")
                                             font.family: "Google Sans"
                                             font.pixelSize: 12
                                             font.weight: Font.Medium
@@ -530,7 +530,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: qsTr("Currently Hidden")
+                    text: I18n.tr("Currently Hidden")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
@@ -561,7 +561,7 @@ ColumnLayout {
                 Item { Layout.fillWidth: true }
 
                 SettingButton {
-                    text: qsTr("Unhide All")
+                    text: I18n.tr("Unhide All")
                     icon: "visibility"
                     compact: true
                     variant: "secondary"
@@ -584,7 +584,7 @@ ColumnLayout {
 
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("No applications are currently hidden. All installed apps appear in the launcher.")
+                    text: I18n.tr("No applications are currently hidden. All installed apps appear in the launcher.")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     color: root.textMuted
@@ -706,7 +706,7 @@ ColumnLayout {
                             onTextChanged: root.launcherAppSearchQuery = text
 
                             Text {
-                                text: qsTr("Search applications to hide...")
+                                text: I18n.tr("Search applications to hide...")
                                 font.family: "Google Sans"
                                 font.pixelSize: 12
                                 color: root.textMuted
@@ -746,9 +746,9 @@ ColumnLayout {
                 SettingPills {
                     currentValue: root.launcherAppFilter
                     model: [
-                        { id: "all", label: qsTr("All") },
-                        { id: "hidden", label: qsTr("Hidden") + (root.launcherHiddenAppsList && root.launcherHiddenAppsList.length > 0 ? (" (" + root.launcherHiddenAppsList.length + ")") : "") },
-                        { id: "visible", label: qsTr("Visible") }
+                        { id: "all", label: I18n.tr("All") },
+                        { id: "hidden", label: I18n.tr("Hidden") + (root.launcherHiddenAppsList && root.launcherHiddenAppsList.length > 0 ? (" (" + root.launcherHiddenAppsList.length + ")") : "") },
+                        { id: "visible", label: I18n.tr("Visible") }
                     ]
                     onSelected: (val) => root.launcherAppFilter = val
                 }
@@ -890,7 +890,7 @@ ColumnLayout {
                                     }
 
                                     Text {
-                                        text: appHidden ? qsTr("Hidden") : qsTr("Visible")
+                                        text: appHidden ? I18n.tr("Hidden") : I18n.tr("Visible")
                                         font.family: "Google Sans"
                                         font.pixelSize: 10
                                         font.weight: Font.Medium
@@ -924,7 +924,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("No applications found")
+                        text: I18n.tr("No applications found")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         color: root.textMuted

@@ -101,7 +101,7 @@ Rectangle {
             Text {
                 id: wipLbl
                 anchors.centerIn: parent
-                text: qsTr("In construction")
+                text: I18n.tr("In construction")
                 font.family: "Google Sans"
                 font.pixelSize: 10
                 font.bold: true

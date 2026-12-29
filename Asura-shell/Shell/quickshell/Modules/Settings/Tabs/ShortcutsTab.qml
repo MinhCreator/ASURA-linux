@@ -59,12 +59,12 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "keyboard"
-        title: qsTr("Shortcuts & Keybinds")
-        description: qsTr("Browse active hotkeys, modify shortcuts, and create custom keybindings")
+        title: I18n.tr("Shortcuts & Keybinds")
+        description: I18n.tr("Browse active hotkeys, modify shortcuts, and create custom keybindings")
 
         SettingButton {
             icon: "add"
-            text: qsTr("Add Shortcut")
+            text: I18n.tr("Add Shortcut")
             variant: "primary"
             onClicked: {
                 root.openKeyRecorder({
@@ -80,7 +80,7 @@ ColumnLayout {
 
         SettingButton {
             icon: "restart_alt"
-            text: qsTr("Restore Defaults")
+            text: I18n.tr("Restore Defaults")
             variant: "danger"
             onClicked: ShortcutsService.resetAllDefaults()
         }
@@ -110,7 +110,7 @@ ColumnLayout {
                 }
                 Text {
                     Layout.alignment: Qt.AlignVCenter
-                    text: qsTr("Total: %1").arg(ShortcutsService.totalCount)
+                    text: I18n.tr("Total: %1").arg(ShortcutsService.totalCount)
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     color: Colors.cfg.textBright
@@ -136,7 +136,7 @@ ColumnLayout {
                 }
                 Text {
                     Layout.alignment: Qt.AlignVCenter
-                    text: qsTr("Custom: %1").arg(ShortcutsService.customShortcuts.length)
+                    text: I18n.tr("Custom: %1").arg(ShortcutsService.customShortcuts.length)
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     color: Colors.cfg.textBright
@@ -162,7 +162,7 @@ ColumnLayout {
                 }
                 Text {
                     Layout.alignment: Qt.AlignVCenter
-                    text: ShortcutsService.conflictCount > 0 ? qsTr("Conflicts: %1").arg(ShortcutsService.conflictCount) : qsTr("No Conflicts")
+                    text: ShortcutsService.conflictCount > 0 ? I18n.tr("Conflicts: %1").arg(ShortcutsService.conflictCount) : I18n.tr("No Conflicts")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     color: ShortcutsService.conflictCount > 0 ? Colors.cfg.warning : Colors.cfg.success
@@ -205,7 +205,7 @@ ColumnLayout {
                         Text {
                             visible: !searchInput.text && !searchInput.activeFocus
                             anchors.verticalCenter: parent.verticalCenter
-                            text: qsTr("Filter hotkeys...")
+                            text: I18n.tr("Filter hotkeys...")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             color: Qt.alpha(Colors.cfg.textSecondary, 0.5)
@@ -231,12 +231,12 @@ ColumnLayout {
 
             Repeater {
                 model: [
-                    { id: "all", name: qsTr("All"), icon: "select_all" },
-                    { id: "custom", name: qsTr("Custom"), icon: "tune" },
-                    { id: "windows", name: qsTr("Windows"), icon: "space_dashboard" },
-                    { id: "workspaces", name: qsTr("Workspaces"), icon: "view_timeline" },
-                    { id: "menus", name: qsTr("Menus & Shell"), icon: "menu" },
-                    { id: "apps", name: qsTr("Apps"), icon: "apps" }
+                    { id: "all", name: I18n.tr("All"), icon: "select_all" },
+                    { id: "custom", name: I18n.tr("Custom"), icon: "tune" },
+                    { id: "windows", name: I18n.tr("Windows"), icon: "space_dashboard" },
+                    { id: "workspaces", name: I18n.tr("Workspaces"), icon: "view_timeline" },
+                    { id: "menus", name: I18n.tr("Menus & Shell"), icon: "menu" },
+                    { id: "apps", name: I18n.tr("Apps"), icon: "apps" }
                 ]
 
                 Rectangle {
@@ -348,7 +348,7 @@ ColumnLayout {
 
                             Text {
                                 Layout.alignment: Qt.AlignVCenter
-                                text: modelData.label
+                                text: I18n.tr(modelData.label)
                                 font.family: "Google Sans"
                                 font.pixelSize: 12
                                 font.bold: true
@@ -366,7 +366,7 @@ ColumnLayout {
                                 Text {
                                     id: modText
                                     anchors.centerIn: parent
-                                    text: qsTr("Modified")
+                                    text: I18n.tr("Modified")
                                     font.family: "Google Sans"
                                     font.pixelSize: 9
                                     color: Colors.cfg.primary
@@ -384,7 +384,7 @@ ColumnLayout {
                                 Text {
                                     id: customBadgeText
                                     anchors.centerIn: parent
-                                    text: qsTr("Custom")
+                                    text: I18n.tr("Custom")
                                     font.family: "Google Sans"
                                     font.pixelSize: 9
                                     color: Colors.cfg.secondary
@@ -402,7 +402,7 @@ ColumnLayout {
                                 Text {
                                     id: conflictBadgeText
                                     anchors.centerIn: parent
-                                    text: qsTr("Conflict")
+                                    text: I18n.tr("Conflict")
                                     font.family: "Google Sans"
                                     font.pixelSize: 9
                                     color: Colors.cfg.warning
@@ -413,7 +413,7 @@ ColumnLayout {
                         Text {
                             visible: !!(modelData.hint && modelData.hint.trim() !== "")
                             Layout.fillWidth: true
-                            text: modelData.hint || ""
+                            text: modelData.hint ? I18n.tr(modelData.hint) : ""
                             font.family: "Google Sans"
                             font.pixelSize: 10
                             color: Qt.alpha(Colors.cfg.textSecondary, 0.75)
@@ -520,7 +520,7 @@ ColumnLayout {
 
                 Text {
                     Layout.alignment: Qt.AlignHCenter
-                    text: qsTr("No matching shortcuts found")
+                    text: I18n.tr("No matching shortcuts found")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     color: Qt.alpha(Colors.cfg.textSecondary, 0.7)
