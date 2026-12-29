@@ -87,8 +87,8 @@ Item {
 
                 Text {
                     text: barInspectorHost.appletMeta
-                        ? qsTr("%1 Options").arg(barInspectorHost.appletMeta.name)
-                        : qsTr("Applet Options")
+                        ? I18n.tr("%1 Options").arg(barInspectorHost.appletMeta.name)
+                        : I18n.tr("Applet Options")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
@@ -132,11 +132,11 @@ Item {
 
                     Repeater {
                         model: [
-                            { "id": "time_calendar", "label": qsTr("Cal & Time") },
-                            { "id": "time_only", "label": qsTr("Only Time") },
-                            { "id": "time_day", "label": qsTr("Day & Time") },
-                            { "id": "time_day_month", "label": qsTr("Day & Month") },
-                            { "id": "time_full", "label": qsTr("Full Date") }
+                            { "id": "time_calendar", "label": I18n.tr("Cal & Time") },
+                            { "id": "time_only", "label": I18n.tr("Only Time") },
+                            { "id": "time_day", "label": I18n.tr("Day & Time") },
+                            { "id": "time_day_month", "label": I18n.tr("Day & Month") },
+                            { "id": "time_full", "label": I18n.tr("Full Date") }
                         ]
 
                         delegate: Rectangle {
@@ -181,7 +181,7 @@ Item {
                     spacing: 10
 
                     Text {
-                        text: qsTr("Time Format")
+                        text: I18n.tr("Time Format")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         color: Colors.cfg.textSecondary
@@ -260,7 +260,7 @@ Item {
 
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: Boolean(Config.cfg && Config.cfg.clockTimeFirst) ? qsTr("Time • Date") : qsTr("Date • Time")
+                                text: Boolean(Config.cfg && Config.cfg.clockTimeFirst) ? I18n.tr("Time • Date") : I18n.tr("Date • Time")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 font.weight: Boolean(Config.cfg && Config.cfg.clockTimeFirst) ? Font.DemiBold : Font.Medium
@@ -293,7 +293,7 @@ Item {
                     spacing: 10
 
                     Text {
-                        text: qsTr("Count")
+                        text: I18n.tr("Count")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         color: Colors.cfg.textSecondary
@@ -389,7 +389,7 @@ Item {
                         Text {
                             id: wsNumLbl
                             anchors.centerIn: parent
-                            text: qsTr("Numbers")
+                            text: I18n.tr("Numbers")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             font.weight: wsNumPill.active ? Font.DemiBold : Font.Medium
@@ -420,7 +420,7 @@ Item {
                         Text {
                             id: wsRadLbl
                             anchors.centerIn: parent
-                            text: qsTr("Match Curvature")
+                            text: I18n.tr("Match Curvature")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             font.weight: wsRadPill.active ? Font.DemiBold : Font.Medium
@@ -446,7 +446,7 @@ Item {
                     spacing: 6
 
                     Text {
-                        text: qsTr("Style")
+                        text: I18n.tr("Style")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         color: Colors.cfg.textSecondary
@@ -454,8 +454,8 @@ Item {
 
                     Repeater {
                         model: [
-                            { "id": "roman", "label": qsTr("Roman (I, II)") },
-                            { "id": "common", "label": qsTr("Common (1, 2)") }
+                            { "id": "roman", "label": I18n.tr("Roman (I, II)") },
+                            { "id": "common", "label": I18n.tr("Common (1, 2)") }
                         ]
 
                         delegate: Rectangle {
@@ -510,7 +510,7 @@ Item {
                     Text {
                         id: hwHideLbl
                         anchors.centerIn: parent
-                        text: qsTr("Ring Only (Hide Numbers)")
+                        text: I18n.tr("Ring Only (Hide Numbers)")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.weight: hwHidePill.active ? Font.DemiBold : Font.Medium
@@ -540,7 +540,7 @@ Item {
                     Text {
                         id: hwAbsLbl
                         anchors.centerIn: parent
-                        text: qsTr("Absolute Units (GB / °C)")
+                        text: I18n.tr("Absolute Units (GB / °C)")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.weight: hwAbsPill.active ? Font.DemiBold : Font.Medium
@@ -613,7 +613,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Bar")
+                    text: I18n.tr("Bar")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
@@ -637,10 +637,10 @@ Item {
 
                     Repeater {
                         model: [
-                            { "id": "top", "label": qsTr("Top") },
-                            { "id": "bottom", "label": qsTr("Bottom") },
-                            { "id": "left", "label": qsTr("Left") },
-                            { "id": "right", "label": qsTr("Right") }
+                            { "id": "top", "label": I18n.tr("Top") },
+                            { "id": "bottom", "label": I18n.tr("Bottom") },
+                            { "id": "left", "label": I18n.tr("Left") },
+                            { "id": "right", "label": I18n.tr("Right") }
                         ]
 
                         delegate: Rectangle {
@@ -686,9 +686,9 @@ Item {
 
                 Repeater {
                     model: [
-                        { "id": 1, "label": qsTr("Full") },
-                        { "id": 0, "label": qsTr("Island") },
-                        { "id": 2, "label": qsTr("Capsules") }
+                        { "id": 1, "label": I18n.tr("Full") },
+                        { "id": 0, "label": I18n.tr("Island") },
+                        { "id": 2, "label": I18n.tr("Capsules") }
                     ]
 
                     delegate: Rectangle {
@@ -865,9 +865,9 @@ Item {
 
                     Repeater {
                         model: [
-                            { "id": "left", "hLabel": qsTr("Left"), "vLabel": qsTr("Top") },
-                            { "id": "center", "hLabel": qsTr("Center"), "vLabel": qsTr("Center") },
-                            { "id": "right", "hLabel": qsTr("Right"), "vLabel": qsTr("Bottom") }
+                            { "id": "left", "hLabel": I18n.tr("Left"), "vLabel": I18n.tr("Top") },
+                            { "id": "center", "hLabel": I18n.tr("Center"), "vLabel": I18n.tr("Center") },
+                            { "id": "right", "hLabel": I18n.tr("Right"), "vLabel": I18n.tr("Bottom") }
                         ]
 
                         delegate: Rectangle {
@@ -932,7 +932,7 @@ Item {
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("Capsule")
+                        text: I18n.tr("Capsule")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.weight: barInspectorHost.hasCapsule ? Font.DemiBold : Font.Medium
@@ -979,7 +979,7 @@ Item {
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("Configure")
+                        text: I18n.tr("Configure")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.weight: Font.DemiBold

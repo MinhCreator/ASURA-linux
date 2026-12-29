@@ -19,12 +19,12 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "space_dashboard"
-        title: qsTr("Window Styling & Layout")
-        description: qsTr("Customize gaps, borders, corner rounding, shadows and tiling behavior")
+        title: I18n.tr("Window Styling & Layout")
+        description: I18n.tr("Customize gaps, borders, corner rounding, shadows and tiling behavior")
 
         SettingButton {
             icon: "sync"
-            text: qsTr("Sync")
+            text: I18n.tr("Sync")
             compact: true
             onClicked: WindowService.refresh()
         }
@@ -56,7 +56,7 @@ ColumnLayout {
                     Layout.fillWidth: true
 
                     Text {
-                        text: qsTr("Live Preview")
+                        text: I18n.tr("Live Preview")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.bold: true
@@ -64,7 +64,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("• Click windows to switch focus")
+                        text: I18n.tr("• Click windows to switch focus")
                         font.family: "Google Sans"
                         font.pixelSize: 10
                         color: root.textMuted
@@ -92,7 +92,7 @@ ColumnLayout {
                         }
 
                         Text {
-                            text: previewCard.showSingleWindow ? qsTr("1 Window") : qsTr("Multi-Window")
+                            text: previewCard.showSingleWindow ? I18n.tr("1 Window") : I18n.tr("Multi-Window")
                             font.family: "Google Sans"
                             font.pixelSize: 9
                             font.bold: true
@@ -239,7 +239,7 @@ ColumnLayout {
                         screenMockup: screenMockup
                         previewCard: previewCard
                         windowId: 0
-                        title: qsTr("Code")
+                        title: I18n.tr("Code")
                         icon: "code"
                         visible: previewCard.showSingleWindow
                     }
@@ -261,7 +261,7 @@ ColumnLayout {
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 1.2
                                 windowId: 0
-                                title: qsTr("Code")
+                                title: I18n.tr("Code")
                                 icon: "code"
                             }
 
@@ -278,7 +278,7 @@ ColumnLayout {
                                     Layout.fillWidth: true
                                     Layout.fillHeight: true
                                     windowId: 1
-                                    title: qsTr("Terminal")
+                                    title: I18n.tr("Terminal")
                                     icon: "terminal"
                                 }
 
@@ -289,7 +289,7 @@ ColumnLayout {
                                     Layout.fillWidth: true
                                     Layout.fillHeight: true
                                     windowId: 2
-                                    title: qsTr("Browser")
+                                    title: I18n.tr("Browser")
                                     icon: "language"
                                 }
                             }
@@ -308,7 +308,7 @@ ColumnLayout {
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 1.0
                                 windowId: 0
-                                title: qsTr("Code")
+                                title: I18n.tr("Code")
                                 icon: "code"
                             }
 
@@ -326,7 +326,7 @@ ColumnLayout {
                                     Layout.fillHeight: true
                                     Layout.preferredHeight: 1.0
                                     windowId: 1
-                                    title: qsTr("Terminal")
+                                    title: I18n.tr("Terminal")
                                     icon: "terminal"
                                 }
 
@@ -344,7 +344,7 @@ ColumnLayout {
                                         Layout.fillWidth: true
                                         Layout.fillHeight: true
                                         windowId: 2
-                                        title: qsTr("Browser")
+                                        title: I18n.tr("Browser")
                                         icon: "language"
                                     }
 
@@ -355,7 +355,7 @@ ColumnLayout {
                                         Layout.fillWidth: true
                                         Layout.fillHeight: true
                                         windowId: 3
-                                        title: qsTr("Files")
+                                        title: I18n.tr("Files")
                                         icon: "folder"
                                     }
                                 }
@@ -368,7 +368,7 @@ ColumnLayout {
                                     Layout.fillHeight: true
                                     Layout.preferredHeight: 1.0
                                     windowId: 2
-                                    title: qsTr("Browser")
+                                    title: I18n.tr("Browser")
                                     icon: "language"
                                     visible: !WindowService.smartSplit
                                 }
@@ -388,7 +388,7 @@ ColumnLayout {
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 0.65
                                 windowId: 1
-                                title: qsTr("Terminal")
+                                title: I18n.tr("Terminal")
                                 icon: "terminal"
                             }
 
@@ -400,7 +400,7 @@ ColumnLayout {
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 1.3
                                 windowId: 0
-                                title: qsTr("Code")
+                                title: I18n.tr("Code")
                                 icon: "code"
                             }
 
@@ -412,7 +412,7 @@ ColumnLayout {
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 0.65
                                 windowId: 2
-                                title: qsTr("Browser")
+                                title: I18n.tr("Browser")
                                 icon: "language"
                             }
                         }
@@ -437,7 +437,7 @@ ColumnLayout {
             ColumnLayout {
                 spacing: 2
                 Text {
-                    text: qsTr("Tiling Layout Mode")
+                    text: I18n.tr("Tiling Layout Mode")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
@@ -445,7 +445,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: qsTr("Determines how windows are arranged on screen")
+                    text: I18n.tr("Determines how windows are arranged on screen")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     color: root.textMuted
@@ -458,9 +458,9 @@ ColumnLayout {
 
                 Repeater {
                     model: [
-                        { id: "dwindle", name: qsTr("Dwindle"), desc: qsTr("Dynamic spiral tree"), icon: "grid_view" },
-                        { id: "master", name: qsTr("Master"), desc: qsTr("Master & stack columns"), icon: "view_sidebar" },
-                        { id: "scrolling", name: qsTr("Scrolling"), desc: qsTr("PaperWM column strip"), icon: "view_column" }
+                        { id: "dwindle", name: I18n.tr("Dwindle"), desc: I18n.tr("Dynamic spiral tree"), icon: "grid_view" },
+                        { id: "master", name: I18n.tr("Master"), desc: I18n.tr("Master & stack columns"), icon: "view_sidebar" },
+                        { id: "scrolling", name: I18n.tr("Scrolling"), desc: I18n.tr("PaperWM column strip"), icon: "view_column" }
                     ]
 
                     Rectangle {
@@ -538,8 +538,8 @@ ColumnLayout {
             }
 
             SettingToggle {
-                title: qsTr("Smart Split")
-                description: qsTr("Splits window based on cursor placement or aspect ratio")
+                title: I18n.tr("Smart Split")
+                description: I18n.tr("Splits window based on cursor placement or aspect ratio")
                 checked: WindowService.smartSplit
                 onToggled: (newState) => WindowService.updateSetting("smartSplit", newState)
             }
@@ -561,7 +561,7 @@ ColumnLayout {
             spacing: 12
 
             Text {
-                text: qsTr("Gaps & Spacing")
+                text: I18n.tr("Gaps & Spacing")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.bold: true
@@ -569,7 +569,7 @@ ColumnLayout {
             }
 
             SettingSlider {
-                title: qsTr("Inner Gaps (between windows)")
+                title: I18n.tr("Inner Gaps (between windows)")
                 value: WindowService.gapsIn
                 from: 0
                 to: 32
@@ -582,10 +582,10 @@ ColumnLayout {
             SettingPills {
                 currentValue: WindowService.gapsIn
                 model: [
-                    { label: qsTr("0px None"), val: 0 },
-                    { label: qsTr("4px Compact"), val: 4 },
-                    { label: qsTr("8px Balanced"), val: 8 },
-                    { label: qsTr("14px Spacious"), val: 14 }
+                    { label: I18n.tr("0px None"), val: 0 },
+                    { label: I18n.tr("4px Compact"), val: 4 },
+                    { label: I18n.tr("8px Balanced"), val: 8 },
+                    { label: I18n.tr("14px Spacious"), val: 14 }
                 ]
                 onSelected: (val) => WindowService.updateSetting("windowGapsIn", val)
             }
@@ -593,7 +593,7 @@ ColumnLayout {
             SettingDivider {}
 
             SettingSlider {
-                title: qsTr("Outer Gaps (screen edges)")
+                title: I18n.tr("Outer Gaps (screen edges)")
                 value: WindowService.gapsOut
                 from: 0
                 to: 48
@@ -606,10 +606,10 @@ ColumnLayout {
             SettingPills {
                 currentValue: WindowService.gapsOut
                 model: [
-                    { label: qsTr("0px None"), val: 0 },
-                    { label: qsTr("8px Standard"), val: 8 },
-                    { label: qsTr("16px Wide"), val: 16 },
-                    { label: qsTr("24px Floating"), val: 24 }
+                    { label: I18n.tr("0px None"), val: 0 },
+                    { label: I18n.tr("8px Standard"), val: 8 },
+                    { label: I18n.tr("16px Wide"), val: 16 },
+                    { label: I18n.tr("24px Floating"), val: 24 }
                 ]
                 onSelected: (val) => WindowService.updateSetting("windowGapsOut", val)
             }
@@ -617,8 +617,8 @@ ColumnLayout {
             SettingDivider {}
 
             SettingSlider {
-                title: qsTr("Single Window Outer Gaps (only one app open)")
-                description: qsTr("Screen edge spacing applied when a single application is visible on workspace")
+                title: I18n.tr("Single Window Outer Gaps (only one app open)")
+                description: I18n.tr("Screen edge spacing applied when a single application is visible on workspace")
                 value: WindowService.singleWindowGapsOut
                 from: 0
                 to: 48
@@ -631,10 +631,10 @@ ColumnLayout {
             SettingPills {
                 currentValue: WindowService.singleWindowGapsOut
                 model: [
-                    { label: qsTr("0px Fullscreen"), val: 0 },
-                    { label: qsTr("8px Standard"), val: 8 },
-                    { label: qsTr("16px Wide"), val: 16 },
-                    { label: qsTr("24px Floating"), val: 24 }
+                    { label: I18n.tr("0px Fullscreen"), val: 0 },
+                    { label: I18n.tr("8px Standard"), val: 8 },
+                    { label: I18n.tr("16px Wide"), val: 16 },
+                    { label: I18n.tr("24px Floating"), val: 24 }
                 ]
                 onSelected: (val) => WindowService.updateSetting("singleWindowGapsOut", val)
             }
@@ -656,7 +656,7 @@ ColumnLayout {
             spacing: 12
 
             Text {
-                text: qsTr("Borders & Corners")
+                text: I18n.tr("Borders & Corners")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.bold: true
@@ -664,7 +664,7 @@ ColumnLayout {
             }
 
             SettingSlider {
-                title: qsTr("Border Thickness")
+                title: I18n.tr("Border Thickness")
                 value: WindowService.borderSize
                 from: 0
                 to: 8
@@ -677,10 +677,10 @@ ColumnLayout {
             SettingPills {
                 currentValue: WindowService.borderSize
                 model: [
-                    { label: qsTr("0px Off"), val: 0 },
-                    { label: qsTr("1px Thin"), val: 1 },
-                    { label: qsTr("2px Classic"), val: 2 },
-                    { label: qsTr("4px Bold"), val: 4 }
+                    { label: I18n.tr("0px Off"), val: 0 },
+                    { label: I18n.tr("1px Thin"), val: 1 },
+                    { label: I18n.tr("2px Classic"), val: 2 },
+                    { label: I18n.tr("4px Bold"), val: 4 }
                 ]
                 onSelected: (val) => WindowService.updateSetting("windowBorderSize", val)
             }
@@ -688,7 +688,7 @@ ColumnLayout {
             SettingDivider {}
 
             SettingSlider {
-                title: qsTr("Corner Rounding Radius")
+                title: I18n.tr("Corner Rounding Radius")
                 value: WindowService.rounding
                 from: 0
                 to: 32
@@ -701,10 +701,10 @@ ColumnLayout {
             SettingPills {
                 currentValue: WindowService.rounding
                 model: [
-                    { label: qsTr("0px Square"), val: 0 },
-                    { label: qsTr("8px Subtle"), val: 8 },
-                    { label: qsTr("15px Material"), val: 15 },
-                    { label: qsTr("24px Deep"), val: 24 }
+                    { label: I18n.tr("0px Square"), val: 0 },
+                    { label: I18n.tr("8px Subtle"), val: 8 },
+                    { label: I18n.tr("15px Material"), val: 15 },
+                    { label: I18n.tr("24px Deep"), val: 24 }
                 ]
                 onSelected: (val) => WindowService.updateSetting("windowRounding", val)
             }
@@ -726,15 +726,15 @@ ColumnLayout {
             spacing: 12
 
             SettingToggle {
-                title: qsTr("Window Drop Shadows")
-                description: qsTr("Enables realistic elevation and depth behind windows")
+                title: I18n.tr("Window Drop Shadows")
+                description: I18n.tr("Enables realistic elevation and depth behind windows")
                 checked: WindowService.shadowEnabled
                 onToggled: (newState) => WindowService.updateSetting("shadowEnabled", newState)
             }
 
             SettingSlider {
                 visible: WindowService.shadowEnabled
-                title: qsTr("Shadow Blur Radius")
+                title: I18n.tr("Shadow Blur Radius")
                 value: WindowService.shadowRange
                 from: 0
                 to: 60
@@ -747,7 +747,7 @@ ColumnLayout {
             SettingDivider {}
 
             SettingSlider {
-                title: qsTr("Active Window Opacity")
+                title: I18n.tr("Active Window Opacity")
                 value: WindowService.activeOpacity
                 from: 0.4
                 to: 1.0
@@ -760,10 +760,10 @@ ColumnLayout {
             SettingPills {
                 currentValue: WindowService.activeOpacity
                 model: [
-                    { label: qsTr("100% Solid"), val: 1.0 },
-                    { label: qsTr("95% Subtle Translucency"), val: 0.95 },
-                    { label: qsTr("90% Glass"), val: 0.90 },
-                    { label: qsTr("80% Deep Glass"), val: 0.80 }
+                    { label: I18n.tr("100% Solid"), val: 1.0 },
+                    { label: I18n.tr("95% Subtle Translucency"), val: 0.95 },
+                    { label: I18n.tr("90% Glass"), val: 0.90 },
+                    { label: I18n.tr("80% Deep Glass"), val: 0.80 }
                 ]
                 onSelected: (val) => WindowService.updateSetting("activeOpacity", val)
             }
@@ -771,7 +771,7 @@ ColumnLayout {
             SettingDivider {}
 
             SettingSlider {
-                title: qsTr("Inactive Window Opacity")
+                title: I18n.tr("Inactive Window Opacity")
                 value: WindowService.inactiveOpacity
                 from: 0.4
                 to: 1.0
@@ -784,10 +784,10 @@ ColumnLayout {
             SettingPills {
                 currentValue: WindowService.inactiveOpacity
                 model: [
-                    { label: qsTr("100% Solid"), val: 1.0 },
-                    { label: qsTr("92% Subtle Translucency"), val: 0.92 },
-                    { label: qsTr("85% Glass"), val: 0.85 },
-                    { label: qsTr("75% Deep Glass"), val: 0.75 }
+                    { label: I18n.tr("100% Solid"), val: 1.0 },
+                    { label: I18n.tr("92% Subtle Translucency"), val: 0.92 },
+                    { label: I18n.tr("85% Glass"), val: 0.85 },
+                    { label: I18n.tr("75% Deep Glass"), val: 0.75 }
                 ]
                 onSelected: (val) => WindowService.updateSetting("inactiveOpacity", val)
             }

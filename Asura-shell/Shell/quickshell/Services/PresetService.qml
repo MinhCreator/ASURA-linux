@@ -355,7 +355,7 @@ Item {
                             if (parsed.status === "ok") {
                                 if (parsed.appliedId) {
                                     root.activePresetId = parsed.appliedId;
-                                    root.lastStatusMessage = qsTr("Preset restored successfully");
+                                    root.lastStatusMessage = I18n.tr("Preset restored successfully");
                                     var waitDyn = Boolean(parsed.appliedColorState && root.transitionActive);
                                     root._waitingForDynamicColors = waitDyn;
                                     root.reloadPresetServices(parsed.appliedModules, parsed.appliedColorState);
@@ -377,20 +377,20 @@ Item {
                                 } else if (parsed.deletedId) {
                                     if (root.activePresetId === parsed.deletedId)
                                         root.activePresetId = "";
-                                    root.lastStatusMessage = qsTr("Preset deleted");
+                                    root.lastStatusMessage = I18n.tr("Preset deleted");
                                     root.presets = (root.presets || []).filter(function(p) { return p && p.id !== parsed.deletedId; });
                                     root.presetDeleted(parsed.deletedId);
                                 } else if (parsed.exportedId) {
-                                    root.lastStatusMessage = qsTr("Preset exported to %1").arg(parsed.path || "");
+                                    root.lastStatusMessage = I18n.tr("Preset exported to %1").arg(parsed.path || "");
                                     root.presetExported(parsed.exportedId, parsed.path || "");
                                 } else if (parsed.imported) {
-                                    root.lastStatusMessage = qsTr("Preset '%1' imported").arg(parsed.imported.name || "");
+                                    root.lastStatusMessage = I18n.tr("Preset '%1' imported").arg(parsed.imported.name || "");
                                     var impList = (root.presets || []).filter(function(p) { return p && p.id !== parsed.imported.id; });
                                     impList.unshift(parsed.imported);
                                     root.presets = impList;
                                     root.presetImported(parsed.imported.id, parsed.imported.name || "");
                                 } else if (parsed.preset) {
-                                    root.lastStatusMessage = qsTr("Preset saved successfully");
+                                    root.lastStatusMessage = I18n.tr("Preset saved successfully");
                                     var current = (root.presets || []).filter(function(p) { return p && p.id !== parsed.preset.id; });
                                     current.unshift(parsed.preset);
                                     root.presets = current;

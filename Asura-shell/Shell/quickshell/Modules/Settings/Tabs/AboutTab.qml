@@ -42,7 +42,7 @@ ColumnLayout {
             `Disk: ${SystemMonitorService.diskUsedGb} GB / ${SystemMonitorService.diskTotalGb} GB`
         ].join("\n");
         Quickshell.execDetached(["sh", "-c", "printf '%s' \"$1\" | wl-copy", "_", text]);
-        root.showToast(qsTr("System specifications copied to clipboard!"), "content_copy");
+        root.showToast(I18n.tr("System specifications copied to clipboard!"), "content_copy");
     }
 
     Rectangle {
@@ -172,7 +172,7 @@ ColumnLayout {
                 spacing: 8
 
                 SettingButton {
-                    text: qsTr("Copy Specs")
+                    text: I18n.tr("Copy Specs")
                     icon: "content_copy"
                     variant: "secondary"
                     compact: true
@@ -180,7 +180,7 @@ ColumnLayout {
                 }
 
                 SettingButton {
-                    text: qsTr("Reload Shell")
+                    text: I18n.tr("Reload Shell")
                     icon: "refresh"
                     variant: "primary"
                     compact: true
@@ -199,10 +199,10 @@ ColumnLayout {
     SettingSectionHeader {
         id: hwHeader
         icon: "memory"
-        title: qsTr("Hardware & Specifications")
-        description: qsTr("Live telemetry for processor, graphics, memory, and storage")
+        title: I18n.tr("Hardware & Specifications")
+        description: I18n.tr("Live telemetry for processor, graphics, memory, and storage")
         collapsible: true
-        hint: qsTr("Displays live hardware usage percentages, temperatures, and storage metrics")
+        hint: I18n.tr("Displays live hardware usage percentages, temperatures, and storage metrics")
         targetContent: hwGrid
     }
 
@@ -215,56 +215,56 @@ ColumnLayout {
 
         AboutCard {
             icon: "memory"
-            label: qsTr("Processor (CPU)")
+            label: I18n.tr("Processor (CPU)")
             value: SystemMonitorService.cpuModel
             subtitle: SystemMonitorService.cpuCores + " Cores • " + SystemMonitorService.cpuTemp + "°C • " + Math.round(SystemMonitorService.cpuPercent) + "% load"
             progress: SystemMonitorService.cpuPercent / 100.0
             copyText: SystemMonitorService.cpuModel
             accentColor: Colors.cfg.primary
-            onCopied: (t) => root.showToast(qsTr("CPU model copied"), "content_copy")
+            onCopied: (t) => root.showToast(I18n.tr("CPU model copied"), "content_copy")
         }
 
         AboutCard {
             icon: "videogame_asset"
-            label: qsTr("Graphics (GPU)")
+            label: I18n.tr("Graphics (GPU)")
             value: SystemMonitorService.gpuName
             subtitle: (SystemMonitorService.gpuTemp > 0 ? (SystemMonitorService.gpuTemp + "°C • ") : "") + Math.round(SystemMonitorService.gpuPercent) + "% load" + (SystemMonitorService.gpuTotalGb > 0 ? (" • " + SystemMonitorService.gpuUsedGb + "/" + SystemMonitorService.gpuTotalGb + " GB") : "")
             progress: SystemMonitorService.gpuPercent / 100.0
             copyText: SystemMonitorService.gpuName
             accentColor: Colors.cfg.secondary
-            onCopied: (t) => root.showToast(qsTr("GPU model copied"), "content_copy")
+            onCopied: (t) => root.showToast(I18n.tr("GPU model copied"), "content_copy")
         }
 
         AboutCard {
             icon: "memory"
-            label: qsTr("System Memory")
+            label: I18n.tr("System Memory")
             value: SystemMonitorService.memUsedGb + " GB / " + SystemMonitorService.memTotalGb + " GB"
             subtitle: Math.round(SystemMonitorService.memPercent) + "% used" + (SystemMonitorService.swapPercent > 0 ? (" • Swap " + Math.round(SystemMonitorService.swapPercent) + "%") : "")
             progress: SystemMonitorService.memPercent / 100.0
             copyText: SystemMonitorService.memUsedGb + " GB / " + SystemMonitorService.memTotalGb + " GB"
             accentColor: Colors.cfg.primary
-            onCopied: (t) => root.showToast(qsTr("Memory info copied"), "content_copy")
+            onCopied: (t) => root.showToast(I18n.tr("Memory info copied"), "content_copy")
         }
 
         AboutCard {
             icon: "hard_drive"
-            label: qsTr("Root Storage (/)")
+            label: I18n.tr("Root Storage (/)")
             value: SystemMonitorService.diskUsedGb + " GB / " + SystemMonitorService.diskTotalGb + " GB"
             subtitle: SystemMonitorService.diskFreeGb + " GB free (" + Math.round(SystemMonitorService.diskPercent) + "% used)"
             progress: SystemMonitorService.diskPercent / 100.0
             copyText: SystemMonitorService.diskUsedGb + " GB / " + SystemMonitorService.diskTotalGb + " GB"
             accentColor: Colors.cfg.tertiary
-            onCopied: (t) => root.showToast(qsTr("Storage info copied"), "content_copy")
+            onCopied: (t) => root.showToast(I18n.tr("Storage info copied"), "content_copy")
         }
     }
 
     SettingSectionHeader {
         id: swHeader
         icon: "terminal"
-        title: qsTr("Software & Desktop Environment")
-        description: qsTr("Compositor, kernel build, user shell, and package manager")
+        title: I18n.tr("Software & Desktop Environment")
+        description: I18n.tr("Compositor, kernel build, user shell, and package manager")
         collapsible: true
-        hint: qsTr("Software environment and package management details")
+        hint: I18n.tr("Software environment and package management details")
         targetContent: swGrid
     }
 
@@ -277,72 +277,72 @@ ColumnLayout {
 
         AboutCard {
             icon: "laptop"
-            label: qsTr("Operating System")
+            label: I18n.tr("Operating System")
             value: SystemMonitorService.distroName
             subtitle: (SystemMonitorService.arch || "x86_64") + " • Host: " + (SystemMonitorService.hostName || "localhost")
             copyText: SystemMonitorService.distroName
             accentColor: Colors.cfg.primary
-            onCopied: (t) => root.showToast(qsTr("OS info copied"), "content_copy")
+            onCopied: (t) => root.showToast(I18n.tr("OS info copied"), "content_copy")
         }
 
         AboutCard {
             icon: "desktop_windows"
-            label: qsTr("Window Manager")
+            label: I18n.tr("Window Manager")
             value: SystemMonitorService.wmVersion || "Hyprland"
-            subtitle: qsTr("Wayland display server compositor")
+            subtitle: I18n.tr("Wayland display server compositor")
             copyText: SystemMonitorService.wmVersion || "Hyprland"
             accentColor: Colors.cfg.secondary
-            onCopied: (t) => root.showToast(qsTr("WM version copied"), "content_copy")
+            onCopied: (t) => root.showToast(I18n.tr("WM version copied"), "content_copy")
         }
 
         AboutCard {
             icon: "terminal"
-            label: qsTr("Linux Kernel")
+            label: I18n.tr("Linux Kernel")
             value: SystemMonitorService.kernelVersion || "Loading..."
-            subtitle: qsTr("Core system kernel build")
+            subtitle: I18n.tr("Core system kernel build")
             copyText: SystemMonitorService.kernelVersion
             accentColor: Colors.cfg.tertiary
-            onCopied: (t) => root.showToast(qsTr("Kernel version copied"), "content_copy")
+            onCopied: (t) => root.showToast(I18n.tr("Kernel version copied"), "content_copy")
         }
 
         AboutCard {
             icon: "widgets"
-            label: qsTr("Packages")
+            label: I18n.tr("Packages")
             value: SystemMonitorService.packageCount || "Loading..."
-            subtitle: qsTr("Installed packages in package manager")
+            subtitle: I18n.tr("Installed packages in package manager")
             copyText: SystemMonitorService.packageCount
             accentColor: Colors.cfg.primary
-            onCopied: (t) => root.showToast(qsTr("Packages count copied"), "content_copy")
+            onCopied: (t) => root.showToast(I18n.tr("Packages count copied"), "content_copy")
         }
 
         AboutCard {
             icon: "terminal"
-            label: qsTr("Default Shell")
+            label: I18n.tr("Default Shell")
             value: SystemMonitorService.userShell || "bash"
-            subtitle: qsTr("Interactive command interpreter")
+            subtitle: I18n.tr("Interactive command interpreter")
             copyText: SystemMonitorService.userShell
             accentColor: Colors.cfg.secondary
-            onCopied: (t) => root.showToast(qsTr("Shell name copied"), "content_copy")
+            onCopied: (t) => root.showToast(I18n.tr("Shell name copied"), "content_copy")
         }
 
         AboutCard {
             icon: "schedule"
-            label: qsTr("System Uptime")
+            label: I18n.tr("System Uptime")
             value: SystemMonitorService.uptimeStr || "Loading..."
-            subtitle: qsTr("Time elapsed since system startup")
+            subtitle: I18n.tr("Time elapsed since system startup")
             copyText: SystemMonitorService.uptimeStr
             accentColor: Colors.cfg.tertiary
-            onCopied: (t) => root.showToast(qsTr("Uptime copied"), "content_copy")
+            onCopied: (t) => root.showToast(I18n.tr("Uptime copied"), "content_copy")
         }
     }
 
     SettingSectionHeader {
         id: updateHeader
         icon: "update"
-        title: qsTr("Software Updates")
-        description: qsTr("System releases, update channel and automatic update preferences")
+        title: I18n.tr("Software Updates")
+        description: I18n.tr("System releases, update channel and automatic update preferences")
         collapsible: true
-        hint: qsTr("Check for Asura Shell updates and configure automatic background updates")
+        hint: I18n.tr("Check for Asura Shell updates and configure automatic background updates")
         targetContent: updateCard
     }
 
@@ -403,7 +403,7 @@ ColumnLayout {
                         spacing: 8
 
                         Text {
-                            text: qsTr("Asura Shell Updates")
+                            text: I18n.tr("Asura Shell Updates")
                             font.pixelSize: 15
                             font.bold: true
                             font.family: "Google Sans"
@@ -425,10 +425,10 @@ ColumnLayout {
                                 id: badgeText
                                 anchors.centerIn: parent
                                 text: {
-                                    if (UpdateService.updating) return qsTr("Updating...");
-                                    if (UpdateService.checking) return qsTr("Checking...");
-                                    if (UpdateService.updateAvailable) return qsTr("Update Available");
-                                    return qsTr("Up to Date");
+                                    if (UpdateService.updating) return I18n.tr("Updating...");
+                                    if (UpdateService.checking) return I18n.tr("Checking...");
+                                    if (UpdateService.updateAvailable) return I18n.tr("Update Available");
+                                    return I18n.tr("Up to Date");
                                 }
                                 font.pixelSize: 10
                                 font.bold: true
@@ -444,7 +444,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: UpdateService.statusMessage + (UpdateService.lastCheckStr !== "" ? (" • " + qsTr("Last checked at %1").arg(UpdateService.lastCheckStr)) : "")
+                        text: UpdateService.statusMessage + (UpdateService.lastCheckStr !== "" ? (" • " + I18n.tr("Last checked at %1").arg(UpdateService.lastCheckStr)) : "")
                         font.pixelSize: 11
                         font.family: "Google Sans"
                         color: root.textMuted
@@ -491,7 +491,7 @@ ColumnLayout {
                             spacing: 1
 
                             Text {
-                                text: qsTr("INSTALLED VERSION")
+                                text: I18n.tr("INSTALLED VERSION")
                                 font.pixelSize: 10
                                 font.bold: true
                                 font.family: "Google Sans"
@@ -562,7 +562,7 @@ ColumnLayout {
                             spacing: 1
 
                             Text {
-                                text: qsTr("LATEST VERSION")
+                                text: I18n.tr("LATEST VERSION")
                                 font.pixelSize: 10
                                 font.bold: true
                                 font.family: "Google Sans"
@@ -586,7 +586,7 @@ ColumnLayout {
                 spacing: 10
 
                 SettingButton {
-                    text: UpdateService.checking ? qsTr("Checking...") : qsTr("Check for Updates")
+                    text: UpdateService.checking ? I18n.tr("Checking...") : I18n.tr("Check for Updates")
                     icon: "refresh"
                     variant: "secondary"
                     compact: true
@@ -597,26 +597,26 @@ ColumnLayout {
                 }
 
                 SettingButton {
-                    text: UpdateService.updating ? qsTr("Updating...") : qsTr("Update Now")
+                    text: UpdateService.updating ? I18n.tr("Updating...") : I18n.tr("Update Now")
                     icon: "system_update"
                     variant: "primary"
                     compact: true
                     disabled: UpdateService.updating || UpdateService.rollingBack || (!UpdateService.updateAvailable && !UpdateService.checking)
                     onClicked: {
-                        root.showToast(qsTr("Starting update process..."), "system_update");
+                        root.showToast(I18n.tr("Starting update process..."), "system_update");
                         UpdateService.applyUpdate();
                     }
                 }
 
                 SettingButton {
                     visible: UpdateService.hasBackup
-                    text: UpdateService.rollingBack ? qsTr("Restoring...") : (UpdateService.backupVersion !== "" ? qsTr("Restore %1").arg(UpdateService.backupVersion) : qsTr("Rollback"))
+                    text: UpdateService.rollingBack ? I18n.tr("Restoring...") : (UpdateService.backupVersion !== "" ? I18n.tr("Restore %1").arg(UpdateService.backupVersion) : I18n.tr("Rollback"))
                     icon: "history"
                     variant: "secondary"
                     compact: true
                     disabled: UpdateService.checking || UpdateService.updating || UpdateService.rollingBack
                     onClicked: {
-                        root.showToast(qsTr("Restoring previous version..."), "history");
+                        root.showToast(I18n.tr("Restoring previous version..."), "history");
                         UpdateService.rollbackUpdate();
                     }
                 }
@@ -704,7 +704,7 @@ ColumnLayout {
                         var textContent = bulletMatch ? bulletMatch[1].trim() : line;
                         if (!current) {
                             current = {
-                                title: qsTr("Highlights"),
+                                title: I18n.tr("Highlights"),
                                 items: []
                             };
                             sections.push(current);
@@ -758,7 +758,7 @@ ColumnLayout {
                             }
 
                             Text {
-                                text: qsTr("What's New in %1").arg(UpdateService.latestVersion)
+                                text: I18n.tr("What's New in %1").arg(UpdateService.latestVersion)
                                 font.family: "Google Sans"
                                 font.pixelSize: 12
                                 font.bold: true
@@ -768,7 +768,7 @@ ColumnLayout {
                             Item { Layout.fillWidth: true }
 
                             Text {
-                                text: releaseNotesCard.expanded ? qsTr("Hide") : qsTr("Show")
+                                text: releaseNotesCard.expanded ? I18n.tr("Hide") : I18n.tr("Show")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 font.weight: Font.Medium
@@ -911,14 +911,14 @@ ColumnLayout {
 
             SettingToggle {
                 icon: "autorenew"
-                title: qsTr("Automatic Updates")
-                description: qsTr("Periodically check for updates in background and automatically apply new releases")
-                hint: qsTr("Checks every 12-24h using a low-overhead cached probe and automatically pulls improvements")
+                title: I18n.tr("Automatic Updates")
+                description: I18n.tr("Periodically check for updates in background and automatically apply new releases")
+                hint: I18n.tr("Checks every 12-24h using a low-overhead cached probe and automatically pulls improvements")
                 checked: Config.cfg.autoUpdate
                 onToggled: (newState) => {
                     Config.cfg.autoUpdate = newState;
                     Config.save();
-                    root.showToast(newState ? qsTr("Automatic updates enabled") : qsTr("Automatic updates disabled"), "autorenew");
+                    root.showToast(newState ? I18n.tr("Automatic updates enabled") : I18n.tr("Automatic updates disabled"), "autorenew");
                 }
             }
         }
@@ -927,10 +927,10 @@ ColumnLayout {
     SettingSectionHeader {
         id: asuraHeader
         icon: "info"
-        title: qsTr("About Asura Shell")
-        description: qsTr("Reactive Wayland shell engine powered by Quickshell & Qt 6")
+        title: I18n.tr("About Asura Shell")
+        description: I18n.tr("Reactive Wayland shell engine powered by Quickshell & Qt 6")
         collapsible: true
-        hint: qsTr("Quick links to configuration files, directories, and documentation")
+        hint: I18n.tr("Quick links to configuration files, directories, and documentation")
         targetContent: asuraCard
     }
 
@@ -979,7 +979,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: qsTr("Modern, reactive desktop shell for Hyprland • Quickshell & Qt 6")
+                        text: I18n.tr("Modern, reactive desktop shell for Hyprland • Quickshell & Qt 6")
                         font.pixelSize: 10
                         font.family: "Google Sans"
                         color: root.textMuted
@@ -994,7 +994,7 @@ ColumnLayout {
                 spacing: 10
 
                 SettingButton {
-                    text: qsTr("Config Directory")
+                    text: I18n.tr("Config Directory")
                     icon: "folder"
                     variant: "secondary"
                     compact: true
@@ -1004,7 +1004,7 @@ ColumnLayout {
                 }
 
                 SettingButton {
-                    text: qsTr("Shell Source")
+                    text: I18n.tr("Shell Source")
                     icon: "code"
                     variant: "secondary"
                     compact: true
@@ -1016,7 +1016,7 @@ ColumnLayout {
                 Item { Layout.fillWidth: true }
 
                 SettingButton {
-                    text: qsTr("View Keybinds")
+                    text: I18n.tr("View Keybinds")
                     icon: "keyboard"
                     variant: "primary"
                     compact: true
@@ -1030,14 +1030,14 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "schedule"
-        title: qsTr("Clock & Time Format")
-        description: qsTr("Time standard (12h / 24h) and calendar week configuration")
+        title: I18n.tr("Clock & Time Format")
+        description: I18n.tr("Time standard (12h / 24h) and calendar week configuration")
     }
 
     SettingCard {
         SettingToggle {
             icon: "schedule"
-            title: qsTr("24-Hour Time Format")
+            title: I18n.tr("24-Hour Time Format")
             checked: !!(Config.cfg && Config.cfg.clock24h)
             onToggled: (newState) => {
                 Config.cfg.clock24h = newState;
@@ -1049,7 +1049,7 @@ ColumnLayout {
 
         SettingToggle {
             icon: "calendar_month"
-            title: qsTr("Start Week on Monday")
+            title: I18n.tr("Start Week on Monday")
             checked: !!(Config.cfg && Config.cfg.weekStartsOnMonday)
             onToggled: (newState) => {
                 Config.cfg.weekStartsOnMonday = newState;
@@ -1060,8 +1060,8 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "videocam"
-        title: qsTr("Desktop & System Paths")
-        description: qsTr("Directories and file paths for system screen recordings and media captures")
+        title: I18n.tr("Desktop & System Paths")
+        description: I18n.tr("Directories and file paths for system screen recordings and media captures")
     }
 
     SettingCard {
@@ -1081,7 +1081,7 @@ ColumnLayout {
                 spacing: 2
 
                 Text {
-                    text: qsTr("Screen Recordings Folder")
+                    text: I18n.tr("Screen Recordings Folder")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.bold: true
@@ -1100,7 +1100,7 @@ ColumnLayout {
 
             SettingButton {
                 icon: "folder_open"
-                text: qsTr("Browse")
+                text: I18n.tr("Browse")
                 variant: "secondary"
                 compact: true
                 onClicked: root.selectRecordingsFolderProc.running = true

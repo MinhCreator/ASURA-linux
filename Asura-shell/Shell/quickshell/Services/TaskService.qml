@@ -35,10 +35,10 @@ Singleton {
     }
 
     function getPriorityLabel(p) {
-        if (p === "high") return "High";
-        if (p === "medium") return "Medium";
-        if (p === "low") return "Low";
-        return "Normal";
+        if (p === "high") return I18n.tr("High");
+        if (p === "medium") return I18n.tr("Medium");
+        if (p === "low") return I18n.tr("Low");
+        return I18n.tr("Normal");
     }
 
     function getNextPriority(p) {

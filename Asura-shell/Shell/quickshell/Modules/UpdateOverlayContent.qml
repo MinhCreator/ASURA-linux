@@ -14,8 +14,8 @@ Item {
     property string stageId: "preparing"
     property string stageMessage: ""
     property string errorMessage: ""
-    property string currentVersion: "v1.1.1"
-    property string targetVersion: "v1.1.1"
+    property string currentVersion: "v1.1.2"
+    property string targetVersion: "v1.1.2"
     property string updateBranch: "main"
     property bool isPrimaryMonitor: true
     property real previewStaticCurtain: -1.0
@@ -352,12 +352,12 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 text: {
                     if (contentRoot.isError)
-                        return contentRoot.operationKind === "rollback" ? qsTr("Rollback Failed") : qsTr("Update Failed");
+                        return contentRoot.operationKind === "rollback" ? I18n.tr("Rollback Failed") : I18n.tr("Update Failed");
                     if (contentRoot.isComplete)
-                        return contentRoot.operationKind === "rollback" ? qsTr("Rollback Complete") : qsTr("Asura Updated");
+                        return contentRoot.operationKind === "rollback" ? I18n.tr("Rollback Complete") : I18n.tr("Asura Updated");
                     return contentRoot.operationKind === "rollback"
-                        ? qsTr("Restoring Asura Shell")
-                        : qsTr("Updating Asura Shell");
+                        ? I18n.tr("Restoring Asura Shell")
+                        : I18n.tr("Updating Asura Shell");
                 }
                 font.family: "Montserrat"
                 font.pixelSize: Math.max(18, Math.round(38 * contentRoot.uiScale))
@@ -584,8 +584,8 @@ Item {
                 maximumLineCount: 2
                 elide: Text.ElideRight
                 text: contentRoot.isError
-                    ? (contentRoot.errorMessage !== "" ? contentRoot.errorMessage : qsTr("Could not complete update. Check 'asura update' in terminal."))
-                    : (contentRoot.stageMessage !== "" ? contentRoot.stageMessage : qsTr("Preparing update..."))
+                    ? (contentRoot.errorMessage !== "" ? contentRoot.errorMessage : I18n.tr("Could not complete update. Check 'asura update' in terminal."))
+                    : (contentRoot.stageMessage !== "" ? contentRoot.stageMessage : I18n.tr("Preparing update..."))
                 font.family: "Google Sans"
                 font.pixelSize: Math.max(12, Math.round(17 * contentRoot.uiScale))
                 font.weight: Font.Medium
@@ -655,7 +655,7 @@ Item {
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("Try Again")
+                        text: I18n.tr("Try Again")
                         font.family: "Google Sans"
                         font.pixelSize: Math.max(13, Math.round(16 * contentRoot.uiScale))
                         font.weight: Font.Bold
@@ -689,7 +689,7 @@ Item {
                 Text {
                     id: dismissTxt
                     anchors.centerIn: parent
-                    text: qsTr("Dismiss")
+                    text: I18n.tr("Dismiss")
                     font.family: "Google Sans"
                     font.pixelSize: Math.max(13, Math.round(16 * contentRoot.uiScale))
                     font.weight: Font.DemiBold

@@ -135,9 +135,9 @@ Item {
                                         id: zoneBadgeText
                                         anchors.centerIn: parent
                                         text: {
-                                            if (root.activeConfigZone === "left") return qsTr("Left Zone");
-                                            if (root.activeConfigZone === "center") return qsTr("Center Zone");
-                                            return qsTr("Right Zone");
+                                            if (root.activeConfigZone === "left") return I18n.tr("Left Zone");
+                                            if (root.activeConfigZone === "center") return I18n.tr("Center Zone");
+                                            return I18n.tr("Right Zone");
                                         }
                                         font.pixelSize: 9
                                         font.bold: true
@@ -174,8 +174,8 @@ Item {
 
                         SettingToggle {
                             icon: appletConfigModalRoot.currentAppletHasCapsule ? "crop_din" : "crop_free"
-                            title: qsTr("Capsule Background")
-                            description: qsTr("Enclose inside status capsule pill. Consecutive capsule applets merge into sleek connected pills.")
+                            title: I18n.tr("Capsule Background")
+                            description: I18n.tr("Enclose inside status capsule pill. Consecutive capsule applets merge into sleek connected pills.")
                             checked: appletConfigModalRoot.currentAppletHasCapsule
                             onToggled: (val) => appletConfigModalRoot.toggleCapsule()
                         }
@@ -190,7 +190,7 @@ Item {
                             Layout.fillWidth: true
 
                             SettingSectionHeader {
-                                title: qsTr("Workspace Switcher Configuration")
+                                title: I18n.tr("Workspace Switcher Configuration")
                                 icon: "space_dashboard"
                                 extraContent: Rectangle {
                                     implicitWidth: modalWsPreviewRow.implicitWidth + 14
@@ -206,7 +206,7 @@ Item {
                                         spacing: 5
 
                                         Text {
-                                            text: qsTr("Preview:")
+                                            text: I18n.tr("Preview:")
                                             font.pixelSize: 9
                                             font.family: "Google Sans"
                                             color: root.textMuted
@@ -244,8 +244,8 @@ Item {
                             SettingDivider { Layout.fillWidth: true }
 
                             SettingSlider {
-                                title: qsTr("Default Workspaces Count")
-                                description: qsTr("Number of default visible workspaces on the bar")
+                                title: I18n.tr("Default Workspaces Count")
+                                description: I18n.tr("Number of default visible workspaces on the bar")
                                 from: 1
                                 to: 10
                                 stepSize: 1
@@ -260,8 +260,8 @@ Item {
                             SettingDivider { Layout.fillWidth: true }
 
                             SettingToggle {
-                                title: qsTr("Workspace Numbering")
-                                description: qsTr("Display numbers inside the active and hovered workspace nodes")
+                                title: I18n.tr("Workspace Numbering")
+                                description: I18n.tr("Display numbers inside the active and hovered workspace nodes")
                                 checked: Boolean(Config.cfg && Config.cfg.workspacesShowNumbers)
                                 onToggled: (val) => {
                                     Config.cfg.workspacesShowNumbers = val;
@@ -277,8 +277,8 @@ Item {
                             SettingPills {
                                 visible: Config.cfg && Config.cfg.workspacesShowNumbers
                                 model: [
-                                    { id: "roman", label: qsTr("Roman (I, II)") },
-                                    { id: "common", label: qsTr("Common (1, 2)") }
+                                    { id: "roman", label: I18n.tr("Roman (I, II)") },
+                                    { id: "common", label: I18n.tr("Common (1, 2)") }
                                 ]
                                 currentValue: (Config.cfg && Config.cfg.workspacesNumberStyle) ? Config.cfg.workspacesNumberStyle : "roman"
                                 onSelected: (val) => {
@@ -290,8 +290,8 @@ Item {
                             SettingDivider { Layout.fillWidth: true }
 
                             SettingToggle {
-                                title: qsTr("Follow Bar Curvature")
-                                description: qsTr("Match workspace indicator corners to the bar curvature instead of always circular")
+                                title: I18n.tr("Follow Bar Curvature")
+                                description: I18n.tr("Match workspace indicator corners to the bar curvature instead of always circular")
                                 checked: (Config.cfg && Config.cfg.workspacesFollowBarRadius !== undefined) ? Config.cfg.workspacesFollowBarRadius : true
                                 onToggled: (val) => {
                                     Config.cfg.workspacesFollowBarRadius = val;
@@ -310,7 +310,7 @@ Item {
                             Layout.fillWidth: true
 
                             SettingSectionHeader {
-                                title: qsTr("Clock Display Format")
+                                title: I18n.tr("Clock Display Format")
                                 icon: "schedule"
                                 extraContent: Rectangle {
                                     Layout.maximumWidth: 210
@@ -330,7 +330,7 @@ Item {
                                         spacing: 5
 
                                         Text {
-                                            text: qsTr("Preview:")
+                                            text: I18n.tr("Preview:")
                                             font.pixelSize: 9
                                             font.family: "Google Sans"
                                             color: root.textMuted
@@ -370,11 +370,11 @@ Item {
 
                                 Repeater {
                                     model: [
-                                        { id: "time_calendar", label: qsTr("Calendar & Time") },
-                                        { id: "time_only", label: qsTr("Only Time") },
-                                        { id: "time_day", label: qsTr("Day & Time") },
-                                        { id: "time_day_month", label: qsTr("Day, Month & Time") },
-                                        { id: "time_full", label: qsTr("Full Date") }
+                                        { id: "time_calendar", label: I18n.tr("Calendar & Time") },
+                                        { id: "time_only", label: I18n.tr("Only Time") },
+                                        { id: "time_day", label: I18n.tr("Day & Time") },
+                                        { id: "time_day_month", label: I18n.tr("Day, Month & Time") },
+                                        { id: "time_full", label: I18n.tr("Full Date") }
                                     ]
 
                                     delegate: Rectangle {
@@ -420,8 +420,8 @@ Item {
                             SettingDivider { Layout.fillWidth: true }
 
                             SettingToggle {
-                                title: qsTr("24-Hour Time Format")
-                                description: qsTr("Show 16:30 instead of 04:30 PM")
+                                title: I18n.tr("24-Hour Time Format")
+                                description: I18n.tr("Show 16:30 instead of 04:30 PM")
                                 checked: Boolean(Config.cfg && Config.cfg.clock24h)
                                 onToggled: (val) => {
                                     Config.cfg.clock24h = val;
@@ -436,8 +436,8 @@ Item {
 
                             SettingToggle {
                                 visible: ((Config.cfg && Config.cfg.clockFormat) ? Config.cfg.clockFormat : "time_calendar") !== "time_only"
-                                title: qsTr("Invert Date & Time Order")
-                                description: qsTr("Show time before date (default places time on the right)")
+                                title: I18n.tr("Invert Date & Time Order")
+                                description: I18n.tr("Show time before date (default places time on the right)")
                                 checked: Boolean(Config.cfg && Config.cfg.clockTimeFirst)
                                 onToggled: (val) => {
                                     Config.cfg.clockTimeFirst = val;
@@ -456,15 +456,15 @@ Item {
                             Layout.fillWidth: true
 
                             SettingSectionHeader {
-                                title: qsTr("Resource Display Mode")
+                                title: I18n.tr("Resource Display Mode")
                                 icon: "memory"
                             }
 
                             SettingDivider { Layout.fillWidth: true }
 
                             SettingToggle {
-                                title: qsTr("Hide Percentage / Values")
-                                description: qsTr("Show only the circular progress ring and icon, hiding numeric labels")
+                                title: I18n.tr("Hide Percentage / Values")
+                                description: I18n.tr("Show only the circular progress ring and icon, hiding numeric labels")
                                 checked: Boolean(Config.cfg && Config.cfg.hardwareHidePercent)
                                 onToggled: (val) => {
                                     Config.cfg.hardwareHidePercent = val;
@@ -475,8 +475,8 @@ Item {
                             SettingDivider { Layout.fillWidth: true }
 
                             SettingToggle {
-                                title: qsTr("Show Absolute Values instead of Percentages")
-                                description: qsTr("Display real units (e.g. GBs used for RAM and Disk, °C/GHz for CPU and GPU)")
+                                title: I18n.tr("Show Absolute Values instead of Percentages")
+                                description: I18n.tr("Display real units (e.g. GBs used for RAM and Disk, °C/GHz for CPU and GPU)")
                                 checked: Boolean(Config.cfg && Config.cfg.hardwareShowAbsolute)
                                 onToggled: (val) => {
                                     Config.cfg.hardwareShowAbsolute = val;
@@ -516,7 +516,7 @@ Item {
                                 spacing: 2
 
                                 Text {
-                                    text: qsTr("Advanced Launcher Configuration")
+                                    text: I18n.tr("Advanced Launcher Configuration")
                                     font.pixelSize: 11
                                     font.bold: true
                                     font.family: "Google Sans"
@@ -524,7 +524,7 @@ Item {
                                 }
 
                                 Text {
-                                    text: qsTr("Configure launcher mode (Classic, Compact, Zen) and position in the Launcher tab.")
+                                    text: I18n.tr("Configure launcher mode (Classic, Compact, Zen) and position in the Launcher tab.")
                                     font.pixelSize: 9
                                     font.family: "Google Sans"
                                     color: Colors.cfg.textSecondary
@@ -532,7 +532,7 @@ Item {
                             }
 
                             SettingButton {
-                                text: qsTr("Open Tab")
+                                text: I18n.tr("Open Tab")
                                 icon: "arrow_forward"
                                 variant: "secondary"
                                 compact: true
@@ -551,7 +551,7 @@ Item {
                         Item { Layout.fillWidth: true }
 
                         SettingButton {
-                            text: qsTr("Done")
+                            text: I18n.tr("Done")
                             variant: "primary"
                             onClicked: root.closeAppletConfigModal()
                         }

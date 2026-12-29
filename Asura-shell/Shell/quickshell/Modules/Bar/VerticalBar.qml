@@ -313,7 +313,7 @@ PanelWindow {
     }
 
     readonly property bool hoverMenusEnabled: (Config.cfg && Config.cfg.barHoverMenusEnabled !== undefined) ? Config.cfg.barHoverMenusEnabled : false
-    readonly property var hoverEligibleMenus: ["volume", "brightness", "clipboard", "bluetooth", "wifi", "battery", "power"]
+    readonly property var hoverEligibleMenus: ["volume", "brightness", "clipboard", "bluetooth", "wifi", "battery", "power", "clock"]
     function isMenuHoverEligible(name) {
         return hoverEligibleMenus.indexOf(name) !== -1;
     }
@@ -542,6 +542,7 @@ PanelWindow {
         case "bluetooth":
         case "wifi":
         case "battery":
+        case "clock":
             return 360;
         case "power":
             return 236;
@@ -562,6 +563,8 @@ PanelWindow {
             return 440;
         case "battery":
             return 420;
+        case "clock":
+            return 468;
         case "power":
             return 236;
         case "brightness":
@@ -1386,7 +1389,18 @@ PanelWindow {
     Component {
         id: clockComponent
 
-        Clock {}
+        Clock {
+            id: clockWidget
+            Component.onCompleted: root.registerWidgetItem("clock", clockWidget)
+            Component.onDestruction: root.unregisterWidgetItem("clock", clockWidget)
+
+            onClicked: {
+                root.toggleWidgetMenu("clock", parent ? parent.targetZone : "right", clockWidget);
+            }
+            onIsHoveredChanged: {
+                root.handleWidgetHover("clock", parent ? parent.targetZone : "right", clockWidget, isHovered);
+            }
+        }
     }
 
     Component {

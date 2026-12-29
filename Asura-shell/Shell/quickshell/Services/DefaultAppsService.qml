@@ -71,7 +71,7 @@ Item {
                 try {
                     var parsed = JSON.parse(data.trim());
                     if (parsed && parsed.status === "ok") {
-                        root.lastStatus = qsTr("Hyprland variables and default apps updated");
+                        root.lastStatus = I18n.tr("Hyprland variables and default apps updated");
                         root.settingsApplied();
                     }
                 } catch (e) {

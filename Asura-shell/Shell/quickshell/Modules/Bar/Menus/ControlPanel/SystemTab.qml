@@ -159,7 +159,7 @@ Rectangle {
 
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                text: SystemMonitorService.cpuCores + " Cores"
+                                text: SystemMonitorService.cpuCores + " " + I18n.tr("Cores")
                                 font.family: "Google Sans"
                                 font.pixelSize: 10
                                 font.bold: true
@@ -230,7 +230,7 @@ Rectangle {
                         }
 
                         Text {
-                            text: SystemMonitorService.swapPercent > 0 ? ("Swap: " + SystemMonitorService.swapPercent.toFixed(0) + "%") : "Normal"
+                            text: SystemMonitorService.swapPercent > 0 ? (I18n.tr("Swap") + ": " + SystemMonitorService.swapPercent.toFixed(0) + "%") : I18n.tr("Normal")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             font.bold: true
@@ -279,7 +279,7 @@ Rectangle {
 
                     Text {
                         Layout.fillWidth: true
-                        text: (SystemMonitorService.memTotalGb - SystemMonitorService.memUsedGb).toFixed(1) + " GB Free"
+                        text: (SystemMonitorService.memTotalGb - SystemMonitorService.memUsedGb).toFixed(1) + " GB " + I18n.tr("Free")
                         font.family: "Google Sans"
                         font.pixelSize: 10
                         color: root.textMuted
@@ -373,7 +373,7 @@ Rectangle {
 
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                text: SystemMonitorService.gpuAvailable && SystemMonitorService.gpuTotalGb > 0 ? (SystemMonitorService.gpuUsedGb.toFixed(1) + " / " + SystemMonitorService.gpuTotalGb.toFixed(1) + " GB") : (SystemMonitorService.gpuAvailable ? "Active" : "0.0 / 0.0 GB")
+                                text: SystemMonitorService.gpuAvailable && SystemMonitorService.gpuTotalGb > 0 ? (SystemMonitorService.gpuUsedGb.toFixed(1) + " / " + SystemMonitorService.gpuTotalGb.toFixed(1) + " GB") : (SystemMonitorService.gpuAvailable ? I18n.tr("Active") : "0.0 / 0.0 GB")
                                 font.family: "Google Sans"
                                 font.pixelSize: 9
                                 font.bold: true
@@ -386,7 +386,7 @@ Rectangle {
 
                     Text {
                         Layout.fillWidth: true
-                        text: SystemMonitorService.gpuAvailable ? SystemMonitorService.gpuName : "No dedicated GPU"
+                        text: SystemMonitorService.gpuAvailable ? SystemMonitorService.gpuName : I18n.tr("No dedicated GPU")
                         font.family: "Google Sans"
                         font.pixelSize: 10
                         color: root.textMuted
@@ -424,7 +424,7 @@ Rectangle {
                     spacing: 8
 
                     Text {
-                        text: "Top Active Processes"
+                        text: I18n.tr("Top Active Processes")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.bold: true

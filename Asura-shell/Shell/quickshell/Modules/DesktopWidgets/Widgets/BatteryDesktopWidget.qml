@@ -51,10 +51,10 @@ Item {
     readonly property bool hasHostBattery: previewMode ? true : PowerProfileService.hasBattery
     readonly property int hostPercent: previewMode ? 82 : PowerProfileService.batteryPercent
     readonly property bool isCharging: previewMode ? true : PowerProfileService.isCharging
-    readonly property string timeStr: previewMode ? qsTr("28m until full") : PowerProfileService.formattedTimeEstimate
+    readonly property string timeStr: previewMode ? I18n.tr("28m until full") : PowerProfileService.formattedTimeEstimate
     readonly property string profileId: previewMode ? "balanced" : PowerProfileService.currentProfile
-    readonly property string profileLabel: profileId === "performance" ? qsTr("Performance")
-        : (profileId === "power-saver" ? qsTr("Power Saver") : qsTr("Balanced"))
+    readonly property string profileLabel: profileId === "performance" ? I18n.tr("Performance")
+        : (profileId === "power-saver" ? I18n.tr("Power Saver") : I18n.tr("Balanced"))
     readonly property string profileIcon: profileId === "performance" ? "speed"
         : (profileId === "power-saver" ? "eco" : "balance")
 
@@ -96,7 +96,7 @@ Item {
         var list = [];
         if (hasHostBattery) {
             list.push({
-                "name": qsTr("System"),
+                "name": I18n.tr("System"),
                 "pct": hostPercent,
                 "icon": isCharging ? "bolt" : "laptop_mac",
                 "charging": isCharging
@@ -111,7 +111,7 @@ Item {
             });
         }
         if (list.length === 0) {
-            list.push({ "name": qsTr("AC Power"), "pct": 100, "icon": "power", "charging": true });
+            list.push({ "name": I18n.tr("AC Power"), "pct": 100, "icon": "power", "charging": true });
         }
         return list;
     }
@@ -387,7 +387,7 @@ Item {
                         }
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: batRoot.hasHostBattery ? (batRoot.hostPercent + "%") : qsTr("AC")
+                            text: batRoot.hasHostBattery ? (batRoot.hostPercent + "%") : I18n.tr("AC")
                             font.family: "Google Sans"
                             font.pixelSize: Math.max(16, Math.round(28 * batRoot.s))
                             font.weight: Font.Bold
@@ -425,7 +425,7 @@ Item {
                                 }
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: batRoot.hasHostBattery ? (batRoot.hostPercent + "%") : qsTr("AC")
+                                    text: batRoot.hasHostBattery ? (batRoot.hostPercent + "%") : I18n.tr("AC")
                                     font.family: "Google Sans"
                                     font.pixelSize: Math.max(16, Math.round(28 * batRoot.s))
                                     font.weight: Font.Bold
@@ -533,7 +533,7 @@ Item {
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: batRoot.hasHostBattery ? (batRoot.hostPercent + "%") : qsTr("AC")
+                        text: batRoot.hasHostBattery ? (batRoot.hostPercent + "%") : I18n.tr("AC")
                         font.family: "Google Sans"
                         font.pixelSize: Math.max(13, Math.round(22 * batRoot.s))
                         font.weight: Font.Bold
@@ -594,7 +594,7 @@ Item {
                     color: batRoot.inkAccent
                 }
                 Text {
-                    text: batRoot.hasHostBattery ? (batRoot.hostPercent + "%") : qsTr("AC Power")
+                    text: batRoot.hasHostBattery ? (batRoot.hostPercent + "%") : I18n.tr("AC Power")
                     font.family: "Google Sans"
                     font.pixelSize: Math.max(14, Math.round(24 * batRoot.s))
                     font.weight: Font.Bold
@@ -650,7 +650,7 @@ Item {
                 visible: batRoot.showDetails
                 Layout.fillWidth: true
                 Text {
-                    text: qsTr("POWER")
+                    text: I18n.tr("POWER")
                     font.family: "Google Sans"
                     font.pixelSize: Math.max(8, Math.round(10 * batRoot.s))
                     font.weight: Font.Bold
@@ -1119,7 +1119,7 @@ Item {
                     Text {
                         anchors.baseline: parent.verticalCenter
                         anchors.baselineOffset: Math.round(10 * batRoot.s)
-                        text: batRoot.hasHostBattery ? String(batRoot.hostPercent) : qsTr("AC")
+                        text: batRoot.hasHostBattery ? String(batRoot.hostPercent) : I18n.tr("AC")
                         font.family: "Montserrat"
                         font.pixelSize: Math.max(16, Math.round(28 * batRoot.s))
                         font.weight: Font.Black
@@ -1205,8 +1205,8 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         horizontalAlignment: batRoot.isVertical ? Text.AlignHCenter : Text.AlignLeft
-                        text: !batRoot.hasHostBattery ? qsTr("AC Power")
-                            : (batRoot.isCharging ? qsTr("Charging") : qsTr("On Battery"))
+                        text: !batRoot.hasHostBattery ? I18n.tr("AC Power")
+                            : (batRoot.isCharging ? I18n.tr("Charging") : I18n.tr("On Battery"))
                         font.family: "Google Sans"
                         font.pixelSize: Math.max(10, Math.round(14 * batRoot.s))
                         font.weight: Font.Bold

@@ -140,7 +140,7 @@ Item {
                 spacing: 8
 
                 Text {
-                    text: qsTr("Clipboard")
+                    text: I18n.tr("Clipboard")
                     font.family: "Google Sans"
                     font.pixelSize: 18
                     font.bold: true
@@ -191,7 +191,7 @@ Item {
                         }
 
                         Text {
-                            text: qsTr("Clear")
+                            text: I18n.tr("Clear")
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             font.bold: true
@@ -254,7 +254,7 @@ Item {
                         Text {
                             anchors.fill: parent
                             verticalAlignment: Text.AlignVCenter
-                            text: qsTr("Search clipboard...")
+                            text: I18n.tr("Search clipboard...")
                             font.family: "Google Sans"
                             font.pixelSize: 12
                             color: Qt.alpha(Colors.cfg.textSecondary, 0.72)
@@ -349,7 +349,7 @@ Item {
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
-                        text: root.allItems.length === 0 ? qsTr("Clipboard is empty") : qsTr("No matching items found")
+                        text: root.allItems.length === 0 ? I18n.tr("Clipboard is empty") : I18n.tr("No matching items found")
                         font.family: "Google Sans"
                         font.pixelSize: 13
                         font.bold: true
@@ -358,7 +358,7 @@ Item {
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
-                        text: root.allItems.length === 0 ? qsTr("Copy text or images to see them here") : qsTr("Try searching with different keywords")
+                        text: root.allItems.length === 0 ? I18n.tr("Copy text or images to see them here") : I18n.tr("Try searching with different keywords")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         color: Colors.cfg.textSecondary
@@ -501,7 +501,7 @@ Item {
                                         Text {
                                             visible: delegateItem.isImage
                                             Layout.fillWidth: true
-                                            text: qsTr("Image")
+                                            text: I18n.tr("Image")
                                             font.family: "Google Sans"
                                             font.pixelSize: 12
                                             font.bold: true
@@ -641,7 +641,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("↑ / ↓ navigate • Enter / Click to paste • Esc to close")
+                    text: I18n.tr("↑ / ↓ navigate • Enter / Click to paste • Esc to close")
                     font.family: "Google Sans"
                     font.pixelSize: 10
                     color: Qt.alpha(Colors.cfg.textSecondary, 0.68)

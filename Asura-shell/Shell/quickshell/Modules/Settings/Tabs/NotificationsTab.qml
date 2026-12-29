@@ -26,8 +26,8 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "volume_up"
-        title: qsTr("Sound & Notifications")
-        description: qsTr("Manage audio devices, customized per-app volume profiles, and notification alerts")
+        title: I18n.tr("Sound & Notifications")
+        description: I18n.tr("Manage audio devices, customized per-app volume profiles, and notification alerts")
     }
 
     // Audio Output & Input Card
@@ -42,7 +42,7 @@ ColumnLayout {
                 spacing: 8
 
                 Text {
-                    text: qsTr("Master Output")
+                    text: I18n.tr("Master Output")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.bold: true
@@ -105,7 +105,7 @@ ColumnLayout {
                 Item { Layout.fillWidth: true }
 
                 Text {
-                    text: AudioService.masterMuted ? qsTr("Muted") : (AudioService.masterVolume + "%")
+                    text: AudioService.masterMuted ? I18n.tr("Muted") : (AudioService.masterVolume + "%")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.bold: true
@@ -245,7 +245,7 @@ ColumnLayout {
                 spacing: 8
 
                 Text {
-                    text: qsTr("Input")
+                    text: I18n.tr("Input")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.bold: true
@@ -308,7 +308,7 @@ ColumnLayout {
                 Item { Layout.fillWidth: true }
 
                 Text {
-                    text: AudioService.micMuted ? qsTr("Muted") : (AudioService.micVolume + "%")
+                    text: AudioService.micMuted ? I18n.tr("Muted") : (AudioService.micVolume + "%")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.bold: true
@@ -444,7 +444,7 @@ ColumnLayout {
             spacing: 8
 
             Text {
-                text: qsTr("Application Volumes")
+                text: I18n.tr("Application Volumes")
                 font.family: "Google Sans"
                 font.pixelSize: 14
                 font.bold: true
@@ -474,7 +474,7 @@ ColumnLayout {
         Text {
             visible: AudioService.savedAppVolumes.length === 0
             Layout.fillWidth: true
-            text: qsTr("No applications with custom volume yet. Adjust an app's volume in the Bar Audio Control to save and manage it here.")
+            text: I18n.tr("No applications with custom volume yet. Adjust an app's volume in the Bar Audio Control to save and manage it here.")
             font.family: "Google Sans"
             font.pixelSize: 12
             color: Colors.cfg.textSecondary
@@ -548,7 +548,7 @@ ColumnLayout {
                                 Text {
                                     id: playingBadgeLbl
                                     anchors.centerIn: parent
-                                    text: qsTr("Playing")
+                                    text: I18n.tr("Playing")
                                     font.family: "Google Sans"
                                     font.pixelSize: 10
                                     font.bold: true
@@ -557,7 +557,7 @@ ColumnLayout {
                             }
 
                             Text {
-                                text: savedAppCard.currentMute ? qsTr("Muted") : (savedAppCard.currentVol + "%")
+                                text: savedAppCard.currentMute ? I18n.tr("Muted") : (savedAppCard.currentVol + "%")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 font.bold: true
@@ -676,8 +676,8 @@ ColumnLayout {
 
     SettingCard {
         SettingToggle {
-            title: qsTr("Sound Effect (Enabled by Default)")
-            description: qsTr("Plays an audio alert when receiving system notifications and timer events")
+            title: I18n.tr("Sound Effect (Enabled by Default)")
+            description: I18n.tr("Plays an audio alert when receiving system notifications and timer events")
             checked: Config.cfg.soundEffects
             onToggled: (newState) => {
                 Config.cfg.soundEffects = newState;
@@ -696,7 +696,7 @@ ColumnLayout {
                 spacing: 2
 
                 Text {
-                    text: qsTr("Select Notification Sound")
+                    text: I18n.tr("Select Notification Sound")
                     font.pixelSize: 12
                     font.bold: true
                     font.family: "Google Sans"
@@ -704,7 +704,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: qsTr("Choose the audio chime for incoming messages and alerts")
+                    text: I18n.tr("Choose the audio chime for incoming messages and alerts")
                     font.pixelSize: 10
                     font.family: "Google Sans"
                     color: Colors.cfg.textSecondary
@@ -713,7 +713,7 @@ ColumnLayout {
 
             SettingButton {
                 icon: "restart_alt"
-                text: qsTr("Default")
+                text: I18n.tr("Default")
                 compact: true
                 onClicked: {
                     Config.cfg.notificationSound = "message.oga";
@@ -727,11 +727,11 @@ ColumnLayout {
             fillWidth: true
             currentValue: Config.cfg.notificationSound || "message.oga"
             model: [
-                { "id": "message.oga", "label": qsTr("Message (Default)") },
-                { "id": "complete.oga", "label": qsTr("Chime") },
-                { "id": "bell.oga", "label": qsTr("Bell") },
-                { "id": "dialog-information.oga", "label": qsTr("Information") },
-                { "id": "dialog-warning.oga", "label": qsTr("Warning") }
+                { "id": "message.oga", "label": I18n.tr("Message (Default)") },
+                { "id": "complete.oga", "label": I18n.tr("Chime") },
+                { "id": "bell.oga", "label": I18n.tr("Bell") },
+                { "id": "dialog-information.oga", "label": I18n.tr("Information") },
+                { "id": "dialog-warning.oga", "label": I18n.tr("Warning") }
             ]
             onSelected: (val) => {
                 Config.cfg.notificationSound = val;
@@ -748,12 +748,12 @@ ColumnLayout {
 
             SettingButton {
                 icon: "volume_up"
-                text: qsTr("Test Current Sound")
+                text: I18n.tr("Test Current Sound")
                 onClicked: root.playTestSound()
             }
 
             Text {
-                text: qsTr("Active sound: ") + (Config.cfg.notificationSound || "message.oga")
+                text: I18n.tr("Active sound: ") + (Config.cfg.notificationSound || "message.oga")
                 font.pixelSize: 10
                 font.family: "Google Sans"
                 color: Colors.cfg.textSecondary
@@ -763,8 +763,8 @@ ColumnLayout {
 
     SettingCard {
         SettingToggle {
-            title: qsTr("Alerts Popups (Enabled by Default)")
-            description: qsTr("Display floating toast popups on the desktop when a notification is triggered")
+            title: I18n.tr("Alerts Popups (Enabled by Default)")
+            description: I18n.tr("Display floating toast popups on the desktop when a notification is triggered")
             checked: Config.cfg.alertsPopups
             onToggled: (newState) => {
                 Config.cfg.alertsPopups = newState;
@@ -778,8 +778,8 @@ ColumnLayout {
 
         SettingSlider {
             visible: Config.cfg.alertsPopups
-            title: qsTr("Popup Duration (Timeout)")
-            hint: qsTr("Controls how long notification popups stay visible before automatically fading out")
+            title: I18n.tr("Popup Duration (Timeout)")
+            hint: I18n.tr("Controls how long notification popups stay visible before automatically fading out")
             from: 1500
             to: 12000
             stepSize: 500
@@ -804,16 +804,16 @@ ColumnLayout {
         SettingPills {
             visible: Config.cfg.alertsPopups
             icon: "aspect_ratio"
-            title: qsTr("Popup Screen Position")
-            hint: qsTr("Anchor position on screen where toast notification banners appear")
+            title: I18n.tr("Popup Screen Position")
+            hint: I18n.tr("Anchor position on screen where toast notification banners appear")
             currentValue: (Config.cfg && Config.cfg.notificationPosition) ? Config.cfg.notificationPosition : "top_right"
             model: [
-                { id: "top_right", label: qsTr("Top Right (Default)") },
-                { id: "top_center", label: qsTr("Top Center") },
-                { id: "top_left", label: qsTr("Top Left") },
-                { id: "bottom_right", label: qsTr("Bottom Right") },
-                { id: "bottom_center", label: qsTr("Bottom Center") },
-                { id: "bottom_left", label: qsTr("Bottom Left") }
+                { id: "top_right", label: I18n.tr("Top Right (Default)") },
+                { id: "top_center", label: I18n.tr("Top Center") },
+                { id: "top_left", label: I18n.tr("Top Left") },
+                { id: "bottom_right", label: I18n.tr("Bottom Right") },
+                { id: "bottom_center", label: I18n.tr("Bottom Center") },
+                { id: "bottom_left", label: I18n.tr("Bottom Left") }
             ]
             onSelected: (val) => {
                 Config.cfg.notificationPosition = val;
@@ -825,9 +825,9 @@ ColumnLayout {
 
         SettingToggle {
             icon: "visibility_off"
-            title: qsTr("Privacy Mode")
-            hint: qsTr("Hides sensitive message body text from toast popups")
-            description: qsTr("Conceal notification preview body text for privacy when sharing screen or recording")
+            title: I18n.tr("Privacy Mode")
+            hint: I18n.tr("Hides sensitive message body text from toast popups")
+            description: I18n.tr("Conceal notification preview body text for privacy when sharing screen or recording")
             checked: (Config.cfg && Config.cfg.notificationPrivacy !== undefined) ? Config.cfg.notificationPrivacy : false
             onToggled: (newState) => {
                 Config.cfg.notificationPrivacy = newState;
@@ -846,7 +846,7 @@ ColumnLayout {
                 spacing: 2
 
                 Text {
-                    text: qsTr("Notification History") + " (" + NotificationService.notifications.length + ")"
+                    text: I18n.tr("Notification History") + " (" + NotificationService.notifications.length + ")"
                     font.pixelSize: 12
                     font.bold: true
                     font.family: "Google Sans"
@@ -854,7 +854,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: qsTr("Trigger a test desktop notification banner or clear active history")
+                    text: I18n.tr("Trigger a test desktop notification banner or clear active history")
                     font.pixelSize: 10
                     font.family: "Google Sans"
                     color: Colors.cfg.textSecondary
@@ -864,14 +864,14 @@ ColumnLayout {
             SettingButton {
                 variant: "primary"
                 icon: "notifications"
-                text: qsTr("Send Test")
+                text: I18n.tr("Send Test")
                 onClicked: NotificationService.addNotification("Quickshell", "Notification Center & Sound Alert", "Popups and audio are working seamlessly!", "notifications")
             }
 
             SettingButton {
                 variant: "danger"
                 icon: "close"
-                text: qsTr("Clear")
+                text: I18n.tr("Clear")
                 onClicked: NotificationService.clearAll()
             }
         }

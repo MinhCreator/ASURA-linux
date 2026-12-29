@@ -21,19 +21,19 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "wifi"
-        title: qsTr("Network")
-        description: qsTr("Manage Wi-Fi, airplane mode, hotspot, VPN, and DNS configuration")
+        title: I18n.tr("Network")
+        description: I18n.tr("Manage Wi-Fi, airplane mode, hotspot, VPN, and DNS configuration")
     }
 
     SettingCard {
         SettingToggle {
             icon: "airplanemode_active"
-            title: qsTr("Airplane Mode")
-            description: qsTr("Disable all wireless radios (Wi-Fi, Bluetooth, and WWAN)")
+            title: I18n.tr("Airplane Mode")
+            description: I18n.tr("Disable all wireless radios (Wi-Fi, Bluetooth, and WWAN)")
             checked: WifiService.airplaneMode
             onToggled: (newState) => {
                 WifiService.setAirplaneMode(newState);
-                root.showToast(newState ? qsTr("Enabling Airplane Mode...") : qsTr("Disabling Airplane Mode..."), "airplanemode_active");
+                root.showToast(newState ? I18n.tr("Enabling Airplane Mode...") : I18n.tr("Disabling Airplane Mode..."), "airplanemode_active");
             }
         }
     }
@@ -41,50 +41,50 @@ ColumnLayout {
     SettingNavGroup {
         SettingNavItem {
             icon: WifiService.getNetworkIcon()
-            title: qsTr("Wi-Fi")
+            title: I18n.tr("Wi-Fi")
             description: WifiService.connected
-                ? qsTr("Connected to %1").arg(WifiService.activeSsid)
-                : (WifiService.wifiEnabled ? qsTr("Enabled • Not connected") : qsTr("Disabled"))
-            statusText: WifiService.connected ? (WifiService.activeSignal + "%") : (WifiService.wifiEnabled ? qsTr("On") : qsTr("Off"))
+                ? I18n.tr("Connected to %1").arg(WifiService.activeSsid)
+                : (WifiService.wifiEnabled ? I18n.tr("Enabled • Not connected") : I18n.tr("Disabled"))
+            statusText: WifiService.connected ? (WifiService.activeSignal + "%") : (WifiService.wifiEnabled ? I18n.tr("On") : I18n.tr("Off"))
             statusAccent: WifiService.connected
-            onClicked: root.pushSubpage("wifi", qsTr("Wi-Fi"), "wifi")
+            onClicked: root.pushSubpage("wifi", I18n.tr("Wi-Fi"), "wifi")
         }
 
         SettingNavItem {
             icon: "wifi_tethering"
-            title: qsTr("Hotspot")
+            title: I18n.tr("Hotspot")
             description: WifiService.hotspotActive
-                ? qsTr("Broadcasting '%1'").arg(WifiService.hotspotSsid)
-                : qsTr("Share your internet connection via Wi-Fi")
-            statusText: WifiService.hotspotActive ? qsTr("Active") : qsTr("Off")
+                ? I18n.tr("Broadcasting '%1'").arg(WifiService.hotspotSsid)
+                : I18n.tr("Share your internet connection via Wi-Fi")
+            statusText: WifiService.hotspotActive ? I18n.tr("Active") : I18n.tr("Off")
             statusAccent: WifiService.hotspotActive
-            onClicked: root.pushSubpage("hotspot", qsTr("Hotspot"), "wifi_tethering")
+            onClicked: root.pushSubpage("hotspot", I18n.tr("Hotspot"), "wifi_tethering")
         }
 
         SettingNavItem {
             icon: "vpn_lock"
-            title: qsTr("VPN")
-            description: qsTr("Manage NetworkManager VPN & WireGuard tunnels")
+            title: I18n.tr("VPN")
+            description: I18n.tr("Manage NetworkManager VPN & WireGuard tunnels")
             statusText: {
                 var active = (WifiService.vpnConnections || []).filter(function(v) { return v.active; });
-                return active.length > 0 ? active[0].name : qsTr("Off");
+                return active.length > 0 ? active[0].name : I18n.tr("Off");
             }
             statusAccent: (WifiService.vpnConnections || []).some(function(v) { return v.active; })
-            onClicked: root.pushSubpage("vpn", qsTr("VPN"), "vpn_lock")
+            onClicked: root.pushSubpage("vpn", I18n.tr("VPN"), "vpn_lock")
         }
 
         SettingNavItem {
             icon: "dns"
-            title: qsTr("DNS")
+            title: I18n.tr("DNS")
             description: WifiService.dnsConnection
-                ? qsTr("Connection: %1").arg(WifiService.dnsConnection)
-                : qsTr("Configure custom DNS servers")
+                ? I18n.tr("Connection: %1").arg(WifiService.dnsConnection)
+                : I18n.tr("Configure custom DNS servers")
             statusText: WifiService.dnsAuto
-                ? qsTr("Auto")
-                : (WifiService.dnsConfigured.length > 0 ? WifiService.dnsConfigured[0] : qsTr("Custom"))
+                ? I18n.tr("Auto")
+                : (WifiService.dnsConfigured.length > 0 ? WifiService.dnsConfigured[0] : I18n.tr("Custom"))
             statusAccent: !WifiService.dnsAuto
             showDivider: false
-            onClicked: root.pushSubpage("dns", qsTr("DNS"), "dns")
+            onClicked: root.pushSubpage("dns", I18n.tr("DNS"), "dns")
         }
     }
 
@@ -115,7 +115,7 @@ ColumnLayout {
                 spacing: 2
 
                 Text {
-                    text: WifiService.ethernetName || qsTr("Wired Ethernet")
+                    text: WifiService.ethernetName || I18n.tr("Wired Ethernet")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.bold: true
@@ -123,7 +123,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: WifiService.ethernetIp ? (qsTr("Connected • ") + WifiService.ethernetIp) : qsTr("Connected")
+                    text: WifiService.ethernetIp ? (I18n.tr("Connected • ") + WifiService.ethernetIp) : I18n.tr("Connected")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     color: Colors.cfg.textSecondary

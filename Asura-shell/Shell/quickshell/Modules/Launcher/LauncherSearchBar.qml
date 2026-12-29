@@ -21,8 +21,8 @@ Rectangle {
         ? "wallpaper"
         : (activeView === "presets" ? "palette" : "search")
     readonly property string defaultPlaceholder: activeView === "wallpaper"
-        ? qsTr("Search wallpapers…")
-        : (activeView === "presets" ? qsTr("Search themes…") : qsTr("Search apps…"))
+        ? I18n.tr("Search wallpapers…")
+        : (activeView === "presets" ? I18n.tr("Search themes…") : I18n.tr("Search apps…"))
     readonly property alias text: searchInput.text
     readonly property alias inputFocused: searchInput.activeFocus
 

@@ -1,3 +1,4 @@
+import qs.Asura
 RowLayout {
     Layout.fillHeight: true
     Layout.fillWidth: true
@@ -155,7 +156,7 @@ RowLayout {
                     spacing: 2
 
                     Text {
-                        text: "Tasks"
+                        text: I18n.tr("Tasks")
 
                         font.family: "Google Sans"
                         font.pixelSize: 18
@@ -271,7 +272,7 @@ RowLayout {
                                     anchors.leftMargin: 14
                                     anchors.verticalCenter: parent.verticalCenter
 
-                                    text: "New task"
+                                    text: I18n.tr("New task")
 
                                     font.family: "Google Sans"
                                     font.pixelSize: 12
@@ -383,7 +384,7 @@ RowLayout {
                                         ? root.selectedDay
                                           + " "
                                           + root.monthNames[root.displayedMonth].substring(0, 3)
-                                        : "No date"
+                                        : I18n.tr("No date")
 
                                     font.family: "Google Sans"
                                     font.pixelSize: 10
@@ -445,7 +446,7 @@ RowLayout {
                                 spacing: 4
 
                                 Text {
-                                    text: "Start"
+                                    text: I18n.tr("Start")
 
                                     font.family: "Google Sans"
                                     font.pixelSize: 9
@@ -594,7 +595,7 @@ RowLayout {
                                 spacing: 4
 
                                 Text {
-                                    text: "End"
+                                    text: I18n.tr("End")
 
                                     font.family: "Google Sans"
                                     font.pixelSize: 9
@@ -1121,7 +1122,7 @@ RowLayout {
                                     Layout.alignment:
                                         Qt.AlignHCenter
 
-                                    text: "No tasks for this day"
+                                    text: I18n.tr("No tasks for this day")
 
                                     font.family: "Google Sans"
                                     font.pixelSize: 10

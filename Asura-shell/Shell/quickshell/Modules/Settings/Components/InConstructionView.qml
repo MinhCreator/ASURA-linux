@@ -6,8 +6,8 @@ ColumnLayout {
     id: placeholderRoot
 
     property string icon: "construction"
-    property string title: qsTr("In construction")
-    property string subtitle: qsTr("This feature is currently under development and will be available in a future update.")
+    property string title: I18n.tr("In construction")
+    property string subtitle: I18n.tr("This feature is currently under development and will be available in a future update.")
 
     Layout.fillWidth: true
     spacing: 20
@@ -50,7 +50,7 @@ ColumnLayout {
                 Text {
                     id: badgeText
                     anchors.centerIn: parent
-                    text: qsTr("In construction")
+                    text: I18n.tr("In construction")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.bold: true

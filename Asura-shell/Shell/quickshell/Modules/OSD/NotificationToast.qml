@@ -121,7 +121,7 @@ PanelWindow {
                 Text {
                     text: {
                         if (!NotificationService.activePopup) return "";
-                        if (Config.cfg && Config.cfg.notificationPrivacy) return qsTr("Notification Alert");
+                        if (Config.cfg && Config.cfg.notificationPrivacy) return I18n.tr("Notification Alert");
                         return NotificationService.activePopup.summary;
                     }
                     font.pixelSize: 12
@@ -135,7 +135,7 @@ PanelWindow {
                 Text {
                     text: {
                         if (!NotificationService.activePopup) return "";
-                        if (Config.cfg && Config.cfg.notificationPrivacy) return qsTr("Content hidden by privacy setting");
+                        if (Config.cfg && Config.cfg.notificationPrivacy) return I18n.tr("Content hidden by privacy setting");
                         return NotificationService.activePopup.body;
                     }
                     font.pixelSize: 10

@@ -694,7 +694,7 @@ Item {
                             }
 
                             Text {
-                                text: qsTr("Dismiss")
+                                text: I18n.tr("Dismiss")
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
                                 font.bold: true

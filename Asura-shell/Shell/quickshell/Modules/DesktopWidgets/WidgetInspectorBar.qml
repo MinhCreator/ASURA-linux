@@ -250,7 +250,7 @@ Rectangle {
                 }
 
                 Text {
-                    text: inspectorRoot.activeStyleMeta ? inspectorRoot.activeStyleMeta.label : qsTr("Style")
+                    text: inspectorRoot.activeStyleMeta ? inspectorRoot.activeStyleMeta.label : I18n.tr("Style")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.weight: Font.DemiBold
@@ -260,7 +260,7 @@ Rectangle {
 
             ToolTip.visible: stylePickerBtnMa.containsMouse
             ToolTip.delay: 350
-            ToolTip.text: inspectorRoot.styleGalleryActive ? qsTr("Show all widgets in tray") : qsTr("Browse styles in tray")
+            ToolTip.text: inspectorRoot.styleGalleryActive ? I18n.tr("Show all widgets in tray") : I18n.tr("Browse styles in tray")
 
             MouseArea {
                 id: stylePickerBtnMa
@@ -365,7 +365,7 @@ Rectangle {
                 }
 
                 Text {
-                    text: qsTr("Date")
+                    text: I18n.tr("Date")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.weight: inspectorRoot.clockShowDate ? Font.DemiBold : Font.Medium
@@ -457,9 +457,9 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { "key": "showControls", "label": qsTr("Controls"), "icon": "play_circle",    "val": inspectorRoot.mediaCfg.showControls },
-                    { "key": "showProgress", "label": qsTr("Progress"), "icon": "linear_scale",   "val": inspectorRoot.mediaCfg.showProgress },
-                    { "key": "hideWhenIdle", "label": qsTr("Auto-hide"), "icon": "visibility_off", "val": inspectorRoot.mediaCfg.hideWhenIdle }
+                    { "key": "showControls", "label": I18n.tr("Controls"), "icon": "play_circle",    "val": inspectorRoot.mediaCfg.showControls },
+                    { "key": "showProgress", "label": I18n.tr("Progress"), "icon": "linear_scale",   "val": inspectorRoot.mediaCfg.showProgress },
+                    { "key": "hideWhenIdle", "label": I18n.tr("Auto-hide"), "icon": "visibility_off", "val": inspectorRoot.mediaCfg.hideWhenIdle }
                 ]
 
                 delegate: Rectangle {
@@ -645,7 +645,7 @@ Rectangle {
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: inspectorRoot.spectrumCfg.barCount > 0 ? String(inspectorRoot.spectrumCfg.barCount) : qsTr("Auto")
+                        text: inspectorRoot.spectrumCfg.barCount > 0 ? String(inspectorRoot.spectrumCfg.barCount) : I18n.tr("Auto")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         font.weight: Font.DemiBold
@@ -676,7 +676,7 @@ Rectangle {
 
             ToolTip.visible: barsMinusMa.containsMouse || barsPlusMa.containsMouse
             ToolTip.delay: 350
-            ToolTip.text: qsTr("Bars / detail count (scroll or click - / +)")
+            ToolTip.text: I18n.tr("Bars / detail count (scroll or click - / +)")
         }
 
         Rectangle {
@@ -767,7 +767,7 @@ Rectangle {
 
             ToolTip.visible: opMinusMa.containsMouse || opPlusMa.containsMouse
             ToolTip.delay: 350
-            ToolTip.text: qsTr("Spectrum opacity (scroll or click - / +)")
+            ToolTip.text: I18n.tr("Spectrum opacity (scroll or click - / +)")
         }
 
         // Spectrum-specific toggles (Mirror / Peak Caps / Auto-hide)
@@ -777,9 +777,9 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { "key": "mirror",       "label": qsTr("Mirror"),    "icon": "flip",           "val": inspectorRoot.spectrumCfg.mirror },
-                    { "key": "peakCaps",     "label": qsTr("Peaks"),     "icon": "show_chart",     "val": inspectorRoot.spectrumCfg.peakCaps },
-                    { "key": "hideWhenIdle", "label": qsTr("Auto-hide"), "icon": "visibility_off", "val": inspectorRoot.spectrumCfg.hideWhenIdle }
+                    { "key": "mirror",       "label": I18n.tr("Mirror"),    "icon": "flip",           "val": inspectorRoot.spectrumCfg.mirror },
+                    { "key": "peakCaps",     "label": I18n.tr("Peaks"),     "icon": "show_chart",     "val": inspectorRoot.spectrumCfg.peakCaps },
+                    { "key": "hideWhenIdle", "label": I18n.tr("Auto-hide"), "icon": "visibility_off", "val": inspectorRoot.spectrumCfg.hideWhenIdle }
                 ]
 
                 delegate: Rectangle {
@@ -883,8 +883,8 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { "key": "showBluetooth", "label": qsTr("Bluetooth"), "icon": "bluetooth", "val": inspectorRoot.batteryCfg.showBluetooth },
-                    { "key": "showDetails",   "label": qsTr("Details"),   "icon": "bolt",      "val": inspectorRoot.batteryCfg.showDetails }
+                    { "key": "showBluetooth", "label": I18n.tr("Bluetooth"), "icon": "bluetooth", "val": inspectorRoot.batteryCfg.showBluetooth },
+                    { "key": "showDetails",   "label": I18n.tr("Details"),   "icon": "bolt",      "val": inspectorRoot.batteryCfg.showDetails }
                 ]
 
                 delegate: Rectangle {
@@ -985,8 +985,8 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { "key": "showCompleted", "label": qsTr("Done"),   "icon": "check_circle", "val": inspectorRoot.tasksCfg.showCompleted },
-                    { "key": "showHeader",    "label": qsTr("Header"), "icon": "title",        "val": inspectorRoot.tasksCfg.showHeader }
+                    { "key": "showCompleted", "label": I18n.tr("Done"),   "icon": "check_circle", "val": inspectorRoot.tasksCfg.showCompleted },
+                    { "key": "showHeader",    "label": I18n.tr("Header"), "icon": "title",        "val": inspectorRoot.tasksCfg.showHeader }
                 ]
 
                 delegate: Rectangle {
@@ -1058,9 +1058,9 @@ Rectangle {
 
                 Repeater {
                     model: [
-                        { "id": "primary", "label": qsTr("Accent tone"), "col": Colors.cfg.primary },
-                        { "id": "light",   "label": qsTr("Light / Mono"), "col": Colors.cfg.textBright },
-                        { "id": "dark",    "label": qsTr("Dark / Ink"),   "col": Colors.m3SurfaceContainerLowest }
+                        { "id": "primary", "label": I18n.tr("Accent tone"), "col": Colors.cfg.primary },
+                        { "id": "light",   "label": I18n.tr("Light / Mono"), "col": Colors.cfg.textBright },
+                        { "id": "dark",    "label": I18n.tr("Dark / Ink"),   "col": Colors.m3SurfaceContainerLowest }
                     ]
 
                     delegate: Item {
@@ -1132,7 +1132,7 @@ Rectangle {
                 }
 
                 Text {
-                    text: qsTr("Bg")
+                    text: I18n.tr("Bg")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.weight: inspectorRoot.widgetShowBackground ? Font.DemiBold : Font.Medium
@@ -1142,7 +1142,7 @@ Rectangle {
 
             ToolTip.visible: bgMa.containsMouse
             ToolTip.delay: 350
-            ToolTip.text: qsTr("Toggle widget background card")
+            ToolTip.text: I18n.tr("Toggle widget background card")
 
             MouseArea {
                 id: bgMa
@@ -1211,7 +1211,7 @@ Rectangle {
 
                     ToolTip.visible: angleIconMa.containsMouse
                     ToolTip.delay: 350
-                    ToolTip.text: inspectorRoot.currentAngle !== 0 ? qsTr("Reset angle to 0°") : qsTr("Widget rotation (type or scroll)")
+                    ToolTip.text: inspectorRoot.currentAngle !== 0 ? I18n.tr("Reset angle to 0°") : I18n.tr("Widget rotation (type or scroll)")
 
                     MouseArea {
                         id: angleIconMa
@@ -1337,7 +1337,7 @@ Rectangle {
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("3D")
+                    text: I18n.tr("3D")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.weight: Font.DemiBold
@@ -1350,8 +1350,8 @@ Rectangle {
             ToolTip.visible: perspBtnMa.containsMouse
             ToolTip.delay: 350
             ToolTip.text: inspectorRoot.perspectiveActive
-                ? qsTr("Finish 3D corner distortion")
-                : qsTr("Unlock 4 corners to distort widget perspective")
+                ? I18n.tr("Finish 3D corner distortion")
+                : I18n.tr("Unlock 4 corners to distort widget perspective")
 
             MouseArea {
                 id: perspBtnMa
@@ -1381,7 +1381,7 @@ Rectangle {
 
             ToolTip.visible: reset3dMa.containsMouse
             ToolTip.delay: 350
-            ToolTip.text: qsTr("Reset 3D perspective to flat")
+            ToolTip.text: I18n.tr("Reset 3D perspective to flat")
 
             MouseArea {
                 id: reset3dMa

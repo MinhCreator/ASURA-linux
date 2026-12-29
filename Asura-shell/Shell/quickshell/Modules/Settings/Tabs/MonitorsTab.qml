@@ -31,13 +31,13 @@ ColumnLayout {
         return false;
     }
     readonly property var mirrorSourceOptions: {
-        var opts = [{ "label": qsTr("Extended (Off)"), "val": "" }];
+        var opts = [{ "label": I18n.tr("Extended (Off)"), "val": "" }];
         var mons = MonitorService.monitors;
         if (!mons || !tabRoot.activeMon) return opts;
         for (var i = 0; i < mons.length; i++) {
             var m = mons[i];
             if (m.name && m.name !== tabRoot.activeMon.name) {
-                opts.push({ "label": qsTr("Mirror %1").arg(m.name), "val": m.name });
+                opts.push({ "label": I18n.tr("Mirror %1").arg(m.name), "val": m.name });
             }
         }
         return opts;
@@ -100,16 +100,16 @@ ColumnLayout {
         if (nativeRes) {
             seen[nativeRes] = true;
             list.push({
-                label: qsTr("Native"),
+                label: I18n.tr("Native"),
                 res: nativeRes,
                 desc: nativeRes
             });
         }
 
         list.push({
-            label: qsTr("Preferred"),
+            label: I18n.tr("Preferred"),
             res: "preferred",
-            desc: qsTr("Auto")
+            desc: I18n.tr("Auto")
         });
 
         var standardCandidates = [
@@ -264,7 +264,7 @@ ColumnLayout {
         tabRoot.confirmationActive = false;
         tabRoot.previousSnapshot = [];
         tabRoot.revertCountdown = 15;
-        tabRoot.lastAppliedNotification = qsTr("Display settings confirmed");
+        tabRoot.lastAppliedNotification = I18n.tr("Display settings confirmed");
         notifTimer.restart();
     }
 
@@ -292,7 +292,7 @@ ColumnLayout {
             }
         }
         tabRoot.layoutCanvasTiles();
-        tabRoot.lastAppliedNotification = qsTr("Display settings reverted to previous configuration");
+        tabRoot.lastAppliedNotification = I18n.tr("Display settings reverted to previous configuration");
         notifTimer.restart();
         tabRoot.isReverting = false;
     }
@@ -488,23 +488,23 @@ ColumnLayout {
             var xCandidates = [{
                 "x": xB + wB,
                 "gx": xB + wB,
-                "lbl": qsTr("Docked Right")
+                "lbl": I18n.tr("Docked Right")
             }, {
                 "x": xB - wA,
                 "gx": xB,
-                "lbl": qsTr("Docked Left")
+                "lbl": I18n.tr("Docked Left")
             }, {
                 "x": xB,
                 "gx": xB,
-                "lbl": qsTr("Left Aligned")
+                "lbl": I18n.tr("Left Aligned")
             }, {
                 "x": xB + wB - wA,
                 "gx": xB + wB,
-                "lbl": qsTr("Right Aligned")
+                "lbl": I18n.tr("Right Aligned")
             }, {
                 "x": xB + (wB - wA) / 2,
                 "gx": xB + wB / 2,
-                "lbl": qsTr("Center Aligned")
+                "lbl": I18n.tr("Center Aligned")
             }];
             for (var cx = 0; cx < xCandidates.length; cx++) {
                 var candX = xCandidates[cx];
@@ -519,23 +519,23 @@ ColumnLayout {
             var yCandidates = [{
                 "y": yB + hB,
                 "gy": yB + hB,
-                "lbl": qsTr("Docked Below")
+                "lbl": I18n.tr("Docked Below")
             }, {
                 "y": yB - hA,
                 "gy": yB,
-                "lbl": qsTr("Docked Above")
+                "lbl": I18n.tr("Docked Above")
             }, {
                 "y": yB,
                 "gy": yB,
-                "lbl": qsTr("Top Aligned")
+                "lbl": I18n.tr("Top Aligned")
             }, {
                 "y": yB + hB - hA,
                 "gy": yB + hB,
-                "lbl": qsTr("Bottom Aligned")
+                "lbl": I18n.tr("Bottom Aligned")
             }, {
                 "y": yB + (hB - hA) / 2,
                 "gy": yB + hB / 2,
-                "lbl": qsTr("Center Aligned")
+                "lbl": I18n.tr("Center Aligned")
             }];
             for (var cy = 0; cy < yCandidates.length; cy++) {
                 var candY = yCandidates[cy];
@@ -586,7 +586,7 @@ ColumnLayout {
         stagedVrr = newVrr;
         stagedMirror = effectiveMirror;
         MonitorService.applyMonitor(activeMon.name, newMode, newPos, newScale, newTransform, newVrr, effectiveMirror);
-        lastAppliedNotification = qsTr("Applied %1 (%2) - Confirm in %3s").arg(activeMon.name).arg(newMode).arg(revertCountdown);
+        lastAppliedNotification = I18n.tr("Applied %1 (%2) - Confirm in %3s").arg(activeMon.name).arg(newMode).arg(revertCountdown);
         notifTimer.restart();
     }
 
@@ -614,7 +614,7 @@ ColumnLayout {
         }
         stagedMirror = (activeMon && activeMon.name === src) ? "" : src;
         MonitorService.applyAll(payload);
-        lastAppliedNotification = qsTr("Mirroring all displays to %1 - Confirm in %2s").arg(src).arg(revertCountdown);
+        lastAppliedNotification = I18n.tr("Mirroring all displays to %1 - Confirm in %2s").arg(src).arg(revertCountdown);
         notifTimer.restart();
     }
 
@@ -655,7 +655,7 @@ ColumnLayout {
             }
             stagedMirror = cleanTarget;
             MonitorService.applyAll(payload);
-            lastAppliedNotification = qsTr("%1 now mirrors %2 - Confirm in %3s").arg(activeMon.name).arg(cleanTarget).arg(revertCountdown);
+            lastAppliedNotification = I18n.tr("%1 now mirrors %2 - Confirm in %3s").arg(activeMon.name).arg(cleanTarget).arg(revertCountdown);
             notifTimer.restart();
             return ;
         }
@@ -695,7 +695,7 @@ ColumnLayout {
                 curX += lw;
         }
         MonitorService.applyAll(payload);
-        lastAppliedNotification = (mode === "vertical") ? qsTr("Arranged displays vertically") : qsTr("Arranged displays horizontally");
+        lastAppliedNotification = (mode === "vertical") ? I18n.tr("Arranged displays vertically") : I18n.tr("Arranged displays horizontally");
         notifTimer.restart();
     }
 
@@ -883,7 +883,7 @@ ColumnLayout {
                 "mirror": ""
             }];
             MonitorService.applyAll(payload);
-            lastAppliedNotification = qsTr("Display arrangement updated");
+            lastAppliedNotification = I18n.tr("Display arrangement updated");
             notifTimer.restart();
             return ;
         }
@@ -913,7 +913,7 @@ ColumnLayout {
             });
         }
         MonitorService.applyAll(payloadN);
-        lastAppliedNotification = qsTr("Display arrangement updated");
+        lastAppliedNotification = I18n.tr("Display arrangement updated");
         notifTimer.restart();
     }
 
@@ -982,13 +982,13 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "desktop_windows"
-        title: qsTr("Monitors & Displays")
-        description: qsTr("Arrange screens by dragging, adjust scale, resolution and refresh rate")
+        title: I18n.tr("Monitors & Displays")
+        description: I18n.tr("Arrange screens by dragging, adjust scale, resolution and refresh rate")
 
         SettingButton {
             Layout.rightMargin: 8
             icon: "refresh"
-            text: qsTr("Detect")
+            text: I18n.tr("Detect")
             variant: "secondary"
             onClicked: MonitorService.refresh()
         }
@@ -1057,7 +1057,7 @@ ColumnLayout {
 
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("Keep new display settings?")
+                    text: I18n.tr("Keep new display settings?")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.bold: true
@@ -1067,7 +1067,7 @@ ColumnLayout {
 
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("Reverting to previous settings in %1s if unconfirmed (Press Enter to keep, Esc to revert)").arg(tabRoot.revertCountdown)
+                    text: I18n.tr("Reverting to previous settings in %1s if unconfirmed (Press Enter to keep, Esc to revert)").arg(tabRoot.revertCountdown)
                     font.family: "Google Sans"
                     font.pixelSize: 10
                     color: root.textMuted
@@ -1081,7 +1081,7 @@ ColumnLayout {
                 spacing: 8
 
                 SettingButton {
-                    text: qsTr("Revert")
+                    text: I18n.tr("Revert")
                     icon: "undo"
                     variant: "danger"
                     compact: true
@@ -1090,7 +1090,7 @@ ColumnLayout {
                 }
 
                 SettingButton {
-                    text: qsTr("Keep Changes")
+                    text: I18n.tr("Keep Changes")
                     icon: "check"
                     variant: "primary"
                     compact: true
@@ -1163,7 +1163,7 @@ ColumnLayout {
                 spacing: 8
 
                 Text {
-                    text: qsTr("Display Arrangement")
+                    text: I18n.tr("Display Arrangement")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     font.bold: true
@@ -1171,7 +1171,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: tabRoot.monitorCount <= 1 ? qsTr("Single display preview") : qsTr("Drag to arrange in 2D")
+                    text: tabRoot.monitorCount <= 1 ? I18n.tr("Single display preview") : I18n.tr("Drag to arrange in 2D")
                     font.family: "Google Sans"
                     font.pixelSize: 10
                     color: root.textMuted
@@ -1201,7 +1201,7 @@ ColumnLayout {
                         }
 
                         Text {
-                            text: qsTr("Side by Side")
+                            text: I18n.tr("Side by Side")
                             font.family: "Google Sans"
                             font.pixelSize: 10
                             font.bold: true
@@ -1245,7 +1245,7 @@ ColumnLayout {
                         }
 
                         Text {
-                            text: qsTr("Stacked")
+                            text: I18n.tr("Stacked")
                             font.family: "Google Sans"
                             font.pixelSize: 10
                             font.bold: true
@@ -1291,7 +1291,7 @@ ColumnLayout {
                         }
 
                         Text {
-                            text: tabRoot.isAnyMirrored ? qsTr("Mirrored") : qsTr("Mirror")
+                            text: tabRoot.isAnyMirrored ? I18n.tr("Mirrored") : I18n.tr("Mirror")
                             font.family: "Google Sans"
                             font.pixelSize: 10
                             font.bold: true
@@ -1604,7 +1604,7 @@ ColumnLayout {
                                     Text {
                                         id: mirrorTileTxt
                                         anchors.centerIn: parent
-                                        text: qsTr("Mirrors %1").arg(draggableTile.modelData.mirrorOf || "")
+                                        text: I18n.tr("Mirrors %1").arg(draggableTile.modelData.mirrorOf || "")
                                         font.family: "Google Sans"
                                         font.pixelSize: tabRoot.monitorCount <= 1 ? 10 : 8
                                         color: root.color1
@@ -1765,7 +1765,7 @@ ColumnLayout {
                             id: dpmsTxt
 
                             anchors.centerIn: parent
-                            text: (tabRoot.activeMon && tabRoot.activeMon.dpmsStatus) ? qsTr("Active") : qsTr("Suspended")
+                            text: (tabRoot.activeMon && tabRoot.activeMon.dpmsStatus) ? I18n.tr("Active") : I18n.tr("Suspended")
                             font.family: "Google Sans"
                             font.pixelSize: 10
                             font.bold: true
@@ -1818,7 +1818,7 @@ ColumnLayout {
                     }
 
                     Text {
-                        text: dpmsBtn.isTurningOff ? qsTr("Turn Off") : qsTr("Turn On")
+                        text: dpmsBtn.isTurningOff ? I18n.tr("Turn Off") : I18n.tr("Turn On")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         font.bold: true
@@ -1831,7 +1831,7 @@ ColumnLayout {
                 }
 
                 ToolTip.visible: dpmsBtnH.hovered && dpmsBtn.isOnlyActiveScreen
-                ToolTip.text: qsTr("Cannot turn off the only active display")
+                ToolTip.text: I18n.tr("Cannot turn off the only active display")
                 ToolTip.delay: 200
 
                 MouseArea {
@@ -1862,7 +1862,7 @@ ColumnLayout {
             }
 
             Text {
-                text: qsTr("Screen Mirroring")
+                text: I18n.tr("Screen Mirroring")
                 font.family: "Google Sans"
                 font.pixelSize: 13
                 font.bold: true
@@ -1873,8 +1873,8 @@ ColumnLayout {
 
             Text {
                 text: tabRoot.stagedMirror !== ""
-                    ? qsTr("Mirroring %1 (cursor confined)").arg(tabRoot.stagedMirror)
-                    : qsTr("Independent extended workspace")
+                    ? I18n.tr("Mirroring %1 (cursor confined)").arg(tabRoot.stagedMirror)
+                    : I18n.tr("Independent extended workspace")
                 font.family: "Google Sans"
                 font.pixelSize: 11
                 color: tabRoot.stagedMirror !== "" ? Colors.m3OnSecondaryContainer : Colors.cfg.textSecondary
@@ -1905,7 +1905,7 @@ ColumnLayout {
                 spacing: 2
 
                 Text {
-                    text: qsTr("Resolution")
+                    text: I18n.tr("Resolution")
                     font.family: "Google Sans"
                     font.pixelSize: 14
                     font.bold: true
@@ -1913,7 +1913,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: qsTr("Choose native or custom display resolution")
+                    text: I18n.tr("Choose native or custom display resolution")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     color: Colors.cfg.textSecondary
@@ -1935,7 +1935,7 @@ ColumnLayout {
                         if (sel)
                             return item.desc ? (item.label + " (" + item.desc + ")") : item.label;
                     }
-                    return (tabRoot.stagedMode === "preferred") ? qsTr("Preferred (Auto)") : tabRoot.currentResolution;
+                    return (tabRoot.stagedMode === "preferred") ? I18n.tr("Preferred (Auto)") : tabRoot.currentResolution;
                 }
 
                 implicitWidth: Math.max(210, resDropRow.implicitWidth + 28)
@@ -2111,7 +2111,7 @@ ColumnLayout {
                 spacing: 2
 
                 Text {
-                    text: qsTr("Refresh Rate")
+                    text: I18n.tr("Refresh Rate")
                     font.family: "Google Sans"
                     font.pixelSize: 14
                     font.bold: true
@@ -2119,7 +2119,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: qsTr("Select display refresh rate for smooth animations and motion")
+                    text: I18n.tr("Select display refresh rate for smooth animations and motion")
                     font.family: "Google Sans"
                     font.pixelSize: 12
                     color: Colors.cfg.textSecondary
@@ -2251,8 +2251,8 @@ ColumnLayout {
 
                                         Text {
                                             text: (hzOpt.index === 0 && tabRoot.availableRefreshRates.length > 1)
-                                                ? qsTr("Maximum")
-                                                : (Math.abs(hzOpt.modelData.rate - 60.0) < 0.05 ? qsTr("Standard") : (hzOpt.modelData.val + " FPS"))
+                                                ? I18n.tr("Maximum")
+                                                : (Math.abs(hzOpt.modelData.rate - 60.0) < 0.05 ? I18n.tr("Standard") : (hzOpt.modelData.val + " FPS"))
                                             font.family: "Google Sans"
                                             font.pixelSize: 11
                                             color: hzOpt.isSelected ? Qt.alpha(Colors.m3OnSecondaryContainer, 0.78) : Colors.cfg.textSecondary
@@ -2292,8 +2292,8 @@ ColumnLayout {
         visible: tabRoot.activeMon !== null
 
         SettingSlider {
-            title: qsTr("Display Scaling")
-            description: qsTr("Proportionally scales UI elements and text size for high density displays.")
+            title: I18n.tr("Display Scaling")
+            description: I18n.tr("Proportionally scales UI elements and text size for high density displays.")
             from: 0.5
             to: 2.25
             stepSize: 0.05
@@ -2334,7 +2334,7 @@ ColumnLayout {
         visible: tabRoot.activeMon !== null
 
         Text {
-            text: qsTr("Orientation & Rotation")
+            text: I18n.tr("Orientation & Rotation")
             font.family: "Google Sans"
             font.pixelSize: 13
             font.bold: true
@@ -2347,19 +2347,19 @@ ColumnLayout {
 
             Repeater {
                 model: [{
-                    "label": qsTr("Standard (0°)"),
+                    "label": I18n.tr("Standard (0°)"),
                     "icon": "crop_landscape",
                     "val": 0
                 }, {
-                    "label": qsTr("Portrait (90°)"),
+                    "label": I18n.tr("Portrait (90°)"),
                     "icon": "crop_portrait",
                     "val": 1
                 }, {
-                    "label": qsTr("Inverted (180°)"),
+                    "label": I18n.tr("Inverted (180°)"),
                     "icon": "crop_landscape",
                     "val": 2
                 }, {
-                    "label": qsTr("Portrait Inv (270°)"),
+                    "label": I18n.tr("Portrait Inv (270°)"),
                     "icon": "crop_portrait",
                     "val": 3
                 }]
@@ -2423,8 +2423,8 @@ ColumnLayout {
         visible: tabRoot.activeMon !== null
 
         SettingToggle {
-            title: qsTr("Variable Refresh Rate (VRR / Adaptive Sync)")
-            description: qsTr("Reduces tearing and optimizes display frame pacing")
+            title: I18n.tr("Variable Refresh Rate (VRR / Adaptive Sync)")
+            description: I18n.tr("Reduces tearing and optimizes display frame pacing")
             checked: tabRoot.stagedVrr
             onToggled: (newState) => {
                 tabRoot.applyPropertyChange(tabRoot.stagedMode, tabRoot.stagedPosition, tabRoot.stagedScale, tabRoot.stagedTransform, newState);

@@ -137,6 +137,6 @@ Item {
     }
 
     ToolTip.visible: root.isHovered
-    ToolTip.text: qsTr("Window Layout: ") + root.layoutName + " (" + root.layoutDesc + ")\n" + qsTr("Click to cycle layout (Super+Tab)")
+    ToolTip.text: I18n.tr("Window Layout: ") + root.layoutName + " (" + root.layoutDesc + ")\n" + I18n.tr("Click to cycle layout (Super+Tab)")
     ToolTip.delay: 400
 }

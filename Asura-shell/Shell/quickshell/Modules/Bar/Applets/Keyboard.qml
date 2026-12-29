@@ -114,6 +114,6 @@ Item {
     }
 
     ToolTip.visible: root.isHovered && root.fullLayout.length > 0
-    ToolTip.text: qsTr("Keyboard: ") + root.fullLayout
+    ToolTip.text: I18n.tr("Keyboard: ") + root.fullLayout
     ToolTip.delay: 400
 }

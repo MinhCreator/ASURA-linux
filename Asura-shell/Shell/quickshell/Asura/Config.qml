@@ -323,10 +323,12 @@ Singleton {
             property var disabledTemplates: []
             property var defaultApps: ({
             })
+            property string language: "en"
             property string clockFormat: "time_calendar"
             property bool clock24h: false
             property bool clockTimeFirst: false
             property bool weekStartsOnMonday: false
+            property var clockWorldClocks: []
             property bool hardwareHidePercent: false
             property bool hardwareShowAbsolute: false
             property bool barWidgetHoverTextEnabled: true

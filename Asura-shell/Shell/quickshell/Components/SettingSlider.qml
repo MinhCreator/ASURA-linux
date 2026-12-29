@@ -159,7 +159,7 @@ ColumnLayout {
             }
 
             ToolTip.visible: resetHover.hovered
-            ToolTip.text: qsTr("Reset to default")
+            ToolTip.text: I18n.tr("Reset to default")
             ToolTip.delay: 300
 
             Text {

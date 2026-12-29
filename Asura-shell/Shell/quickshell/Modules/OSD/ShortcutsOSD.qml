@@ -260,7 +260,7 @@ PanelWindow {
                     spacing: Math.round(2 * root.scaleFactor)
 
                     Text {
-                        text: "Shortcuts & Keybinds"
+                        text: I18n.tr("Shortcuts & Keybinds")
                         font.family: "GeistMono Nerd Font Propo"
                         font.pixelSize: Math.round(15 * root.scaleFactor)
                         font.weight: Font.DemiBold
@@ -312,7 +312,7 @@ PanelWindow {
 
                             Text {
                                 anchors.fill: parent
-                                text: "Search shortcut or key..."
+                                text: I18n.tr("Search shortcut or key...")
                                 font.family: parent.font.family
                                 font.pixelSize: parent.font.pixelSize
                                 color: Qt.alpha(Colors.cfg.textSecondary, 0.6)
@@ -504,7 +504,7 @@ PanelWindow {
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
-                        text: "No shortcuts found"
+                        text: I18n.tr("No shortcuts found")
                         font.family: "GeistMono Nerd Font Propo"
                         font.pixelSize: Math.round(14 * root.scaleFactor)
                         font.weight: Font.DemiBold
@@ -607,7 +607,7 @@ PanelWindow {
 
                                         Text {
                                             Layout.fillWidth: true
-                                            text: itemData.label || ""
+                                            text: itemData.label ? I18n.tr(itemData.label) : ""
                                             font.family: "GeistMono Nerd Font Propo"
                                             font.pixelSize: Math.round(12 * root.scaleFactor)
                                             font.weight: Font.DemiBold
@@ -635,7 +635,7 @@ PanelWindow {
                                                     color: Colors.cfg.primary
                                                 }
                                                 Text {
-                                                    text: "Custom"
+                                                    text: I18n.tr("Custom")
                                                     font.family: "GeistMono Nerd Font Propo"
                                                     font.pixelSize: Math.round(8 * root.scaleFactor)
                                                     font.weight: Font.DemiBold
@@ -664,7 +664,7 @@ PanelWindow {
                                                     color: Colors.cfg.error
                                                 }
                                                 Text {
-                                                    text: "Conflict"
+                                                    text: I18n.tr("Conflict")
                                                     font.family: "GeistMono Nerd Font Propo"
                                                     font.pixelSize: Math.round(8 * root.scaleFactor)
                                                     font.weight: Font.DemiBold
@@ -745,7 +745,7 @@ PanelWindow {
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "to close"
+                        text: I18n.tr("to close")
                         font.family: "GeistMono Nerd Font Propo"
                         font.pixelSize: Math.round(11 * root.scaleFactor)
                         color: Colors.cfg.textSecondary
@@ -790,7 +790,7 @@ PanelWindow {
                         }
 
                         Text {
-                            text: "Customize in Settings"
+                            text: I18n.tr("Customize in Settings")
                             font.family: "GeistMono Nerd Font Propo"
                             font.pixelSize: Math.round(10.5 * root.scaleFactor)
                             font.weight: Font.DemiBold

@@ -24,19 +24,19 @@ ColumnLayout {
     SettingCard {
         SettingToggle {
             icon: "wifi_tethering"
-            title: qsTr("Wi-Fi Hotspot")
+            title: I18n.tr("Wi-Fi Hotspot")
             description: WifiService.hotspotActive
-                ? qsTr("Active • Broadcasting '%1'").arg(WifiService.hotspotSsid || subRoot.ssidInput)
-                : qsTr("Create a wireless access point using your Wi-Fi adapter")
+                ? I18n.tr("Active • Broadcasting '%1'").arg(WifiService.hotspotSsid || subRoot.ssidInput)
+                : I18n.tr("Create a wireless access point using your Wi-Fi adapter")
             checked: WifiService.hotspotActive
             onToggled: (newState) => {
                 if (newState) {
                     if (subRoot.ssidInput.trim() === "") {
-                        root.showToast(qsTr("Enter a network name (SSID)"), "error");
+                        root.showToast(I18n.tr("Enter a network name (SSID)"), "error");
                         return;
                     }
                     if (subRoot.passwordInput.trim().length < 8) {
-                        root.showToast(qsTr("Password must be at least 8 characters"), "error");
+                        root.showToast(I18n.tr("Password must be at least 8 characters"), "error");
                         return;
                     }
                     WifiService.startHotspot(subRoot.ssidInput.trim(), subRoot.passwordInput.trim());
@@ -49,7 +49,7 @@ ColumnLayout {
 
     SettingCard {
         Text {
-            text: qsTr("Hotspot Configuration")
+            text: I18n.tr("Hotspot Configuration")
             font.family: "Google Sans"
             font.pixelSize: 14
             font.bold: true
@@ -61,7 +61,7 @@ ColumnLayout {
             spacing: 4
 
             Text {
-                text: qsTr("Network Name (SSID)")
+                text: I18n.tr("Network Name (SSID)")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 color: Colors.cfg.textSecondary
@@ -94,7 +94,7 @@ ColumnLayout {
             spacing: 4
 
             Text {
-                text: qsTr("Password (minimum 8 characters)")
+                text: I18n.tr("Password (minimum 8 characters)")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 color: Colors.cfg.textSecondary
@@ -127,7 +127,7 @@ ColumnLayout {
                 }
 
                 SettingButton {
-                    text: subRoot.showPassword ? qsTr("Hide") : qsTr("Show")
+                    text: subRoot.showPassword ? I18n.tr("Hide") : I18n.tr("Show")
                     icon: subRoot.showPassword ? "visibility_off" : "visibility"
                     variant: "secondary"
                     compact: true
@@ -156,13 +156,13 @@ ColumnLayout {
             }
 
             SettingButton {
-                text: WifiService.hotspotActive ? qsTr("Restart Hotspot") : qsTr("Start Hotspot")
+                text: WifiService.hotspotActive ? I18n.tr("Restart Hotspot") : I18n.tr("Start Hotspot")
                 icon: "wifi_tethering"
                 variant: "primary"
                 compact: true
                 onClicked: {
                     if (subRoot.ssidInput.trim() === "" || subRoot.passwordInput.trim().length < 8) {
-                        root.showToast(qsTr("Provide SSID and at least 8-character password"), "error");
+                        root.showToast(I18n.tr("Provide SSID and at least 8-character password"), "error");
                         return;
                     }
                     WifiService.startHotspot(subRoot.ssidInput.trim(), subRoot.passwordInput.trim());

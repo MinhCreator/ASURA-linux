@@ -186,7 +186,7 @@ ColumnLayout {
                 }
 
                 Text {
-                    text: qsTr("Reset")
+                    text: I18n.tr("Reset")
                     font.pixelSize: 11
                     font.bold: true
                     font.family: "Google Sans"

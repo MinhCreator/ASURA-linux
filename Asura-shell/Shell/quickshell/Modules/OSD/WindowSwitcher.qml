@@ -697,7 +697,7 @@ PanelWindow {
 
                     Text {
                         visible: root.windowList.length === 0
-                        text: "No open windows"
+                        text: I18n.tr("No open windows")
                         font.pixelSize: 14
                         font.family: "Google Sans"
                         color: Qt.alpha(root.textColor, 0.5)

@@ -88,7 +88,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                text: menuCard.widgetMeta ? menuCard.widgetMeta.name : qsTr("Widget")
+                text: menuCard.widgetMeta ? menuCard.widgetMeta.name : I18n.tr("Widget")
                 font.family: "Google Sans"
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
@@ -99,7 +99,7 @@ Rectangle {
 
         WidgetMenuRow {
             icon: "content_copy"
-            label: qsTr("Duplicate")
+            label: I18n.tr("Duplicate")
             shortcut: "Ctrl+D"
             onTriggered: {
                 DesktopWidgetService.duplicateWidget(menuCard.widgetId);
@@ -110,7 +110,7 @@ Rectangle {
         WidgetMenuRow {
             visible: menuCard.curAngle !== 0
             icon: "rotate_left"
-            label: qsTr("Reset Angle")
+            label: I18n.tr("Reset Angle")
             shortcut: menuCard.curAngle + "°"
             onTriggered: {
                 DesktopWidgetService.updateWidget(menuCard.widgetId, { "rotation": 0 }, true, true);
@@ -121,7 +121,7 @@ Rectangle {
         WidgetMenuRow {
             visible: Math.abs(menuCard.curScalePct - 100) >= 2
             icon: "aspect_ratio"
-            label: qsTr("Reset Size")
+            label: I18n.tr("Reset Size")
             shortcut: menuCard.curScalePct + "%"
             onTriggered: {
                 DesktopWidgetService.updateWidget(menuCard.widgetId, { "scale": 1.0 }, true, true);
@@ -141,7 +141,7 @@ Rectangle {
 
         WidgetMenuRow {
             icon: "delete"
-            label: qsTr("Remove Widget")
+            label: I18n.tr("Remove Widget")
             destructive: true
             onTriggered: {
                 DesktopWidgetService.removeWidget(menuCard.widgetId);

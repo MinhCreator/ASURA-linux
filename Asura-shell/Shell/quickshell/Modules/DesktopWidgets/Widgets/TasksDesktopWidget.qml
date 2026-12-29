@@ -111,7 +111,7 @@ Item {
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("Tasks")
+                    text: I18n.tr("Tasks")
                     font.family: "Google Sans"
                     font.pixelSize: Math.max(9, Math.round(13 * tasksRoot.s))
                     font.weight: Font.Bold
@@ -127,7 +127,7 @@ Item {
                     Text {
                         id: cntLbl
                         anchors.centerIn: parent
-                        text: qsTr("%1 left").arg(tasksRoot.pendingCount)
+                        text: I18n.tr("%1 left").arg(tasksRoot.pendingCount)
                         font.family: "Google Sans"
                         font.pixelSize: Math.max(7, Math.round(10 * tasksRoot.s))
                         font.weight: Font.DemiBold
@@ -209,7 +209,7 @@ Item {
                 Layout.fillHeight: true
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
-                text: qsTr("All caught up")
+                text: I18n.tr("All caught up")
                 font.family: "Google Sans"
                 font.pixelSize: Math.max(9, Math.round(12.5 * tasksRoot.s))
                 color: tasksRoot.inkSecondary
@@ -274,7 +274,7 @@ Item {
                         anchors.rightMargin: Math.round(10 * tasksRoot.s)
                         Text {
                             Layout.fillWidth: true
-                            text: qsTr("TASKS // %1").arg(tasksRoot.pendingCount)
+                            text: I18n.tr("TASKS // %1").arg(tasksRoot.pendingCount)
                             font.family: "JetBrainsMono Nerd Font"
                             font.pixelSize: Math.max(7, Math.round(10.5 * tasksRoot.s))
                             font.weight: Font.Black
@@ -346,7 +346,7 @@ Item {
                         Layout.fillHeight: true
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
-                        text: qsTr("NO PENDING TASKS")
+                        text: I18n.tr("NO PENDING TASKS")
                         font.family: "JetBrainsMono Nerd Font"
                         font.pixelSize: Math.max(8, Math.round(11 * tasksRoot.s))
                         color: tasksRoot.inkSecondary
@@ -395,7 +395,7 @@ Item {
                         }
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: qsTr("Next Up")
+                            text: I18n.tr("Next Up")
                             font.family: "Google Sans"
                             font.pixelSize: Math.max(7, Math.round(10 * tasksRoot.s))
                             font.weight: Font.DemiBold
@@ -407,7 +407,7 @@ Item {
                 Item { Layout.fillWidth: true }
 
                 Text {
-                    text: qsTr("%1 pending").arg(tasksRoot.pendingCount)
+                    text: I18n.tr("%1 pending").arg(tasksRoot.pendingCount)
                     font.family: "Google Sans"
                     font.pixelSize: Math.max(7, Math.round(10.5 * tasksRoot.s))
                     color: tasksRoot.inkSecondary
@@ -446,7 +446,7 @@ Item {
 
                 Text {
                     Layout.fillWidth: true
-                    text: tasksRoot.nextPendingTask ? tasksRoot._taskLabel(tasksRoot.nextPendingTask) : qsTr("All tasks completed")
+                    text: tasksRoot.nextPendingTask ? tasksRoot._taskLabel(tasksRoot.nextPendingTask) : I18n.tr("All tasks completed")
                     font.family: "Google Sans"
                     font.pixelSize: Math.max(10, Math.round(17 * tasksRoot.s))
                     font.weight: Font.Bold
@@ -514,7 +514,7 @@ Item {
             Text {
                 visible: tasksRoot.visibleTasks.length === 0
                 width: parent.width
-                text: "  (empty)"
+                text: "  (" + I18n.tr("empty") + ")"
                 font.family: "JetBrainsMono Nerd Font"
                 font.pixelSize: Math.max(8, Math.round(11 * tasksRoot.s))
                 color: tasksRoot.inkSecondary
@@ -565,7 +565,7 @@ Item {
 
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("Tasks")
+                    text: I18n.tr("Tasks")
                     font.family: "Google Sans"
                     font.pixelSize: Math.max(10, Math.round(14.5 * tasksRoot.s))
                     font.weight: Font.DemiBold
@@ -583,7 +583,7 @@ Item {
                     Text {
                         id: matLeftLbl
                         anchors.centerIn: parent
-                        text: qsTr("%1 left").arg(tasksRoot.pendingCount)
+                        text: I18n.tr("%1 left").arg(tasksRoot.pendingCount)
                         font.family: "Google Sans"
                         font.pixelSize: Math.max(8, Math.round(10.5 * tasksRoot.s))
                         font.weight: Font.Medium
@@ -683,7 +683,7 @@ Item {
                 Layout.fillHeight: true
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
-                text: qsTr("All caught up")
+                text: I18n.tr("All caught up")
                 font.family: "Google Sans"
                 font.pixelSize: Math.max(9, Math.round(12.5 * tasksRoot.s))
                 color: tasksRoot.inkSecondary

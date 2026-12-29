@@ -42,11 +42,11 @@ Item {
     ToolTip.delay: 350
     ToolTip.text: {
         if (!topTask)
-            return qsTr("Tasks: All tasks completed");
+            return I18n.tr("Tasks: All tasks completed");
 
         var pStr = topTask.priority && topTask.priority !== "none" ? " [" + TaskService.getPriorityLabel(topTask.priority).toUpperCase() + "]" : "";
         var tStr = topTask.startTime ? " • " + TaskService.formatDisplayTime(topTask.startTime) : "";
-        return qsTr("Next: ") + topTask.text + pStr + tStr + "\n" + qsTr("Pending: ") + root.pendingCount;
+        return I18n.tr("Next: ") + topTask.text + pStr + tStr + "\n" + I18n.tr("Pending: ") + root.pendingCount;
     }
 
     HoverHandler {
@@ -98,7 +98,7 @@ Item {
                     return sTime + root.topTask.text;
                 }
                 if (root.expanded && !root.topTask) {
-                    return qsTr("Done");
+                    return I18n.tr("Done");
                 }
                 return "" + root.pendingCount;
             }

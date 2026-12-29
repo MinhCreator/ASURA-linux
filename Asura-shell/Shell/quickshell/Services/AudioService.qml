@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.Asura
 
 Singleton {
     id: root
@@ -17,8 +18,8 @@ Singleton {
     property var inputDevices: []
     property string defaultOutputName: ""
     property string defaultInputName: ""
-    property string defaultOutputLabel: qsTr("Output")
-    property string defaultInputLabel: qsTr("Input")
+    property string defaultOutputLabel: I18n.tr("Output")
+    property string defaultInputLabel: I18n.tr("Input")
     property int menuPreferredHeight: 280
 
     property int pendingSyncAppId: -1
@@ -96,7 +97,7 @@ Singleton {
                     if (Array.isArray(data.sinks)) {
                         root.outputDevices = data.sinks;
                         root.defaultOutputName = data.defaultSink || "";
-                        var outLbl = qsTr("Output");
+                        var outLbl = I18n.tr("Output");
                         for (var si = 0; si < data.sinks.length; si++) {
                             if (data.sinks[si].isDefault) {
                                 outLbl = data.sinks[si].shortName || data.sinks[si].description || outLbl;
@@ -108,7 +109,7 @@ Singleton {
                     if (Array.isArray(data.sources)) {
                         root.inputDevices = data.sources;
                         root.defaultInputName = data.defaultSource || "";
-                        var inLbl = qsTr("Input");
+                        var inLbl = I18n.tr("Input");
                         for (var mi = 0; mi < data.sources.length; mi++) {
                             if (data.sources[mi].isDefault) {
                                 inLbl = data.sources[mi].shortName || data.sources[mi].description || inLbl;
@@ -190,7 +191,7 @@ Singleton {
         root.defaultOutputName = sinkName;
         for (var i = 0; i < root.outputDevices.length; i++) {
             if (root.outputDevices[i].name === sinkName) {
-                root.defaultOutputLabel = root.outputDevices[i].shortName || root.outputDevices[i].description || qsTr("Output");
+                root.defaultOutputLabel = root.outputDevices[i].shortName || root.outputDevices[i].description || I18n.tr("Output");
                 break;
             }
         }
@@ -206,7 +207,7 @@ Singleton {
         root.defaultInputName = sourceName;
         for (var i = 0; i < root.inputDevices.length; i++) {
             if (root.inputDevices[i].name === sourceName) {
-                root.defaultInputLabel = root.inputDevices[i].shortName || root.inputDevices[i].description || qsTr("Input");
+                root.defaultInputLabel = root.inputDevices[i].shortName || root.inputDevices[i].description || I18n.tr("Input");
                 break;
             }
         }

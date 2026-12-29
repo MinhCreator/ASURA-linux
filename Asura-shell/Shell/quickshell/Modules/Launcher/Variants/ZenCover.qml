@@ -225,9 +225,9 @@ Item {
                 Text {
                     text: {
                         var h = coverRoot.currentTime.getHours();
-                        var base = h < 5 ? qsTr("GOOD NIGHT")
-                            : (h < 12 ? qsTr("GOOD MORNING")
-                                : (h < 18 ? qsTr("GOOD AFTERNOON") : qsTr("GOOD EVENING")));
+                        var base = h < 5 ? I18n.tr("GOOD NIGHT")
+                            : (h < 12 ? I18n.tr("GOOD MORNING")
+                                : (h < 18 ? I18n.tr("GOOD AFTERNOON") : I18n.tr("GOOD EVENING")));
                         return coverRoot.displayUserName !== ""
                             ? (base + ", " + coverRoot.displayUserName.toUpperCase())
                             : base;
@@ -312,10 +312,10 @@ Item {
 
             Repeater {
                 model: [
-                    { "id": "settings",  "icon": "settings",  "label": qsTr("Settings") },
-                    { "id": "wallpaper", "icon": "wallpaper", "label": qsTr("Wallpaper") },
-                    { "id": "theme",     "icon": (Config.cfg && Config.cfg.isDarkMode) ? "light_mode" : "dark_mode", "label": (Config.cfg && Config.cfg.isDarkMode) ? qsTr("Light") : qsTr("Dark") },
-                    { "id": "all_apps",  "icon": "apps",      "label": qsTr("All Apps") }
+                    { "id": "settings",  "icon": "settings",  "label": I18n.tr("Settings") },
+                    { "id": "wallpaper", "icon": "wallpaper", "label": I18n.tr("Wallpaper") },
+                    { "id": "theme",     "icon": (Config.cfg && Config.cfg.isDarkMode) ? "light_mode" : "dark_mode", "label": (Config.cfg && Config.cfg.isDarkMode) ? I18n.tr("Light") : I18n.tr("Dark") },
+                    { "id": "all_apps",  "icon": "apps",      "label": I18n.tr("All Apps") }
                 ]
 
                 delegate: Rectangle {
@@ -386,7 +386,7 @@ Item {
             visible: coverRoot.recentApps.length > 0
 
             Text {
-                text: qsTr("RECENT")
+                text: I18n.tr("RECENT")
                 font.family: "Google Sans"
                 font.pixelSize: 9
                 font.weight: Font.Bold

@@ -46,7 +46,7 @@ FloatingWindow {
     property real introContent: 0
     readonly property real introDirX: Config.barPosition === "left" ? 1.0 : (Config.barPosition === "right" ? -1.0 : 0.0)
     readonly property real introDirY: Config.barPosition === "top" ? 1.0 : (Config.barPosition === "bottom" ? -1.0 : 0.0)
-    readonly property var tabOrder: ["network", "connected_devices", "appearance", "themes", "display", "power", "keyboard", "apps", "notifications", "shortcuts", "presets", "plugins", "about"]
+    readonly property var tabOrder: ["network", "connected_devices", "appearance", "themes", "display", "power", "general_management", "apps", "notifications", "shortcuts", "presets", "plugins", "about"]
     property string currentTab: "network"
     property var subpageStack: []
     readonly property string currentSubpage: subpageStack.length > 0 ? subpageStack[subpageStack.length - 1].id : ""
@@ -67,92 +67,92 @@ FloatingWindow {
     readonly property var allSettingsTabs: [{
         "id": "network",
         "block": 1,
-        "name": qsTr("Network"),
-        "desc": qsTr("Wi-Fi, VPN, DNS"),
+        "name": I18n.tr("Network"),
+        "desc": I18n.tr("Wi-Fi, VPN, DNS"),
         "icon": "wifi",
         "keywords": "network internet wifi wi-fi wireless airplane mode aviao hotspot tethering vpn wireguard dns ip rede internet sem fio roteador"
     }, {
         "id": "connected_devices",
         "block": 1,
-        "name": qsTr("Connected devices"),
-        "desc": qsTr("Bluetooth & share"),
+        "name": I18n.tr("Connected devices"),
+        "desc": I18n.tr("Bluetooth & share"),
         "icon": "devices",
         "keywords": "connected devices bluetooth pairing fone headphone mouse teclado share sync asura share asura sync dispositivos conectados pareamento compartilhar sincronizar"
     }, {
         "id": "appearance",
         "block": 2,
-        "name": qsTr("Appearance"),
-        "desc": qsTr("Wallpaper & style"),
+        "name": I18n.tr("Appearance"),
+        "desc": I18n.tr("Wallpaper & style"),
         "icon": "palette",
         "keywords": "appearance wallpaper background dark light mode colors theme palette base16 matugen app auto theming templates bar applets melt dock pinned autohide dodge launcher windows gaps borders shadows opacity blur glassmorphism curvature radius gtk font cursor aparencia papel de parede escuro claro cores barra dock janelas desfoque transparencia"
     }, {
         "id": "themes",
         "block": 2,
-        "name": qsTr("Themes"),
-        "desc": qsTr("Themes & store"),
+        "name": I18n.tr("Themes"),
+        "desc": I18n.tr("Themes & store"),
         "icon": "auto_awesome",
         "keywords": "themes my themes theme store presets rices loja temas meus temas aparencias"
     }, {
         "id": "display",
         "block": 3,
-        "name": qsTr("Display"),
-        "desc": qsTr("Brightness, monitors"),
+        "name": I18n.tr("Display"),
+        "desc": I18n.tr("Brightness, monitors"),
         "icon": "desktop_windows",
         "keywords": "display screen brightness backlight night light wlsunset warm monitors resolution refresh rate scale vrr mirror tela brilho luz noturna monitor monitores resolucao escala espelho"
     }, {
         "id": "power",
         "block": 3,
-        "name": qsTr("Power"),
-        "desc": qsTr("Battery & modes"),
+        "name": I18n.tr("Power"),
+        "desc": I18n.tr("Battery & modes"),
         "icon": "battery_charging_full",
         "keywords": "power battery percentage energy charging discharging performance balanced power saver automatic eco mode energia bateria porcentagem carregamento desempenho economia automatico"
     }, {
-        "id": "keyboard",
+        "id": "general_management",
         "block": 3,
-        "name": qsTr("Mouse & Keyboard"),
-        "desc": qsTr("Input & layouts"),
-        "icon": "keyboard",
-        "keywords": "keyboard mouse touchpad layouts cursor speed acceleration typing mouse teclado sensibilidade pointer touch aceleracao rolagem layout abnt2 idiomas repeticao atraso taxa toque trackpad"
+        "name": I18n.tr("General management"),
+        "desc": I18n.tr("Language, mouse & keyboard"),
+        "icon": "tune",
+        "keywords": "general management language idioma lingua traducao portugues ingles espanhol frances alemao japones hindi translate locale keyboard mouse touchpad layouts cursor speed acceleration typing teclado sensibilidade pointer touch aceleracao rolagem layout abnt2 repeticao atraso taxa toque trackpad"
     }, {
         "id": "apps",
         "block": 4,
-        "name": qsTr("Apps"),
-        "desc": qsTr("Defaults & hidden"),
+        "name": I18n.tr("Apps"),
+        "desc": I18n.tr("Defaults & hidden"),
         "icon": "apps",
         "keywords": "apps default applications browser terminal file manager hidden launcher aplicativos padrao navegador terminal gerenciador arquivos ocultos programas padroes esconder"
     }, {
         "id": "notifications",
         "block": 4,
-        "name": qsTr("Sound & Notifications"),
-        "desc": qsTr("Audio, mixer & alerts"),
+        "name": I18n.tr("Sound & Notifications"),
+        "desc": I18n.tr("Audio, mixer & alerts"),
         "icon": "volume_up",
         "keywords": "notifications toasts sound alerts timeout do not disturb dnd som audio volume mixer output input microphone sink source headset speaker fone microfone notificacoes notificacao alertas campainha silencioso aviso toques efeitos sonoros chime bell"
     }, {
         "id": "shortcuts",
         "block": 4,
-        "name": qsTr("Shortcuts"),
-        "desc": qsTr("Custom keybinds"),
+        "name": I18n.tr("Shortcuts"),
+        "desc": I18n.tr("Custom keybinds"),
         "icon": "keyboard_command_key",
         "keywords": "shortcuts keybinds keys hotkeys hyprland super chords atalhos binds teclas teclado atalho comando binds combinacoes teclas de atalho super mod rebind custom"
     }, {
         "id": "presets",
         "block": 5,
-        "name": qsTr("Presets"),
-        "desc": qsTr("Full profiles"),
+        "name": I18n.tr("Presets"),
+        "desc": I18n.tr("Full profiles"),
         "icon": "inventory_2",
         "keywords": "presets profiles backups snapshots restore save load export import predefinicoes perfis backups restaurar configuracoes completas"
     }, {
         "id": "plugins",
         "block": 5,
-        "name": qsTr("Plugins"),
-        "desc": qsTr("Add-ons & modules"),
+        "name": I18n.tr("Plugins"),
+        "desc": I18n.tr("Add-ons & modules"),
         "icon": "extension",
         "keywords": "plugins extensions addons modules extensoes modulos complementos"
     }, {
         "id": "about",
         "block": 5,
-        "name": qsTr("About"),
-        "desc": qsTr("System & updates"),
+        "name": I18n.tr("About"),
+        "desc": I18n.tr("System & updates"),
         "icon": "info",
         "keywords": "about system specs hardware cpu gpu memory disk kernel distro uptime quickshell asura version update clock 24h recordings folder paths sobre sistema informacoes memoria processador placa video versao atualizacao relogio pastas"
     }]
@@ -263,7 +263,7 @@ FloatingWindow {
     readonly property var defaultTemplatesCatalog: [{
         "name": "Asura",
         "title": "Quickshell (Asura)",
-        "desc": qsTr("Dynamic colors for shell bar, windows, and applets"),
+        "desc": I18n.tr("Dynamic colors for shell bar, windows, and applets"),
         "category": "desktop",
         "icon": "desktop_windows",
         "input": "quickshell/qs.json",
@@ -271,7 +271,7 @@ FloatingWindow {
     }, {
         "name": "hyprland",
         "title": "Hyprland",
-        "desc": qsTr("Color scheme and active/inactive borders for compositor"),
+        "desc": I18n.tr("Color scheme and active/inactive borders for compositor"),
         "category": "desktop",
         "icon": "grid_view",
         "input": "hyprland/hyprland-colors.lua",
@@ -280,7 +280,7 @@ FloatingWindow {
     }, {
         "name": "kitty",
         "title": "Kitty Terminal",
-        "desc": qsTr("Color theme for Kitty terminal emulator"),
+        "desc": I18n.tr("Color theme for Kitty terminal emulator"),
         "category": "terminal",
         "icon": "terminal",
         "input": "kitty/kitty-colors.conf",
@@ -289,7 +289,7 @@ FloatingWindow {
     }, {
         "name": "btop",
         "title": "Btop",
-        "desc": qsTr("Resource and process system monitor"),
+        "desc": I18n.tr("Resource and process system monitor"),
         "category": "terminal",
         "icon": "monitoring",
         "input": "btop/btop.theme",
@@ -298,7 +298,7 @@ FloatingWindow {
     }, {
         "name": "micro",
         "title": "Micro Editor",
-        "desc": qsTr("Color scheme for Micro terminal text editor"),
+        "desc": I18n.tr("Color scheme for Micro terminal text editor"),
         "category": "editor",
         "icon": "edit_note",
         "input": "micro/micro.micro",
@@ -306,7 +306,7 @@ FloatingWindow {
     }, {
         "name": "starship",
         "title": "Starship Prompt",
-        "desc": qsTr("Color scheme for Starship prompt"),
+        "desc": I18n.tr("Color scheme for Starship prompt"),
         "category": "terminal",
         "icon": "rocket_launch",
         "input": "starship/starship-colors.toml",
@@ -314,7 +314,7 @@ FloatingWindow {
     }, {
         "name": "fish",
         "title": "Fish Shell",
-        "desc": qsTr("Syntax and autocomplete colors for Fish shell"),
+        "desc": I18n.tr("Syntax and autocomplete colors for Fish shell"),
         "category": "terminal",
         "icon": "terminal",
         "input": "fish/fish-colors.fish",
@@ -322,7 +322,7 @@ FloatingWindow {
     }, {
         "name": "fastfetch",
         "title": "Fastfetch",
-        "desc": qsTr("Visual configuration for system overview"),
+        "desc": I18n.tr("Visual configuration for system overview"),
         "category": "terminal",
         "icon": "info",
         "input": "fastfetch/fastfetch.jsonc",
@@ -330,7 +330,7 @@ FloatingWindow {
     }, {
         "name": "flameshot",
         "title": "Flameshot",
-        "desc": qsTr("Interface colors for screenshot capture tool"),
+        "desc": I18n.tr("Interface colors for screenshot capture tool"),
         "category": "apps",
         "icon": "photo_camera",
         "input": "flameshot/flameshot.ini",
@@ -338,7 +338,7 @@ FloatingWindow {
     }, {
         "name": "gtk3",
         "title": "GTK 3 (CSS)",
-        "desc": qsTr("Global CSS styling for GTK 3 applications"),
+        "desc": I18n.tr("Global CSS styling for GTK 3 applications"),
         "category": "desktop",
         "icon": "palette",
         "input": "gtk/gtk-colors.css",
@@ -347,7 +347,7 @@ FloatingWindow {
     }, {
         "name": "gtk4",
         "title": "GTK 4 / Libadwaita",
-        "desc": qsTr("Global CSS styling for GTK 4 / Libadwaita applications"),
+        "desc": I18n.tr("Global CSS styling for GTK 4 / Libadwaita applications"),
         "category": "desktop",
         "icon": "palette",
         "input": "gtk/gtk-colors.css",
@@ -356,7 +356,7 @@ FloatingWindow {
     }, {
         "name": "vivaldi",
         "title": "Vivaldi Browser",
-        "desc": qsTr("UI colors and CSS mods for Vivaldi browser"),
+        "desc": I18n.tr("UI colors and CSS mods for Vivaldi browser"),
         "category": "apps",
         "icon": "language",
         "input": "vivaldi/vivaldi.css",
@@ -364,7 +364,7 @@ FloatingWindow {
     }, {
         "name": "vivaldi-compat",
         "title": "Vivaldi (Compat)",
-        "desc": qsTr("Compatibility theme copy for Material extensions"),
+        "desc": I18n.tr("Compatibility theme copy for Material extensions"),
         "category": "apps",
         "icon": "language",
         "input": "vivaldi/vivaldi.css",
@@ -372,7 +372,7 @@ FloatingWindow {
     }, {
         "name": "vscode-raw",
         "title": "VS Code (Tokens)",
-        "desc": qsTr("Raw color definitions for Visual Studio Code"),
+        "desc": I18n.tr("Raw color definitions for Visual Studio Code"),
         "category": "editor",
         "icon": "code",
         "input": "vscode/vscode-colors",
@@ -380,7 +380,7 @@ FloatingWindow {
     }, {
         "name": "vscode-json",
         "title": "VS Code (JSON)",
-        "desc": qsTr("JSON theme scheme generated for Visual Studio Code"),
+        "desc": I18n.tr("JSON theme scheme generated for Visual Studio Code"),
         "category": "editor",
         "icon": "code",
         "input": "vscode/vscode-colors.json",
@@ -388,7 +388,7 @@ FloatingWindow {
     }, {
         "name": "vscode-raw-compat",
         "title": "VS Code Raw (Cache)",
-        "desc": qsTr("Compatibility tokens for Material extensions"),
+        "desc": I18n.tr("Compatibility tokens for Material extensions"),
         "category": "editor",
         "icon": "code",
         "input": "vscode/vscode-colors",
@@ -396,7 +396,7 @@ FloatingWindow {
     }, {
         "name": "vscode-json-compat",
         "title": "VS Code JSON (Cache)",
-        "desc": qsTr("Compatibility JSON scheme for Material extensions"),
+        "desc": I18n.tr("Compatibility JSON scheme for Material extensions"),
         "category": "editor",
         "icon": "code",
         "input": "vscode/vscode-colors.json",
@@ -404,7 +404,7 @@ FloatingWindow {
     }, {
         "name": "cava",
         "title": "Cava Audio",
-        "desc": qsTr("Gradient colors for Cava audio visualizer"),
+        "desc": I18n.tr("Gradient colors for Cava audio visualizer"),
         "category": "apps",
         "icon": "graphic_eq",
         "input": "cava/cava-colors.ini",
@@ -413,7 +413,7 @@ FloatingWindow {
     }, {
         "name": "nvim",
         "title": "Neovim",
-        "desc": qsTr("Vimscript/Lua colorscheme for Neovim editor"),
+        "desc": I18n.tr("Vimscript/Lua colorscheme for Neovim editor"),
         "category": "editor",
         "icon": "code_blocks",
         "input": "nvim/nvim-colors.vim",
@@ -849,6 +849,10 @@ FloatingWindow {
             return monitorsTabLoader;
         case "power":
             return powerTabLoader;
+        case "general_management":
+            return generalManagementTabLoader;
+        case "language":
+            return languageSubpageLoader;
         case "keyboard":
             return keyboardTabLoader;
         case "apps":
@@ -916,23 +920,26 @@ FloatingWindow {
             return;
         var key = tabName.trim().toLowerCase();
         var subRoutes = {
-            "general": { "tab": "appearance", "sub": null },
-            "theme": { "tab": "appearance", "sub": { "id": "colors", "title": qsTr("Colors"), "icon": "color_lens" } },
-            "colors": { "tab": "appearance", "sub": { "id": "colors", "title": qsTr("Colors"), "icon": "color_lens" } },
-            "apptheming": { "tab": "appearance", "sub": { "id": "apptheming", "title": qsTr("App auto theming"), "icon": "format_paint" } },
-            "bar": { "tab": "appearance", "sub": { "id": "bar", "title": qsTr("Bar"), "icon": "space_bar" } },
-            "dock": { "tab": "appearance", "sub": { "id": "dock", "title": qsTr("Dock"), "icon": "dock_to_bottom" } },
-            "launcher": { "tab": "appearance", "sub": { "id": "launcher", "title": qsTr("App Launcher"), "icon": "rocket_launch" } },
-            "windows": { "tab": "appearance", "sub": { "id": "windows", "title": qsTr("Windows"), "icon": "space_dashboard" } },
-            "gtk": { "tab": "appearance", "sub": { "id": "appearance_advanced", "title": qsTr("Advanced"), "icon": "tune" } },
-            "appearance_advanced": { "tab": "appearance", "sub": { "id": "appearance_advanced", "title": qsTr("Advanced"), "icon": "tune" } },
-            "monitors": { "tab": "display", "sub": { "id": "monitors", "title": qsTr("Monitors"), "icon": "monitor" } },
-            "wifi": { "tab": "network", "sub": { "id": "wifi", "title": qsTr("Wi-Fi"), "icon": "wifi" } },
-            "hotspot": { "tab": "network", "sub": { "id": "hotspot", "title": qsTr("Hotspot"), "icon": "wifi_tethering" } },
-            "vpn": { "tab": "network", "sub": { "id": "vpn", "title": qsTr("VPN"), "icon": "vpn_lock" } },
-            "dns": { "tab": "network", "sub": { "id": "dns", "title": qsTr("DNS"), "icon": "dns" } },
-            "bluetooth": { "tab": "connected_devices", "sub": { "id": "bluetooth", "title": qsTr("Bluetooth"), "icon": "bluetooth" } },
-            "my_themes": { "tab": "themes", "sub": { "id": "my_themes", "title": qsTr("My themes"), "icon": "style" } },
+            "general": { "tab": "general_management", "sub": null },
+            "general_management": { "tab": "general_management", "sub": null },
+            "language": { "tab": "general_management", "sub": { "id": "language", "title": I18n.tr("Language"), "icon": "translate" } },
+            "keyboard": { "tab": "general_management", "sub": { "id": "keyboard", "title": I18n.tr("Mouse & Keyboard"), "icon": "keyboard" } },
+            "theme": { "tab": "appearance", "sub": { "id": "colors", "title": I18n.tr("Colors"), "icon": "color_lens" } },
+            "colors": { "tab": "appearance", "sub": { "id": "colors", "title": I18n.tr("Colors"), "icon": "color_lens" } },
+            "apptheming": { "tab": "appearance", "sub": { "id": "apptheming", "title": I18n.tr("App auto theming"), "icon": "format_paint" } },
+            "bar": { "tab": "appearance", "sub": { "id": "bar", "title": I18n.tr("Bar"), "icon": "space_bar" } },
+            "dock": { "tab": "appearance", "sub": { "id": "dock", "title": I18n.tr("Dock"), "icon": "dock_to_bottom" } },
+            "launcher": { "tab": "appearance", "sub": { "id": "launcher", "title": I18n.tr("App Launcher"), "icon": "rocket_launch" } },
+            "windows": { "tab": "appearance", "sub": { "id": "windows", "title": I18n.tr("Windows"), "icon": "space_dashboard" } },
+            "gtk": { "tab": "appearance", "sub": { "id": "appearance_advanced", "title": I18n.tr("Advanced"), "icon": "tune" } },
+            "appearance_advanced": { "tab": "appearance", "sub": { "id": "appearance_advanced", "title": I18n.tr("Advanced"), "icon": "tune" } },
+            "monitors": { "tab": "display", "sub": { "id": "monitors", "title": I18n.tr("Monitors"), "icon": "monitor" } },
+            "wifi": { "tab": "network", "sub": { "id": "wifi", "title": I18n.tr("Wi-Fi"), "icon": "wifi" } },
+            "hotspot": { "tab": "network", "sub": { "id": "hotspot", "title": I18n.tr("Hotspot"), "icon": "wifi_tethering" } },
+            "vpn": { "tab": "network", "sub": { "id": "vpn", "title": I18n.tr("VPN"), "icon": "vpn_lock" } },
+            "dns": { "tab": "network", "sub": { "id": "dns", "title": I18n.tr("DNS"), "icon": "dns" } },
+            "bluetooth": { "tab": "connected_devices", "sub": { "id": "bluetooth", "title": I18n.tr("Bluetooth"), "icon": "bluetooth" } },
+            "my_themes": { "tab": "themes", "sub": { "id": "my_themes", "title": I18n.tr("My themes"), "icon": "style" } },
             "defaultapps": { "tab": "apps", "sub": null }
         };
         if (subRoutes[key]) {
@@ -1335,7 +1342,7 @@ FloatingWindow {
     }
     onPaletteSearchQueryChanged: paletteDisplayLimit = 36
     onSelectedCategoryChanged: paletteDisplayLimit = 36
-    title: "Shell Settings"
+    title: I18n.tr("Shell Settings")
     implicitWidth: 1200
     implicitHeight: 700
     color: "transparent"
@@ -1429,11 +1436,11 @@ FloatingWindow {
 
     Connections {
         function onPresetSaved(id, name) {
-            root.showToast(qsTr("Preset '%1' saved").arg(name), "inventory_2");
+            root.showToast(I18n.tr("Preset '%1' saved").arg(name), "inventory_2");
         }
 
         function onThemeSaved(id, name) {
-            root.showToast(qsTr("Theme '%1' saved").arg(name), "style");
+            root.showToast(I18n.tr("Theme '%1' saved").arg(name), "style");
         }
 
         target: PresetService
@@ -1608,7 +1615,7 @@ FloatingWindow {
 
         command: ["asura", "reload"]
         onExited: (exitCode) => {
-            root.showToast(qsTr("Asura Shell reloaded"), "refresh");
+            root.showToast(I18n.tr("Asura Shell reloaded"), "refresh");
         }
     }
 
@@ -1868,7 +1875,7 @@ FloatingWindow {
                             spacing: 1
 
                             Text {
-                                text: qsTr("Settings")
+                                text: I18n.tr("Settings")
                                 font.pixelSize: 16
                                 font.bold: true
                                 font.family: "Google Sans"
@@ -1876,7 +1883,7 @@ FloatingWindow {
                             }
 
                             Text {
-                                text: qsTr("Asura Shell Configuration")
+                                text: I18n.tr("Asura Shell Configuration")
                                 font.pixelSize: 12
                                 font.family: "Google Sans"
                                 color: root.textMuted
@@ -2009,7 +2016,7 @@ FloatingWindow {
                                         spacing: 1
 
                                         Text {
-                                            text: fabConfig.justCopied ? qsTr("Path Copied!") : qsTr("Config files")
+                                            text: fabConfig.justCopied ? I18n.tr("Path Copied!") : I18n.tr("Config files")
                                             font.pixelSize: 13
                                             font.bold: true
                                             font.family: "Google Sans"
@@ -2017,7 +2024,7 @@ FloatingWindow {
                                         }
 
                                         Text {
-                                            text: fabConfig.justCopied ? qsTr("Copied to clipboard") : qsTr("Open or copy path")
+                                            text: fabConfig.justCopied ? I18n.tr("Copied to clipboard") : I18n.tr("Open or copy path")
                                             font.pixelSize: 11
                                             font.family: "Google Sans"
                                             color: root.textMuted
@@ -2118,7 +2125,7 @@ FloatingWindow {
                                         }
 
                                         Text {
-                                            text: qsTr("Search settings...")
+                                            text: I18n.tr("Search settings...")
                                             font.pixelSize: 13
                                             font.family: "Google Sans"
                                             color: Qt.alpha(root.textMuted, 0.72)
@@ -2601,16 +2608,16 @@ FloatingWindow {
                                     id: asuraShareSubpageComp
                                     InConstructionView {
                                         icon: "share"
-                                        title: qsTr("Asura share")
-                                        subtitle: qsTr("Fast peer-to-peer file and link sharing between nearby devices is under construction.")
+                                        title: I18n.tr("Asura share")
+                                        subtitle: I18n.tr("Fast peer-to-peer file and link sharing between nearby devices is under construction.")
                                     }
                                 }
                                 Component {
                                     id: asuraSyncSubpageComp
                                     InConstructionView {
                                         icon: "sync"
-                                        title: qsTr("Asura sync")
-                                        subtitle: qsTr("Cross-device clipboard, notification, and settings sync is under construction.")
+                                        title: I18n.tr("Asura sync")
+                                        subtitle: I18n.tr("Cross-device clipboard, notification, and settings sync is under construction.")
                                     }
                                 }
                                 Component {
@@ -2673,8 +2680,8 @@ FloatingWindow {
                                     id: themeStoreSubpageComp
                                     InConstructionView {
                                         icon: "storefront"
-                                        title: qsTr("Theme Store")
-                                        subtitle: qsTr("Community theme gallery and one-click theme installs are under construction.")
+                                        title: I18n.tr("Theme Store")
+                                        subtitle: I18n.tr("Community theme gallery and one-click theme installs are under construction.")
                                     }
                                 }
                                 Component {
@@ -2688,6 +2695,14 @@ FloatingWindow {
                                 Component {
                                     id: powerTabComp
                                     PowerTab { settingsRoot: settingsWindowRoot }
+                                }
+                                Component {
+                                    id: generalManagementTabComp
+                                    GeneralManagementTab { settingsRoot: settingsWindowRoot }
+                                }
+                                Component {
+                                    id: languageSubpageComp
+                                    LanguageSubpage { settingsRoot: settingsWindowRoot }
                                 }
                                 Component {
                                     id: keyboardTabComp
@@ -2713,8 +2728,8 @@ FloatingWindow {
                                     id: pluginsTabComp
                                     InConstructionView {
                                         icon: "extension"
-                                        title: qsTr("Plugins")
-                                        subtitle: qsTr("The Asura Shell plugin manager and extension API are currently under construction.")
+                                        title: I18n.tr("Plugins")
+                                        subtitle: I18n.tr("The Asura Shell plugin manager and extension API are currently under construction.")
                                     }
                                 }
                                 Component {
@@ -2983,6 +2998,27 @@ FloatingWindow {
                                     sourceComponent: active ? powerTabComp : null
                                 }
                                 Loader {
+                                    id: generalManagementTabLoader
+                                    property bool loadedOnce: false
+                                    asynchronous: true
+                                    Layout.fillWidth: true
+                                    active: root.activePageId === "general_management" || loadedOnce
+                                    onActiveChanged: if (active) loadedOnce = true
+                                    visible: root.activePageId === "general_management"
+                                    sourceComponent: active ? generalManagementTabComp : null
+                                    onLoaded: if (visible && root.settingsSearchQuery.trim() !== "") flashTabTimer.restart()
+                                }
+                                Loader {
+                                    id: languageSubpageLoader
+                                    property bool loadedOnce: false
+                                    asynchronous: true
+                                    Layout.fillWidth: true
+                                    active: root.activePageId === "language" || loadedOnce
+                                    onActiveChanged: if (active) loadedOnce = true
+                                    visible: root.activePageId === "language"
+                                    sourceComponent: active ? languageSubpageComp : null
+                                }
+                                Loader {
                                     id: keyboardTabLoader
                                     property bool loadedOnce: false
                                     asynchronous: true
@@ -3104,7 +3140,7 @@ FloatingWindow {
 
                                         Text {
                                             Layout.alignment: Qt.AlignHCenter
-                                            text: qsTr("No matching settings found in this tab")
+                                            text: I18n.tr("No matching settings found in this tab")
                                             font.family: "Google Sans"
                                             font.pixelSize: 15
                                             font.bold: true
@@ -3113,7 +3149,7 @@ FloatingWindow {
 
                                         Text {
                                             Layout.alignment: Qt.AlignHCenter
-                                            text: qsTr("Try searching other suggested tabs on the left or clear the search query")
+                                            text: I18n.tr("Try searching other suggested tabs on the left or clear the search query")
                                             font.family: "Google Sans"
                                             font.pixelSize: 12
                                             color: Colors.cfg.base04
@@ -3133,7 +3169,7 @@ FloatingWindow {
                                                 id: clearSearchBtnText
 
                                                 anchors.centerIn: parent
-                                                text: qsTr("Clear Search")
+                                                text: I18n.tr("Clear Search")
                                                 font.family: "Google Sans"
                                                 font.pixelSize: 12
                                                 font.bold: true
@@ -3277,7 +3313,7 @@ FloatingWindow {
                 }
 
                 Text {
-                    text: root.appletDragHoverZone !== "" ? (qsTr("Moving to ") + root.appletDragHoverZone + " [" + root.appletDragHoverIndex + "]") : qsTr("Dragging...")
+                    text: root.appletDragHoverZone !== "" ? (I18n.tr("Moving to ") + root.appletDragHoverZone + " [" + root.appletDragHoverIndex + "]") : I18n.tr("Dragging...")
                     font.pixelSize: 8
                     font.family: "Google Sans"
                     color: root.color1
@@ -3297,7 +3333,7 @@ FloatingWindow {
                     id: dragBgBadge
 
                     anchors.centerIn: parent
-                    text: (root.appletDragData && root.appletDragData.hasBackground) ? qsTr("Capsule") : qsTr("No Bg")
+                    text: (root.appletDragData && root.appletDragData.hasBackground) ? I18n.tr("Capsule") : I18n.tr("No Bg")
                     font.pixelSize: 8
                     font.bold: true
                     font.family: "Google Sans"
@@ -3449,7 +3485,7 @@ FloatingWindow {
 
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("Keep these display settings?")
+                    text: I18n.tr("Keep these display settings?")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.bold: true
@@ -3459,7 +3495,7 @@ FloatingWindow {
 
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("Reverting in %1s if not confirmed • Press Enter to keep, Esc to revert").arg(monitorConfirmCard.countdown)
+                    text: I18n.tr("Reverting in %1s if not confirmed • Press Enter to keep, Esc to revert").arg(monitorConfirmCard.countdown)
                     font.family: "Google Sans"
                     font.pixelSize: 10
                     color: root.textMuted
@@ -3473,7 +3509,7 @@ FloatingWindow {
                 spacing: 8
 
                 SettingButton {
-                    text: qsTr("Revert Now")
+                    text: I18n.tr("Revert Now")
                     icon: "undo"
                     variant: "danger"
                     compact: true
@@ -3486,7 +3522,7 @@ FloatingWindow {
                 }
 
                 SettingButton {
-                    text: qsTr("Keep Changes")
+                    text: I18n.tr("Keep Changes")
                     icon: "check"
                     variant: "primary"
                     compact: true

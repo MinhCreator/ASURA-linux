@@ -222,7 +222,7 @@ Rectangle {
 
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Unpin")
+                    text: I18n.tr("Unpin")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.weight: Font.Medium
@@ -267,7 +267,7 @@ Rectangle {
 
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Pin")
+                    text: I18n.tr("Pin")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     font.weight: Font.Bold

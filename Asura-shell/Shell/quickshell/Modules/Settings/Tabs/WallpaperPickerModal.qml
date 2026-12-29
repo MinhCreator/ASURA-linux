@@ -111,7 +111,7 @@ Item {
                         spacing: 10
 
                         Text {
-                            text: qsTr("Wallpaper Selector")
+                            text: I18n.tr("Wallpaper Selector")
                             font.family: "Google Sans Flex, Google Sans, sans-serif"
                             font.pixelSize: 17
                             font.bold: true
@@ -131,8 +131,8 @@ Item {
                                     var total = root.availableWallpapers ? root.availableWallpapers.length : 0;
                                     var shown = wallpaperPickerModalRoot.filteredWallpapers.length;
                                     if (wallpaperPickerModalRoot.searchQuery.trim() !== "")
-                                        return qsTr("%1 / %2").arg(shown).arg(total);
-                                    return qsTr("%1 files").arg(total);
+                                        return I18n.tr("%1 / %2").arg(shown).arg(total);
+                                    return I18n.tr("%1 files").arg(total);
                                 }
                                 font.family: "Google Sans"
                                 font.pixelSize: 11
@@ -162,7 +162,7 @@ Item {
                     spacing: 8
 
                     SettingButton {
-                        text: qsTr("Import Manually")
+                        text: I18n.tr("Import Manually")
                         icon: "add_photo_alternate"
                         variant: "primary"
                         compact: true
@@ -173,7 +173,7 @@ Item {
                     }
 
                     SettingButton {
-                        text: qsTr("Refresh")
+                        text: I18n.tr("Refresh")
                         icon: "refresh"
                         variant: "secondary"
                         compact: true
@@ -244,7 +244,7 @@ Item {
                             anchors.left: parent.left
                             anchors.verticalCenter: parent.verticalCenter
                             visible: parent.text === "" && !parent.activeFocus
-                            text: qsTr("Search wallpapers...")
+                            text: I18n.tr("Search wallpapers...")
                             font.family: "Google Sans"
                             font.pixelSize: 13
                             color: Qt.alpha(Colors.cfg.textSecondary, 0.72)
@@ -312,8 +312,8 @@ Item {
                     Text {
                         Layout.alignment: Qt.AlignHCenter
                         text: wallpaperPickerModalRoot.searchQuery.trim() !== ""
-                            ? qsTr("No wallpapers match \"%1\"").arg(wallpaperPickerModalRoot.searchQuery.trim())
-                            : qsTr("No wallpapers found in the current folder")
+                            ? I18n.tr("No wallpapers match \"%1\"").arg(wallpaperPickerModalRoot.searchQuery.trim())
+                            : I18n.tr("No wallpapers found in the current folder")
                         font.family: "Google Sans"
                         font.pixelSize: 13
                         color: Colors.cfg.textSecondary
@@ -322,7 +322,7 @@ Item {
                     SettingButton {
                         Layout.alignment: Qt.AlignHCenter
                         visible: wallpaperPickerModalRoot.searchQuery.trim() === ""
-                        text: qsTr("Import Manually")
+                        text: I18n.tr("Import Manually")
                         icon: "add_photo_alternate"
                         variant: "primary"
                         compact: true
@@ -511,7 +511,7 @@ Item {
                                     Config.save();
                                     if (Config.cfg.colorsAutoGenerate)
                                         Colors.generateDynamicColors(wpCell.modelData.path, Config.cfg.isDarkMode, Config.cfg.scheme);
-                                    root.showToast(qsTr("Wallpaper applied: ") + wallpaperPickerModalRoot.cleanWallpaperName(wpCell.modelData.name), "wallpaper");
+                                    root.showToast(I18n.tr("Wallpaper applied: ") + wallpaperPickerModalRoot.cleanWallpaperName(wpCell.modelData.name), "wallpaper");
                                 }
                             }
                         }

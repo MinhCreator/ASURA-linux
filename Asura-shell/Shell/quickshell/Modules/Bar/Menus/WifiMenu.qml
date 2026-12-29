@@ -101,7 +101,7 @@ Item {
                     spacing: 1
 
                     Text {
-                        text: qsTr("Wi-Fi")
+                        text: I18n.tr("Wi-Fi")
                         font.family: "Google Sans"
                         font.pixelSize: 15
                         font.bold: true
@@ -111,10 +111,10 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         text: !WifiService.wifiEnabled
-                            ? qsTr("Turned off")
+                            ? I18n.tr("Turned off")
                             : (WifiService.connected
-                                ? qsTr("Connected to %1").arg(WifiService.activeSsid)
-                                : (WifiService.isScanning ? qsTr("Scanning...") : qsTr("Ready to connect")))
+                                ? I18n.tr("Connected to %1").arg(WifiService.activeSsid)
+                                : (WifiService.isScanning ? I18n.tr("Scanning...") : I18n.tr("Ready to connect")))
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         color: WifiService.connected ? Colors.cfg.primary : Colors.cfg.textSecondary
@@ -261,7 +261,7 @@ Item {
                     spacing: 1
 
                     Text {
-                        text: WifiService.ethernetName || qsTr("Ethernet")
+                        text: WifiService.ethernetName || I18n.tr("Ethernet")
                         font.family: "Google Sans"
                         font.pixelSize: 13
                         font.bold: true
@@ -310,7 +310,7 @@ Item {
 
                 Text {
                     Layout.alignment: Qt.AlignHCenter
-                    text: qsTr("Wi-Fi is turned off")
+                    text: I18n.tr("Wi-Fi is turned off")
                     font.family: "Google Sans"
                     font.pixelSize: 13
                     font.bold: true
@@ -319,7 +319,7 @@ Item {
 
                 Text {
                     Layout.alignment: Qt.AlignHCenter
-                    text: qsTr("Enable Wi-Fi above to see nearby networks")
+                    text: I18n.tr("Enable Wi-Fi above to see nearby networks")
                     font.family: "Google Sans"
                     font.pixelSize: 11
                     color: Colors.cfg.textSecondary
@@ -451,7 +451,7 @@ Item {
                                             : Qt.alpha(Colors.m3OnSecondaryContainer, 0.12))
 
                                     Accessible.role: Accessible.Button
-                                    Accessible.name: qsTr("Disconnect")
+                                    Accessible.name: I18n.tr("Disconnect")
 
                                     Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -478,7 +478,7 @@ Item {
                                         id: discTip
                                         visible: discMa.containsMouse
                                         delay: 350
-                                        text: qsTr("Disconnect")
+                                        text: I18n.tr("Disconnect")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         topPadding: 5
@@ -514,7 +514,7 @@ Item {
                                                 : Qt.alpha(Colors.cfg.error, 0.14)))
 
                                     Accessible.role: Accessible.Button
-                                    Accessible.name: qsTr("Forget network")
+                                    Accessible.name: I18n.tr("Forget network")
 
                                     Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -538,7 +538,7 @@ Item {
                                         id: forgetTip
                                         visible: forgetMa.containsMouse && !root.confirmForgetOpen
                                         delay: 350
-                                        text: qsTr("Forget network")
+                                        text: I18n.tr("Forget network")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         topPadding: 5
@@ -584,7 +584,7 @@ Item {
                                 Text {
                                     Layout.fillWidth: true
                                     Layout.minimumWidth: 0
-                                    text: qsTr("Forget network?")
+                                    text: I18n.tr("Forget network?")
                                     font.family: "Google Sans"
                                     font.pixelSize: 11
                                     font.weight: Font.Medium
@@ -605,7 +605,7 @@ Item {
                                     Text {
                                         id: cancelForgetLbl
                                         anchors.centerIn: parent
-                                        text: qsTr("Cancel")
+                                        text: I18n.tr("Cancel")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         font.weight: Font.Medium
@@ -634,7 +634,7 @@ Item {
                                     Text {
                                         id: confirmForgetLbl
                                         anchors.centerIn: parent
-                                        text: qsTr("Confirm")
+                                        text: I18n.tr("Confirm")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         font.bold: true
@@ -665,7 +665,7 @@ Item {
                     Layout.rightMargin: 4
 
                     Text {
-                        text: qsTr("Available Networks")
+                        text: I18n.tr("Available Networks")
                         font.family: "Google Sans"
                         font.pixelSize: 12
                         font.bold: true
@@ -676,7 +676,7 @@ Item {
 
                     Text {
                         visible: WifiService.isScanning
-                        text: qsTr("Scanning...")
+                        text: I18n.tr("Scanning...")
                         font.family: "Google Sans"
                         font.pixelSize: 11
                         color: Colors.cfg.primary
@@ -752,8 +752,8 @@ Item {
                                         Layout.fillWidth: true
                                         text: [
                                             netCard.modelData.signal + "%",
-                                            netCard.isSecured ? netCard.modelData.security : qsTr("Open"),
-                                            netCard.modelData.saved ? qsTr("Saved") : ""
+                                            netCard.isSecured ? netCard.modelData.security : I18n.tr("Open"),
+                                            netCard.modelData.saved ? I18n.tr("Saved") : ""
                                         ].filter(function(x) { return x && x !== ""; }).join(" • ")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
@@ -774,7 +774,7 @@ Item {
 
                                 Text {
                                     visible: netCard.isConnecting
-                                    text: qsTr("Connecting...")
+                                    text: I18n.tr("Connecting...")
                                     font.family: "Google Sans"
                                     font.pixelSize: 11
                                     color: Colors.cfg.primary
@@ -840,7 +840,7 @@ Item {
                                                     Text {
                                                         anchors.fill: parent
                                                         verticalAlignment: Text.AlignVCenter
-                                                        text: qsTr("Enter password...")
+                                                        text: I18n.tr("Enter password...")
                                                         font.family: "Google Sans"
                                                         font.pixelSize: 12
                                                         color: Colors.cfg.textSecondary
@@ -878,7 +878,7 @@ Item {
                                                 Text {
                                                     id: cancelPwLbl
                                                     anchors.centerIn: parent
-                                                    text: qsTr("Cancel")
+                                                    text: I18n.tr("Cancel")
                                                     font.family: "Google Sans"
                                                     font.pixelSize: 11
                                                     font.weight: Font.Medium
@@ -904,7 +904,7 @@ Item {
                                                 Text {
                                                     id: connPwLbl
                                                     anchors.centerIn: parent
-                                                    text: qsTr("Connect")
+                                                    text: I18n.tr("Connect")
                                                     font.family: "Google Sans"
                                                     font.pixelSize: 11
                                                     font.bold: true
@@ -956,7 +956,7 @@ Item {
 
                             Text {
                                 Layout.fillWidth: true
-                                text: qsTr("Hidden Network")
+                                text: I18n.tr("Hidden Network")
                                 font.family: "Google Sans"
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
@@ -1004,7 +1004,7 @@ Item {
                                     Text {
                                         anchors.fill: parent
                                         verticalAlignment: Text.AlignVCenter
-                                        text: qsTr("Network SSID...")
+                                        text: I18n.tr("Network SSID...")
                                         font.family: "Google Sans"
                                         font.pixelSize: 12
                                         color: Colors.cfg.textSecondary
@@ -1036,7 +1036,7 @@ Item {
                                     Text {
                                         anchors.fill: parent
                                         verticalAlignment: Text.AlignVCenter
-                                        text: qsTr("Password (optional)...")
+                                        text: I18n.tr("Password (optional)...")
                                         font.family: "Google Sans"
                                         font.pixelSize: 12
                                         color: Colors.cfg.textSecondary
@@ -1060,7 +1060,7 @@ Item {
                                     Text {
                                         id: hiddenConnLbl
                                         anchors.centerIn: parent
-                                        text: qsTr("Connect")
+                                        text: I18n.tr("Connect")
                                         font.family: "Google Sans"
                                         font.pixelSize: 11
                                         font.bold: true

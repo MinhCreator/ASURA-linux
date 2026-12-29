@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Bluetooth
 import Quickshell.Services.UPower
+import qs.Asura
 
 Singleton {
     id: root
@@ -181,7 +182,7 @@ Singleton {
                 try { adapter.powered = newState; } catch (e) {}
             }
         }
-        showStatus(newState ? "Enabling Bluetooth..." : "Disabling Bluetooth...");
+        showStatus(newState ? I18n.tr("Enabling Bluetooth...") : I18n.tr("Disabling Bluetooth..."));
         actionProc.command = [
             "python3",
             root.scriptPath,
@@ -211,7 +212,7 @@ Singleton {
         scanProc.running = true;
 
         autoStopScanTimer.restart();
-        showStatus("Searching for devices...");
+        showStatus(I18n.tr("Searching for devices..."));
     }
 
     function stopScan() {
@@ -230,7 +231,7 @@ Singleton {
         // 2. Stop CLI scan process
         scanProc.running = false;
         stopScanProc.running = true;
-        showStatus("Search completed.");
+        showStatus(I18n.tr("Search completed."));
     }
 
     function toggleScan() {
@@ -244,7 +245,7 @@ Singleton {
     function connectDevice(mac) {
         if (!mac) return;
         connectingAddress = mac;
-        showStatus("Connecting to " + mac + "...");
+        showStatus(I18n.tr("Connecting to %1...").arg(mac));
 
         actionProc.command = [
             "python3",
@@ -255,9 +256,9 @@ Singleton {
         actionProc.callback = function(res) {
             connectingAddress = "";
             if (res && res.success) {
-                showStatus("Connected!");
+                showStatus(I18n.tr("Connected!"));
             } else {
-                showStatus("Connection failed.");
+                showStatus(I18n.tr("Connection failed."));
             }
         };
         actionProc.running = true;
@@ -265,7 +266,7 @@ Singleton {
 
     function disconnectDevice(mac) {
         if (!mac) return;
-        showStatus("Disconnecting...");
+        showStatus(I18n.tr("Disconnecting..."));
 
         actionProc.command = [
             "python3",
@@ -274,7 +275,7 @@ Singleton {
             mac
         ];
         actionProc.callback = function(res) {
-            showStatus("Disconnected.");
+            showStatus(I18n.tr("Disconnected."));
         };
         actionProc.running = true;
     }
@@ -282,7 +283,7 @@ Singleton {
     function pairDevice(mac) {
         if (!mac) return;
         connectingAddress = mac;
-        showStatus("Pairing...");
+        showStatus(I18n.tr("Pairing..."));
 
         // Temporarily pause scan in UI so RF channel stays clear for handshake
         if (root.isScanning) {
@@ -299,9 +300,9 @@ Singleton {
             connectingAddress = "";
             if (res && res.success) {
                 if (res.connected) {
-                    showStatus("Paired and connected!");
+                    showStatus(I18n.tr("Paired and connected!"));
                 } else {
-                    showStatus("Paired successfully.");
+                    showStatus(I18n.tr("Paired successfully."));
                 }
             } else {
                 var err = (res && res.error) ? res.error : "Pairing failed.";
@@ -313,7 +314,7 @@ Singleton {
 
     function removeDevice(mac) {
         if (!mac) return;
-        showStatus("Removing device...");
+        showStatus(I18n.tr("Removing device..."));
 
         actionProc.command = [
             "python3",
@@ -322,7 +323,7 @@ Singleton {
             mac
         ];
         actionProc.callback = function(res) {
-            showStatus("Device removed.");
+            showStatus(I18n.tr("Device removed."));
         };
         actionProc.running = true;
     }

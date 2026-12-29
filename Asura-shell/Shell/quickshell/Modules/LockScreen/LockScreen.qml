@@ -717,7 +717,7 @@ PanelWindow {
                         Text {
                             anchors.centerIn: parent
                             visible: root.typedPassword.length === 0 && !LockScreenService.isAuthenticating
-                            text: "Enter password"
+                            text: I18n.tr("Enter password")
                             font.pixelSize: 18
                             font.family: "Google Sans"
                             color: Colors.cfg.textSecondary
@@ -749,7 +749,7 @@ PanelWindow {
                             }
 
                             Text {
-                                text: "Verifying..."
+                                text: I18n.tr("Verifying...")
                                 font.pixelSize: 18
                                 font.bold: true
                                 font.family: "Google Sans"
@@ -903,7 +903,7 @@ PanelWindow {
         anchors.bottomMargin: 36
         anchors.horizontalCenter: parent.horizontalCenter
         horizontalAlignment: Text.AlignHCenter
-        text: root.showAuth ? "Press Escape to cancel" : "Press any key to unlock"
+        text: root.showAuth ? I18n.tr("Press Escape to cancel") : I18n.tr("Press any key to unlock")
         font.pixelSize: 15
         font.family: "Google Sans"
         color: Qt.alpha(Colors.cfg.textSecondary, 0.65)

@@ -24,21 +24,21 @@ ColumnLayout {
         if (PowerProfileService.hasPerformanceProfile) {
             list.push({
                 "id": "performance",
-                "title": qsTr("Performance"),
-                "desc": qsTr("Maximum speed and responsiveness"),
+                "title": I18n.tr("Performance"),
+                "desc": I18n.tr("Maximum speed and responsiveness"),
                 "icon": "bolt"
             });
         }
         list.push({
             "id": "balanced",
-            "title": qsTr("Balanced"),
-            "desc": qsTr("Adaptive performance and power efficiency"),
+            "title": I18n.tr("Balanced"),
+            "desc": I18n.tr("Adaptive performance and power efficiency"),
             "icon": "balance"
         });
         list.push({
             "id": "power-saver",
-            "title": qsTr("Power Saver"),
-            "desc": qsTr("Extend battery life by reducing power draw"),
+            "title": I18n.tr("Power Saver"),
+            "desc": I18n.tr("Extend battery life by reducing power draw"),
             "icon": "battery_saver"
         });
         return list;
@@ -49,8 +49,8 @@ ColumnLayout {
 
     SettingSectionHeader {
         icon: "battery_charging_full"
-        title: qsTr("Power")
-        description: qsTr("Battery status, power profiles, and automatic battery saving rules")
+        title: I18n.tr("Power")
+        description: I18n.tr("Battery status, power profiles, and automatic battery saving rules")
     }
 
     // Inline Battery Percentage + Charge/Discharge Time Estimate Card
@@ -85,7 +85,7 @@ ColumnLayout {
                     spacing: 10
 
                     Text {
-                        text: PowerProfileService.hasBattery ? (PowerProfileService.batteryPercent + "%") : qsTr("AC Power")
+                        text: PowerProfileService.hasBattery ? (PowerProfileService.batteryPercent + "%") : I18n.tr("AC Power")
                         font.family: "Google Sans"
                         font.pixelSize: 26
                         font.bold: true
@@ -102,8 +102,8 @@ ColumnLayout {
                             id: stateBadgeTxt
                             anchors.centerIn: parent
                             text: !PowerProfileService.hasBattery
-                                ? qsTr("Plugged in")
-                                : (PowerProfileService.isFullyCharged ? qsTr("Full") : (PowerProfileService.isCharging ? qsTr("Charging") : qsTr("Discharging")))
+                                ? I18n.tr("Plugged in")
+                                : (PowerProfileService.isFullyCharged ? I18n.tr("Full") : (PowerProfileService.isCharging ? I18n.tr("Charging") : I18n.tr("Discharging")))
                             font.family: "Google Sans"
                             font.pixelSize: 11
                             font.bold: true
@@ -156,7 +156,7 @@ ColumnLayout {
         spacing: 10
 
         Text {
-            text: qsTr("Power Mode")
+            text: I18n.tr("Power Mode")
             font.family: "Google Sans"
             font.pixelSize: 13
             font.bold: true
@@ -256,7 +256,7 @@ ColumnLayout {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: {
                             PowerProfileService.setProfile(modelData.id);
-                            root.showToast(qsTr("Power mode set to %1").arg(modelData.title), modelData.icon);
+                            root.showToast(I18n.tr("Power mode set to %1").arg(modelData.title), modelData.icon);
                         }
                     }
                 }
@@ -268,14 +268,14 @@ ColumnLayout {
     SettingCard {
         SettingToggle {
             icon: "battery_saver"
-            title: qsTr("Automatic Power Saver")
-            description: qsTr("Automatically switch to Power Saver when discharging reaches %1%").arg(PowerProfileService.autoPowerSaverThreshold)
+            title: I18n.tr("Automatic Power Saver")
+            description: I18n.tr("Automatically switch to Power Saver when discharging reaches %1%").arg(PowerProfileService.autoPowerSaverThreshold)
             checked: PowerProfileService.autoPowerSaverEnabled
             onToggled: (newState) => {
                 Config.cfg.autoPowerSaverEnabled = newState;
                 Config.save();
                 root.showToast(
-                    newState ? qsTr("Automatic Power Saver enabled (%1%)").arg(PowerProfileService.autoPowerSaverThreshold) : qsTr("Automatic Power Saver disabled"),
+                    newState ? I18n.tr("Automatic Power Saver enabled (%1%)").arg(PowerProfileService.autoPowerSaverThreshold) : I18n.tr("Automatic Power Saver disabled"),
                     "battery_saver"
                 );
             }
@@ -287,8 +287,8 @@ ColumnLayout {
 
         SettingSlider {
             visible: PowerProfileService.autoPowerSaverEnabled
-            title: qsTr("Activation Threshold")
-            description: qsTr("Battery percentage at which Power Saver automatically turns on")
+            title: I18n.tr("Activation Threshold")
+            description: I18n.tr("Battery percentage at which Power Saver automatically turns on")
             from: 5
             to: 50
             stepSize: 5
@@ -311,8 +311,8 @@ ColumnLayout {
 
         SettingToggle {
             icon: "energy_savings_leaf"
-            title: qsTr("Eco Mode (Disable Visual Blur)")
-            description: qsTr("Reduces visual effects and background blur to save battery and boost performance")
+            title: I18n.tr("Eco Mode (Disable Visual Blur)")
+            description: I18n.tr("Reduces visual effects and background blur to save battery and boost performance")
             checked: (Config.cfg && Config.cfg.ecoMode !== undefined) ? Config.cfg.ecoMode : false
             onToggled: (newState) => {
                 Config.cfg.ecoMode = newState;

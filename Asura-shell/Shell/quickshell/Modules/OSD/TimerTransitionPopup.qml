@@ -162,7 +162,7 @@ PanelWindow {
 
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: qsTr(root.popupMessage)
+                text: I18n.tr(root.popupMessage)
                 font.pixelSize: 22
                 font.family:    "Google Sans"
                 font.bold: true
