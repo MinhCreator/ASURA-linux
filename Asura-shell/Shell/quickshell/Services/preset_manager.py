@@ -107,7 +107,7 @@ PRESET_MODULE_KEYS = {
         "nightLightEndHour", "nightLightEndMinute"
     ],
     "power": [
-        "ecoMode", "autoPowerSaverEnabled", "autoPowerSaverThreshold"
+        "autoPowerSaverEnabled", "autoPowerSaverThreshold"
     ],
     "input": [
         "keyboardLayouts", "keyboardSwitchOption", "keyboardNumlockByDefault",
@@ -295,7 +295,6 @@ def build_default_system_config() -> dict:
         "nightLightStartMinute": 0,
         "nightLightEndHour": 6,
         "nightLightEndMinute": 0,
-        "ecoMode": False,
         "autoPowerSaverEnabled": False,
         "autoPowerSaverThreshold": 20,
         "defaultApps": {},

@@ -10,6 +10,7 @@ Singleton {
     readonly property alias cfg: adapter
     readonly property bool ready: file.loaded
     property bool reloading: false
+    property bool gameModeActive: false
     readonly property string wallpaperUrl: toFileUrl(adapter.wallpaper)
     readonly property string wallpaperCleanPath: toLocalPath(adapter.wallpaper)
     readonly property real effectiveGeneralOpacity: (adapter.generalOpacity !== undefined && adapter.generalOpacity >= 0) ? Math.max(0, Math.min(1, adapter.generalOpacity)) : 0.85
@@ -171,14 +172,29 @@ Singleton {
         return s;
     }
 
-    function applyEcoMode(enabled) {
-        var isEnabled = (enabled !== undefined) ? (enabled === true) : (adapter.ecoMode === true);
-        if (ecoGameModeProc.running)
-            ecoGameModeProc.running = false;
+    function syncGameModeState(active) {
+        var next = Boolean(active);
+        if (root.gameModeActive !== next)
+            root.gameModeActive = next;
+    }
 
-        var cmd = isEnabled ? "if [ ! -f /tmp/gamemode_on ]; then bash ~/.config/hypr/scripts/gamemode.sh; fi" : "if [ -f /tmp/gamemode_on ]; then bash ~/.config/hypr/scripts/gamemode.sh; fi";
-        ecoGameModeProc.command = ["bash", "-c", cmd];
-        ecoGameModeProc.running = true;
+    function setGameMode(enabled) {
+        var want = Boolean(enabled);
+        if (root.gameModeActive === want)
+            return;
+        root.gameModeActive = want;
+        if (gameModeProc.running)
+            gameModeProc.running = false;
+
+        var cmd = want
+            ? "if [ ! -f /tmp/gamemode_on ]; then if [ -f \"$HOME/.config/hypr/scripts/gamemode.sh\" ]; then bash \"$HOME/.config/hypr/scripts/gamemode.sh\"; else touch /tmp/gamemode_on && hyprctl reload; fi; fi"
+            : "if [ -f /tmp/gamemode_on ]; then if [ -f \"$HOME/.config/hypr/scripts/gamemode.sh\" ]; then bash \"$HOME/.config/hypr/scripts/gamemode.sh\"; else rm -f /tmp/gamemode_on && hyprctl reload; fi; fi";
+        gameModeProc.command = ["bash", "-c", cmd];
+        gameModeProc.running = true;
+    }
+
+    function toggleGameMode() {
+        root.setGameMode(!root.gameModeActive);
     }
 
     function save() {
@@ -357,7 +373,6 @@ Singleton {
             property int notificationTimeout: 4500
             property string notificationPosition: "top_right"
             property bool notificationPrivacy: false
-            property bool ecoMode: false
             property bool nightLightEnabled: false
             property int nightLightTemp: 3500
             property bool nightLightScheduleEnabled: false
@@ -415,11 +430,6 @@ Singleton {
             }
             onLauncherHiddenAppsChanged: {
             }
-            onEcoModeChanged: {
-                if (root.ready && !root.reloading)
-                    root.applyEcoMode(adapter.ecoMode);
-
-            }
         }
 
     }
@@ -438,7 +448,17 @@ Singleton {
     }
 
     Process {
-        id: ecoGameModeProc
+        id: gameModeInitProc
+
+        command: ["test", "-f", "/tmp/gamemode_on"]
+        running: true
+        onExited: (exitCode) => {
+            root.syncGameModeState(exitCode === 0);
+        }
+    }
+
+    Process {
+        id: gameModeProc
 
         running: false
         onExited: running = false

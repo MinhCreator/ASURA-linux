@@ -108,7 +108,7 @@ Item {
     property string _pendingFocusAddr: ""
     property string _pendingFocusWs: ""
     property bool caffeineActive: false
-    property bool gameModeActive: false
+    readonly property bool gameModeActive: Config.gameModeActive
     property var _tzOffsetCache: ({})
     property string _tzPendingName: ""
     property string _tzStdoutBuf: ""
@@ -153,8 +153,6 @@ Item {
     function refreshControlToggleStates() {
         if (!checkCaffeineProc.running)
             checkCaffeineProc.running = true;
-        if (!checkGameModeProc.running)
-            checkGameModeProc.running = true;
     }
 
     Process {
@@ -164,17 +162,6 @@ Item {
         running: false
         onExited: (exitCode) => {
             root.caffeineActive = (exitCode !== 0);
-            running = false;
-        }
-    }
-
-    Process {
-        id: checkGameModeProc
-
-        command: ["test", "-f", "/tmp/gamemode_on"]
-        running: false
-        onExited: (exitCode) => {
-            root.gameModeActive = (exitCode === 0);
             running = false;
         }
     }
@@ -190,20 +177,6 @@ Item {
         onExited: {
             running = false;
             checkCaffeineProc.running = true;
-        }
-    }
-
-    Process {
-        id: runGameModeProc
-
-        command: [
-            "bash", "-c",
-            "if [ -f \"$HOME/.config/hypr/scripts/gamemode.sh\" ]; then bash \"$HOME/.config/hypr/scripts/gamemode.sh\"; elif [ -f /tmp/gamemode_on ]; then rm -f /tmp/gamemode_on && hyprctl reload; else touch /tmp/gamemode_on && hyprctl reload; fi"
-        ]
-        running: false
-        onExited: {
-            running = false;
-            checkGameModeProc.running = true;
         }
     }
 
@@ -535,8 +508,7 @@ Item {
             "icon": "gamepad",
             "badge": root.gameModeActive ? "on" : "off",
             "execute": function() {
-                if (!runGameModeProc.running)
-                    runGameModeProc.running = true;
+                Config.toggleGameMode();
                 root.hideLauncher();
             }
         });
@@ -1087,7 +1059,7 @@ Item {
                     return c.id === "cmd_back" || c.name.toLowerCase().indexOf(cmdQuery) !== -1 || c.id.toLowerCase().indexOf(cmdQuery) !== -1;
                 });
             }
-            var schemes = ["tonal-spot", "content", "expressive", "fidelity", "fruit-salad", "monochrome", "neutral", "rainbow", "vibrant"];
+            var schemes = ["tonal-spot", "fidelity", "vibrant", "neutral", "expressive", "fruit-salad", "rainbow", "monochrome"];
             var cfg = Config.cfg;
             var pinnedList = (Colors.pinnedPalettes && Array.isArray(Colors.pinnedPalettes)) ? Colors.pinnedPalettes : [];
             var isDynamic = cfg ? cfg.colorsAutoGenerate : false;

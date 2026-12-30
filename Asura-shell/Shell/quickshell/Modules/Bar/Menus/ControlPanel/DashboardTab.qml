@@ -54,7 +54,7 @@ RowLayout {
     readonly property string currentEnergyMode: PowerProfileService.currentProfile
     readonly property bool nightLightActive: NightLightService.active
     property bool caffeineActive: false
-    property bool gameModeActive: false
+    readonly property bool gameModeActive: Config.gameModeActive
     property bool taskIncludeDate: true
     property bool taskNotify: true
     property bool tabActive: false
@@ -183,17 +183,12 @@ RowLayout {
     }
 
     function toggleGameMode() {
-        if (!runGameModeProc.running)
-            runGameModeProc.running = true;
-
+        Config.toggleGameMode();
     }
 
     function refreshToggleStates() {
         if (!checkCaffeineProc.running)
             checkCaffeineProc.running = true;
-
-        if (!checkGameModeProc.running)
-            checkGameModeProc.running = true;
 
     }
 
@@ -269,37 +264,12 @@ RowLayout {
     }
 
     Process {
-        id: runGameModeProc
-
-        command: [
-            "bash", "-c",
-            "if [ -f \"$HOME/.config/hypr/scripts/gamemode.sh\" ]; then bash \"$HOME/.config/hypr/scripts/gamemode.sh\"; elif [ -f /tmp/gamemode_on ]; then rm -f /tmp/gamemode_on && hyprctl reload; else touch /tmp/gamemode_on && hyprctl reload; fi"
-        ]
-        running: false
-        onExited: {
-            running = false;
-            checkGameModeProc.running = true;
-        }
-    }
-
-    Process {
         id: checkCaffeineProc
 
         command: ["pidof", "hypridle"]
         running: true
         onExited: (exitCode) => {
             root.caffeineActive = (exitCode !== 0);
-            running = false;
-        }
-    }
-
-    Process {
-        id: checkGameModeProc
-
-        command: ["test", "-f", "/tmp/gamemode_on"]
-        running: true
-        onExited: (exitCode) => {
-            root.gameModeActive = (exitCode === 0);
             running = false;
         }
     }
@@ -312,8 +282,6 @@ RowLayout {
         onTriggered: {
             checkCaffeineProc.running = false;
             checkCaffeineProc.running = true;
-            checkGameModeProc.running = false;
-            checkGameModeProc.running = true;
         }
     }
 

@@ -310,15 +310,12 @@ ColumnLayout {
         SettingDivider {}
 
         SettingToggle {
-            icon: "energy_savings_leaf"
-            title: I18n.tr("Eco Mode (Disable Visual Blur)")
-            description: I18n.tr("Reduces visual effects and background blur to save battery and boost performance")
-            checked: (Config.cfg && Config.cfg.ecoMode !== undefined) ? Config.cfg.ecoMode : false
+            icon: "gamepad"
+            title: I18n.tr("Game Mode")
+            description: I18n.tr("Disables animations, blur, and window shadows for maximum performance and responsiveness")
+            checked: Config.gameModeActive
             onToggled: (newState) => {
-                Config.cfg.ecoMode = newState;
-                Config.cfg.blurEnabled = !newState;
-                Config.save();
-                Config.applyEcoMode(newState);
+                Config.setGameMode(newState);
             }
         }
     }

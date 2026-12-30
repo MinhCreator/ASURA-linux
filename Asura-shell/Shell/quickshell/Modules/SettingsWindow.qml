@@ -105,7 +105,7 @@ FloatingWindow {
         "name": I18n.tr("Power"),
         "desc": I18n.tr("Battery & modes"),
         "icon": "battery_charging_full",
-        "keywords": "power battery percentage energy charging discharging performance balanced power saver automatic eco mode energia bateria porcentagem carregamento desempenho economia automatico"
+        "keywords": "power battery percentage energy charging discharging performance balanced power saver automatic game mode modo jogo energia bateria porcentagem carregamento desempenho economia automatico"
     }, {
         "id": "general_management",
         "block": 3,
