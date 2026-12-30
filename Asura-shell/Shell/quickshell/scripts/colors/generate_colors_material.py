@@ -881,6 +881,90 @@ else:
     
             rgba = generated_hct.to_rgba()
             material_colors[color] = rgba_to_hex(rgba)
+
+    # Differentiate scheme-fidelity, scheme-content, and scheme-rainbow which otherwise
+    # emit nearly identical primary/secondary/surface tokens in stock materialyoucolor.
+    if args.scheme in ("scheme-fidelity", "scheme-content", "scheme-rainbow") and hct is not None:
+        def _hct_hex(hue_val, chroma_val, tone_val):
+            return rgba_to_hex(
+                Hct.from_hct(hue_val % 360.0, max(0.0, chroma_val), max(0.0, min(100.0, tone_val))).to_rgba()
+            )
+
+        def _on_pair(bg_hex, hue_val, chroma_val):
+            bg_tone = Hct.from_int(hex_to_argb(bg_hex)).tone
+            on_tone = 14.0 if bg_tone >= 55.0 else 95.0
+            return _hct_hex(hue_val, min(chroma_val * 0.3, 14.0), on_tone)
+
+        def _retint_surfaces(target_hue, target_chroma):
+            for sk in (
+                "background", "surface", "surfaceDim", "surfaceBright", "surfaceVariant",
+                "surfaceContainerLowest", "surfaceContainerLow", "surfaceContainer",
+                "surfaceContainerHigh", "surfaceContainerHighest",
+            ):
+                if sk in material_colors:
+                    orig_tone = Hct.from_int(hex_to_argb(material_colors[sk])).tone
+                    material_colors[sk] = _hct_hex(target_hue, target_chroma, orig_tone)
+
+        sh = hct.hue
+        sc = max(16.0, hct.chroma)
+
+        if args.scheme == "scheme-fidelity":
+            pri_c = max(48.0, min(92.0, sc * 1.25))
+            sec_h = (sh + 14.0) % 360.0
+            sec_c = max(30.0, min(56.0, sc * 0.72))
+            ter_h = (sh + 180.0) % 360.0
+            ter_c = max(44.0, min(72.0, sc * 0.95))
+            material_colors["primary"] = _hct_hex(sh, pri_c, 76.0 if darkmode else 42.0)
+            material_colors["onPrimary"] = _on_pair(material_colors["primary"], sh, pri_c)
+            material_colors["primaryContainer"] = _hct_hex(sh, max(38.0, min(80.0, sc * 1.05)), 32.0 if darkmode else 88.0)
+            material_colors["onPrimaryContainer"] = _on_pair(material_colors["primaryContainer"], sh, pri_c)
+            material_colors["secondary"] = _hct_hex(sec_h, sec_c, 76.0 if darkmode else 44.0)
+            material_colors["onSecondary"] = _on_pair(material_colors["secondary"], sec_h, sec_c)
+            material_colors["secondaryContainer"] = _hct_hex(sec_h, sec_c * 0.85, 30.0 if darkmode else 88.0)
+            material_colors["onSecondaryContainer"] = _on_pair(material_colors["secondaryContainer"], sec_h, sec_c)
+            material_colors["tertiary"] = _hct_hex(ter_h, ter_c, 78.0 if darkmode else 42.0)
+            material_colors["onTertiary"] = _on_pair(material_colors["tertiary"], ter_h, ter_c)
+            material_colors["tertiaryContainer"] = _hct_hex(ter_h, ter_c * 0.85, 30.0 if darkmode else 88.0)
+            material_colors["onTertiaryContainer"] = _on_pair(material_colors["tertiaryContainer"], ter_h, ter_c)
+            _retint_surfaces(sh, max(10.0, min(18.0, sc * 0.28)))
+
+        elif args.scheme == "scheme-content":
+            pri_c = max(20.0, min(36.0, sc * 0.58))
+            sec_h = (sh + 32.0) % 360.0
+            sec_c = max(18.0, min(30.0, sc * 0.45))
+            ter_h = (sh - 34.0) % 360.0
+            ter_c = max(22.0, min(36.0, sc * 0.52))
+            material_colors["primary"] = _hct_hex(sh, pri_c, 82.0 if darkmode else 44.0)
+            material_colors["onPrimary"] = _on_pair(material_colors["primary"], sh, pri_c)
+            material_colors["primaryContainer"] = _hct_hex(sh, pri_c * 0.85, 28.0 if darkmode else 90.0)
+            material_colors["onPrimaryContainer"] = _on_pair(material_colors["primaryContainer"], sh, pri_c)
+            material_colors["secondary"] = _hct_hex(sec_h, sec_c, 78.0 if darkmode else 46.0)
+            material_colors["onSecondary"] = _on_pair(material_colors["secondary"], sec_h, sec_c)
+            material_colors["secondaryContainer"] = _hct_hex(sec_h, sec_c * 0.8, 28.0 if darkmode else 90.0)
+            material_colors["onSecondaryContainer"] = _on_pair(material_colors["secondaryContainer"], sec_h, sec_c)
+            material_colors["tertiary"] = _hct_hex(ter_h, ter_c, 80.0 if darkmode else 44.0)
+            material_colors["onTertiary"] = _on_pair(material_colors["tertiary"], ter_h, ter_c)
+            material_colors["tertiaryContainer"] = _hct_hex(ter_h, ter_c * 0.8, 28.0 if darkmode else 90.0)
+            material_colors["onTertiaryContainer"] = _on_pair(material_colors["tertiaryContainer"], ter_h, ter_c)
+            _retint_surfaces(sh, 4.5)
+
+        elif args.scheme == "scheme-rainbow":
+            pri_c = max(62.0, min(95.0, sc * 1.35))
+            sec_h = (sh + 120.0) % 360.0
+            ter_h = (sh + 240.0) % 360.0
+            material_colors["primary"] = _hct_hex(sh, pri_c, 78.0 if darkmode else 44.0)
+            material_colors["onPrimary"] = _on_pair(material_colors["primary"], sh, pri_c)
+            material_colors["primaryContainer"] = _hct_hex(sh, 54.0, 30.0 if darkmode else 90.0)
+            material_colors["onPrimaryContainer"] = _on_pair(material_colors["primaryContainer"], sh, 54.0)
+            material_colors["secondary"] = _hct_hex(sec_h, 56.0, 78.0 if darkmode else 44.0)
+            material_colors["onSecondary"] = _on_pair(material_colors["secondary"], sec_h, 56.0)
+            material_colors["secondaryContainer"] = _hct_hex(sec_h, 44.0, 28.0 if darkmode else 90.0)
+            material_colors["onSecondaryContainer"] = _on_pair(material_colors["secondaryContainer"], sec_h, 44.0)
+            material_colors["tertiary"] = _hct_hex(ter_h, 56.0, 78.0 if darkmode else 44.0)
+            material_colors["onTertiary"] = _on_pair(material_colors["tertiary"], ter_h, 56.0)
+            material_colors["tertiaryContainer"] = _hct_hex(ter_h, 44.0, 28.0 if darkmode else 90.0)
+            material_colors["onTertiaryContainer"] = _on_pair(material_colors["tertiaryContainer"], ter_h, 44.0)
+            _retint_surfaces(sh, 0.0)
     
     # Extended material
     if darkmode == True:
