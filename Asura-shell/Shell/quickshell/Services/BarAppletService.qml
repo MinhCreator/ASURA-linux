@@ -24,7 +24,6 @@ Singleton {
 
     readonly property var defaultRight: [
         { "id": "right-context", "type": "context", "category": "general_icons", "visible": true, "hasBackground": false },
-        { "id": "right-keyboard", "type": "keyboard", "category": "general_icons", "visible": true, "hasBackground": false },
         { "id": "right-brightness", "type": "brightness", "category": "status_capsule", "visible": true },
         { "id": "right-3", "type": "volume", "category": "status_capsule", "visible": true, "hasBackground": true },
         { "id": "right-bluetooth", "type": "bluetooth", "category": "status_capsule", "visible": true },
@@ -48,7 +47,6 @@ Singleton {
 
     property var rightApplets: [
         { "id": "right-context", "type": "context", "category": "general_icons", "visible": true, "hasBackground": false },
-        { "id": "right-keyboard", "type": "keyboard", "category": "general_icons", "visible": true, "hasBackground": false },
         { "id": "right-brightness", "type": "brightness", "category": "status_capsule", "visible": true },
         { "id": "right-3", "type": "volume", "category": "status_capsule", "visible": true, "hasBackground": true },
         { "id": "right-bluetooth", "type": "bluetooth", "category": "status_capsule", "visible": true },

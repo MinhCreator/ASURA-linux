@@ -38,6 +38,7 @@
     "clock24h": false,
     "clockFormat": "time_calendar",
     "clockTimeFirst": false,
+    "clockWorldClocks": [],
     "colorsAutoGenerate": true,
     "configVersion": 4,
     "customKeybinds": [],

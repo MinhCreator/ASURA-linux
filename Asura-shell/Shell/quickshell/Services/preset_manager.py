@@ -251,6 +251,8 @@ def build_default_appearance_config() -> dict:
         "barHoverMenusEnabled": False,
         "clockFormat": "time_calendar",
         "clock24h": False,
+        "clockTimeFirst": False,
+        "clockWorldClocks": [],
         "weekStartsOnMonday": False,
         "hardwareHidePercent": False,
         "hardwareShowAbsolute": False,
@@ -262,7 +264,7 @@ def build_default_appearance_config() -> dict:
         "dockPosition": "bottom",
         "dockVisibilityMode": "dodge",
         "dockMonitorMode": "primary",
-        "dockShowLauncher": False,
+        "dockShowLauncher": True,
         "dockLauncherPosition": "start",
         "dockShowRunningUnpinned": True,
         "dockMagnification": True,
@@ -312,7 +314,7 @@ def build_default_system_config() -> dict:
 
 DEFAULT_BAR_APPLETS = {
     "left": [
-        {"id": "left-1", "type": "launcher", "category": "general_icons", "visible": True},
+        {"id": "left-power", "type": "power", "category": "general_icons", "visible": True, "hasBackground": False},
         {"id": "left-2", "type": "workspaces", "category": "general_icons", "visible": True, "hasBackground": False},
         {"id": "left-cpu", "type": "cpu", "category": "status_capsule", "visible": True},
         {"id": "left-ram", "type": "ram", "category": "status_capsule", "visible": True},
@@ -323,12 +325,13 @@ DEFAULT_BAR_APPLETS = {
         {"id": "center-1", "type": "player", "category": "general_icons", "visible": True, "hasBackground": False}
     ],
     "right": [
-        {"id": "right-1", "type": "clock", "category": "general_icons", "visible": True, "hasBackground": False},
+        {"id": "right-context", "type": "context", "category": "general_icons", "visible": True, "hasBackground": False},
+        {"id": "right-brightness", "type": "brightness", "category": "status_capsule", "visible": True},
         {"id": "right-3", "type": "volume", "category": "status_capsule", "visible": True, "hasBackground": True},
         {"id": "right-bluetooth", "type": "bluetooth", "category": "status_capsule", "visible": True},
         {"id": "right-wifi", "type": "wifi", "category": "status_capsule", "visible": True},
         {"id": "right-6", "type": "battery", "category": "status_capsule", "visible": True, "hasBackground": True},
-        {"id": "right-7", "type": "power", "category": "general_icons", "visible": True, "hasBackground": False}
+        {"id": "right-1", "type": "clock", "category": "general_icons", "visible": True, "hasBackground": False}
     ]
 }
 
@@ -407,7 +410,7 @@ def ensure_builtin_default(scope: str = "presets"):
         "colorsAutoGenerate": True
     }
 
-    builtin_revision = 5
+    builtin_revision = 6
     existing_payload = read_json_file(data_path, default=None) if os.path.exists(data_path) else None
     needs_payload_refresh = (
         not isinstance(existing_payload, dict)
