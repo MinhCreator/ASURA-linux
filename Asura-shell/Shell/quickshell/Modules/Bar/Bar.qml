@@ -179,7 +179,7 @@ PanelWindow {
     property alias base02: root.surfaceContainer
     property real activeAppletCenterY: -1
     readonly property bool hoverMenusEnabled: (Config.cfg && Config.cfg.barHoverMenusEnabled !== undefined) ? Config.cfg.barHoverMenusEnabled : false
-    readonly property var hoverEligibleMenus: ["volume", "brightness", "clipboard", "bluetooth", "wifi", "battery", "power", "clock"]
+    readonly property var hoverEligibleMenus: ["volume", "brightness", "clipboard", "bluetooth", "wifi", "battery", "power", "clock", "context"]
     property string pendingHoverMenu: ""
     property string pendingHoverZone: ""
     property var pendingHoverSourceItem: null
@@ -470,6 +470,8 @@ PanelWindow {
             return 360;
         case "power":
             return 236;
+        case "context":
+            return 320;
         default:
             return 360;
         }
@@ -491,6 +493,8 @@ PanelWindow {
             return 468;
         case "power":
             return 236;
+        case "context":
+            return 220;
         case "brightness":
             return 210;
         case "controlpanel":
@@ -1094,7 +1098,9 @@ PanelWindow {
                 : Math.floor(backgroundSurface.isTop
                     ? Math.max(0, backgroundSurface.barY - 4)
                     : Math.max(0, backgroundSurface.barY - root.activeSmoothK - 8))
-            height: liquidPopoutHost.showing ? activeExtent : Math.ceil(bandExtent)
+            height: backgroundSurface.isTop
+                ? (liquidPopoutHost.showing ? activeExtent : Math.min(parent.height - y, Math.ceil(bandExtent)))
+                : Math.max(0, parent.height - y)
 
             fillColor: root.barBackground
             surfaceOpacity: backgroundSurface.surfaceAlpha
@@ -1319,6 +1325,24 @@ PanelWindow {
             }
             onIsHoveredChanged: {
                 root.handleWidgetHover("clock", parent ? parent.targetZone : "right", clockWidget, isHovered);
+            }
+        }
+
+    }
+
+    Component {
+        id: contextComponent
+
+        ContextIndicators {
+            id: contextWidget
+
+            Component.onCompleted: root.registerWidgetItem("context", contextWidget)
+            Component.onDestruction: root.unregisterWidgetItem("context", contextWidget)
+            onClicked: {
+                root.toggleWidgetMenu("context", parent ? parent.targetZone : "right", contextWidget);
+            }
+            onIsHoveredChanged: {
+                root.handleWidgetHover("context", parent ? parent.targetZone : "right", contextWidget, isHovered);
             }
         }
 
@@ -1803,8 +1827,8 @@ PanelWindow {
         readonly property var appletData: modelData
         property string targetZone: zone
 
-        visible: appletData && appletData.visible !== false
-        active: visible
+        active: appletData && appletData.visible !== false
+        visible: active && (!item || item.visible)
         Layout.preferredWidth: item ? (item.implicitWidth > 0 ? item.implicitWidth : item.width) : implicitWidth
         Layout.preferredHeight: item ? (item.implicitHeight > 0 ? item.implicitHeight : item.height) : implicitHeight
         Layout.alignment: Qt.AlignCenter
@@ -1820,6 +1844,8 @@ PanelWindow {
                 return workspacesComponent;
             case "tray":
                 return trayComponent;
+            case "context":
+                return contextComponent;
             case "player":
                 return playerComponent;
             case "clock":

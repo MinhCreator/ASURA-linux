@@ -33,4 +33,5 @@ singleton UpdateService 1.0 UpdateService.qml
 singleton GtkThemeService 1.0 GtkThemeService.qml
 singleton DockService 1.0 DockService.qml
 singleton DesktopWidgetService 1.0 DesktopWidgetService.qml
+singleton ContextStatusService 1.0 ContextStatusService.qml
 WallpaperService 1.0 WallpaperService.qml

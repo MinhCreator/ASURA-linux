@@ -23,6 +23,7 @@ Singleton {
     ]
 
     readonly property var defaultRight: [
+        { "id": "right-context", "type": "context", "category": "general_icons", "visible": true, "hasBackground": false },
         { "id": "right-keyboard", "type": "keyboard", "category": "general_icons", "visible": true, "hasBackground": false },
         { "id": "right-brightness", "type": "brightness", "category": "status_capsule", "visible": true },
         { "id": "right-3", "type": "volume", "category": "status_capsule", "visible": true, "hasBackground": true },
@@ -46,6 +47,7 @@ Singleton {
     ]
 
     property var rightApplets: [
+        { "id": "right-context", "type": "context", "category": "general_icons", "visible": true, "hasBackground": false },
         { "id": "right-keyboard", "type": "keyboard", "category": "general_icons", "visible": true, "hasBackground": false },
         { "id": "right-brightness", "type": "brightness", "category": "status_capsule", "visible": true },
         { "id": "right-3", "type": "volume", "category": "status_capsule", "visible": true, "hasBackground": true },
@@ -70,6 +72,7 @@ Singleton {
         "workspaces": "\ue9b0",
         "player": "\ue3a1",
         "clock": "\ue192",
+        "context": "\ue51e",
         "tray": "\ueb75",
         "power": "\ue8ac",
         "brightness": "\ue1ae",
@@ -99,6 +102,7 @@ Singleton {
         { "type": "player", "name": I18n.tr("Media Player"), "icon": "\ue3a1", "category": "general_icons", "description": I18n.tr("Music player and timer controls") },
         { "type": "clock", "name": I18n.tr("Clock"), "icon": "\ue192", "category": "general_icons", "description": I18n.tr("Current time and date display") },
         { "type": "tray", "name": I18n.tr("System Tray"), "icon": "\ueb75", "category": "general_icons", "description": I18n.tr("Status notifier tray icons") },
+        { "type": "context", "name": I18n.tr("Context Indicators"), "icon": "\ue51e", "category": "general_icons", "description": I18n.tr("Auto-hiding privacy and active status indicators (mic, camera, screen, VPN, DND)") },
         { "type": "power", "name": I18n.tr("Power Button"), "icon": "\ue8ac", "category": "general_icons", "description": I18n.tr("Power off, reboot, lock menu") },
         { "type": "brightness", "name": I18n.tr("Brightness"), "icon": "\ue1ae", "category": "status_capsule", "description": I18n.tr("Display screen backlight brightness") },
         { "type": "disk", "name": I18n.tr("Disk Usage"), "icon": "\ue875", "category": "status_capsule", "description": I18n.tr("Disk storage space usage monitor") }
