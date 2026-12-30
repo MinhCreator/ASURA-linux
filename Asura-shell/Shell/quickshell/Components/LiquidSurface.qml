@@ -49,16 +49,16 @@ Item {
     readonly property real _deformAmount: Config.effectiveBarLiquidIntensity
     property var _nativeItem: null
 
-    function _toLocalVec(r) {
+    function _toLocalVec(r, ox, oy) {
         if (!r || r.width <= 0.5 || r.height <= 0.5)
             return Qt.vector4d(0, 0, 0, 0);
-        return Qt.vector4d(r.x - root.x, r.y - root.y, r.width, r.height);
+        return Qt.vector4d(r.x - ox, r.y - oy, r.width, r.height);
     }
 
-    function _toLocalRect(r) {
+    function _toLocalRect(r, ox, oy) {
         if (!r || r.width <= 0.5 || r.height <= 0.5)
             return Qt.rect(0, 0, 0, 0);
-        return Qt.rect(r.x - root.x, r.y - root.y, r.width, r.height);
+        return Qt.rect(r.x - ox, r.y - oy, r.width, r.height);
     }
 
     // Native C++ Qt6 SceneGraph renderer (Asura.Liquid) when compiled; silent fallback to QML ShaderEffect otherwise
@@ -82,12 +82,12 @@ Item {
                 + 'meltStyle: root.meltStyle; '
                 + 'physicsEnabled: root._physicsEnabled; '
                 + 'deformAmount: root._deformAmount; '
-                + 'bar0Rect: root._toLocalRect(root.bar0Rect); bar0Radii: root.bar0Radii; '
-                + 'bar1Rect: root._toLocalRect(root.bar1Rect); bar1Radii: root.bar1Radii; '
-                + 'bar2Rect: root._toLocalRect(root.bar2Rect); bar2Radii: root.bar2Radii; '
-                + 'card0Rect: root._toLocalRect(root.card0Rect); card0Radii: root.card0Radii; '
-                + 'card1Rect: root._toLocalRect(root.card1Rect); card1Radii: root.card1Radii; '
-                + 'wall0Rect: root._toLocalRect(root.wall0Rect); wall1Rect: root._toLocalRect(root.wall1Rect); wall2Rect: root._toLocalRect(root.wall2Rect); '
+                + 'bar0Rect: root._toLocalRect(root.bar0Rect, root.x, root.y); bar0Radii: root.bar0Radii; '
+                + 'bar1Rect: root._toLocalRect(root.bar1Rect, root.x, root.y); bar1Radii: root.bar1Radii; '
+                + 'bar2Rect: root._toLocalRect(root.bar2Rect, root.x, root.y); bar2Radii: root.bar2Radii; '
+                + 'card0Rect: root._toLocalRect(root.card0Rect, root.x, root.y); card0Radii: root.card0Radii; '
+                + 'card1Rect: root._toLocalRect(root.card1Rect, root.x, root.y); card1Radii: root.card1Radii; '
+                + 'wall0Rect: root._toLocalRect(root.wall0Rect, root.x, root.y); wall1Rect: root._toLocalRect(root.wall1Rect, root.x, root.y); wall2Rect: root._toLocalRect(root.wall2Rect, root.x, root.y); '
                 + '}';
             var item = Qt.createQmlObject(qmlSrc, nativeHost, "AsuraLiquidSurface");
             if (item) {
@@ -120,21 +120,21 @@ Item {
             0.0
         )
 
-        readonly property vector4d bar0Rect: root._toLocalVec(root.bar0Rect)
+        readonly property vector4d bar0Rect: root._toLocalVec(root.bar0Rect, root.x, root.y)
         readonly property vector4d bar0Radii: root.bar0Radii
-        readonly property vector4d bar1Rect: root._toLocalVec(root.bar1Rect)
+        readonly property vector4d bar1Rect: root._toLocalVec(root.bar1Rect, root.x, root.y)
         readonly property vector4d bar1Radii: root.bar1Radii
-        readonly property vector4d bar2Rect: root._toLocalVec(root.bar2Rect)
+        readonly property vector4d bar2Rect: root._toLocalVec(root.bar2Rect, root.x, root.y)
         readonly property vector4d bar2Radii: root.bar2Radii
 
-        readonly property vector4d card0Rect: root._toLocalVec(root.card0Rect)
+        readonly property vector4d card0Rect: root._toLocalVec(root.card0Rect, root.x, root.y)
         readonly property vector4d card0Radii: root.card0Radii
-        readonly property vector4d card1Rect: root._toLocalVec(root.card1Rect)
+        readonly property vector4d card1Rect: root._toLocalVec(root.card1Rect, root.x, root.y)
         readonly property vector4d card1Radii: root.card1Radii
 
-        readonly property vector4d wall0Rect: root._toLocalVec(root.wall0Rect)
-        readonly property vector4d wall1Rect: root._toLocalVec(root.wall1Rect)
-        readonly property vector4d wall2Rect: root._toLocalVec(root.wall2Rect)
+        readonly property vector4d wall0Rect: root._toLocalVec(root.wall0Rect, root.x, root.y)
+        readonly property vector4d wall1Rect: root._toLocalVec(root.wall1Rect, root.x, root.y)
+        readonly property vector4d wall2Rect: root._toLocalVec(root.wall2Rect, root.x, root.y)
 
         fragmentShader: Qt.resolvedUrl("../Shaders/liquid_blob.frag.qsb")
     }
