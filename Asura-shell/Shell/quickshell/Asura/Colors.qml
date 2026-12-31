@@ -305,7 +305,7 @@ Singleton {
         var modeArg = isDarkVal ? "dark" : "light";
         var selectedScheme = (hasOverride && overrideState.scheme)
             ? String(overrideState.scheme)
-            : (((Config.ready && Config.cfg) ? Config.cfg.scheme : "tonal-spot") || "tonal-spot");
+            : (((Config.ready && Config.cfg) ? Config.cfg.scheme : "fidelity") || "fidelity");
         var schemeArg = selectedScheme.indexOf("scheme-") === 0 ? selectedScheme.replace("scheme-", "") : selectedScheme;
         var slotKey = (hasOverride && overrideState.primarySlot)
             ? String(overrideState.primarySlot)
@@ -424,7 +424,7 @@ Singleton {
         var cleanPath = wallpaperPath.toString().replace("file://", "");
         var isDarkVal = (typeof isDark === "boolean") ? isDark : ((Config.ready && Config.cfg) ? Config.cfg.isDarkMode : root.isDarkMode);
         var modeArg = isDarkVal ? "dark" : "light";
-        var selectedScheme = schemeType || ((Config.ready && Config.cfg) ? Config.cfg.scheme : "tonal-spot") || "tonal-spot";
+        var selectedScheme = schemeType || ((Config.ready && Config.cfg) ? Config.cfg.scheme : "fidelity") || "fidelity";
         var schemeArg = selectedScheme.indexOf("scheme-") === 0 ? selectedScheme.replace("scheme-", "") : selectedScheme;
         var slotKey = root.primarySlot || (Config.ready && Config.cfg && Config.cfg.primarySlot) || "base0D";
         dynamicColorsProc.command = ["/usr/bin/bash", root.dynamicScriptPath, "--path", cleanPath, "--mode", modeArg, "--scheme", schemeArg, "--primary-slot", slotKey];
@@ -440,7 +440,7 @@ Singleton {
         }
         var isDarkVal = (typeof isDark === "boolean") ? isDark : ((Config.ready && Config.cfg) ? Config.cfg.isDarkMode : root.isDarkMode);
         var modeArg = isDarkVal ? "dark" : "light";
-        var selectedScheme = schemeType || ((Config.ready && Config.cfg) ? Config.cfg.scheme : "tonal-spot") || "tonal-spot";
+        var selectedScheme = schemeType || ((Config.ready && Config.cfg) ? Config.cfg.scheme : "fidelity") || "fidelity";
         var schemeArg = selectedScheme.indexOf("scheme-") === 0 ? selectedScheme.replace("scheme-", "") : selectedScheme;
         var slotKey = root.primarySlot || (Config.ready && Config.cfg && Config.cfg.primarySlot) || "base0D";
         dynamicColorsProc.command = ["/usr/bin/bash", root.dynamicScriptPath, "--color", cleanColor, "--mode", modeArg, "--scheme", schemeArg, "--primary-slot", slotKey];

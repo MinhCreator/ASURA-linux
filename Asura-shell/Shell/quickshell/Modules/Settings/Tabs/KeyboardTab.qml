@@ -21,7 +21,66 @@ ColumnLayout {
 
     property bool showAddLayoutPopup: false
     property string searchQuery: ""
+    property string selectedPickerBase: "br"
     property string testInputText: ""
+
+    function _variantMatchesQuery(v, q) {
+        if (!v || !q)
+            return true;
+        var vc = String(v.code || "").toLowerCase();
+        var vn = String(v.name || "").toLowerCase();
+        var vs = String(v.spec || "").toLowerCase();
+        return vc.indexOf(q) !== -1 || vn.indexOf(q) !== -1 || vs.indexOf(q) !== -1;
+    }
+
+    readonly property var pickerLanguages: {
+        var q = keyboardTabCol.searchQuery.toLowerCase().trim();
+        var list = KeyboardService.allAvailableLayouts || [];
+        if (!q)
+            return list;
+        return list.filter(function(item) {
+            if (!item)
+                return false;
+            var baseHit = (item.name && item.name.toLowerCase().indexOf(q) !== -1)
+                || (item.code && item.code.toLowerCase().indexOf(q) !== -1);
+            if (baseHit)
+                return true;
+            var vars = Array.isArray(item.variants) ? item.variants : [];
+            for (var i = 0; i < vars.length; i++) {
+                if (keyboardTabCol._variantMatchesQuery(vars[i], q))
+                    return true;
+            }
+            return false;
+        });
+    }
+
+    readonly property string effectivePickerBase: {
+        var langs = keyboardTabCol.pickerLanguages;
+        var sel = String(keyboardTabCol.selectedPickerBase || "").toLowerCase();
+        for (var i = 0; i < langs.length; i++) {
+            if (String(langs[i].code || "").toLowerCase() === sel)
+                return sel;
+        }
+        return langs.length > 0 ? String(langs[0].code || "").toLowerCase() : sel;
+    }
+
+    readonly property var pickerVariants: {
+        var base = keyboardTabCol.effectivePickerBase;
+        var vars = KeyboardService.getVariantsFor(base);
+        var q = keyboardTabCol.searchQuery.toLowerCase().trim();
+        if (!q)
+            return vars;
+        var obj = KeyboardService.getLayoutObject(base);
+        var baseName = obj ? String(obj.name || "").toLowerCase() : "";
+        if (base.indexOf(q) !== -1 || baseName.indexOf(q) !== -1)
+            return vars;
+        var matched = [];
+        for (var i = 0; i < vars.length; i++) {
+            if (keyboardTabCol._variantMatchesQuery(vars[i], q))
+                matched.push(vars[i]);
+        }
+        return matched.length > 0 ? matched : vars;
+    }
 
     readonly property var switchShortcuts: [
         { "id": "grp:win_space_toggle", "name": "Super + Space" },
@@ -595,6 +654,7 @@ ColumnLayout {
                         keyboardTabCol.showAddLayoutPopup = !keyboardTabCol.showAddLayoutPopup;
                         if (keyboardTabCol.showAddLayoutPopup) {
                             keyboardTabCol.searchQuery = "";
+                            keyboardTabCol.selectedPickerBase = KeyboardService.parseSpec(KeyboardService.primaryLayout).base || "br";
                         }
                     }
                 }
@@ -658,7 +718,7 @@ ColumnLayout {
 
                                 Text {
                                     visible: !searchInput.text && !searchInput.activeFocus
-                                    text: I18n.tr("Search layouts by language, code, or country (e.g. Portuguese, br, us, French)...")
+                                    text: I18n.tr("Search language or variant (e.g. br, abnt2, us, intl, thinkpad, colemak)...")
                                     color: root.textMuted
                                     font.family: "Google Sans"
                                     font.pixelSize: 11
@@ -693,135 +753,257 @@ ColumnLayout {
                         }
                     }
 
-                    Flickable {
+                    // 2-pane Language -> Variant picker
+                    RowLayout {
                         Layout.fillWidth: true
-                        implicitHeight: Math.min(260, popupListCol.implicitHeight)
-                        contentWidth: width
-                        contentHeight: popupListCol.implicitHeight
-                        clip: true
-                        boundsBehavior: Flickable.StopAtBounds
+                        Layout.preferredHeight: 270
+                        spacing: 10
 
-                        ColumnLayout {
-                            id: popupListCol
-                            width: parent.width
-                            spacing: 4
+                        // Left pane: Languages
+                        Rectangle {
+                            Layout.preferredWidth: 240
+                            Layout.fillHeight: true
+                            radius: 14
+                            color: Colors.m3SurfaceContainerLowest
+                            clip: true
 
-                            Repeater {
-                                model: {
-                                    var q = keyboardTabCol.searchQuery.toLowerCase().trim();
-                                    var list = KeyboardService.allAvailableLayouts || [];
-                                    if (!q) return list;
-                                    return list.filter(function(item) {
-                                        return (item.name && item.name.toLowerCase().indexOf(q) !== -1) ||
-                                               (item.code && item.code.toLowerCase().indexOf(q) !== -1);
-                                    });
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 8
+                                spacing: 6
+
+                                Text {
+                                    Layout.leftMargin: 6
+                                    text: I18n.tr("Language / Region")
+                                    font.family: "Google Sans"
+                                    font.pixelSize: 10
+                                    font.bold: true
+                                    color: root.textMuted
                                 }
 
-                                Rectangle {
-                                    id: popupRowDelegate
-                                    required property var modelData
-                                    required property int index
-                                    readonly property bool isAdded: KeyboardService.isLayoutActive(modelData.code)
+                                ListView {
+                                    id: settingsLangList
 
                                     Layout.fillWidth: true
-                                    implicitHeight: 44
-                                    radius: 12
-                                    color: popupRowH.hovered
-                                        ? (isAdded ? Colors.m3SurfaceContainerHigh : Colors.m3SecondaryContainer)
-                                        : (isAdded ? "transparent" : Colors.m3SurfaceContainerHigh)
+                                    Layout.fillHeight: true
+                                    spacing: 3
+                                    clip: true
+                                    boundsBehavior: Flickable.StopAtBounds
+                                    model: keyboardTabCol.pickerLanguages
 
-                                    Behavior on color {
-                                        ColorAnimation { duration: 120; easing.type: Easing.OutCubic }
+                                    ScrollBar.vertical: ScrollBar {
+                                        policy: ScrollBar.AsNeeded
                                     }
 
-                                    HoverHandler { id: popupRowH }
+                                    delegate: Rectangle {
+                                        id: sLangRow
 
-                                    RowLayout {
-                                        anchors.fill: parent
-                                        anchors.leftMargin: 12
-                                        anchors.rightMargin: 12
-                                        spacing: 10
+                                        required property var modelData
+                                        readonly property string baseCode: String(modelData.code || "").toLowerCase()
+                                        readonly property bool isSel: baseCode === keyboardTabCol.effectivePickerBase
+                                        readonly property int varCount: Array.isArray(modelData.variants) ? modelData.variants.length : 1
 
-                                        Text {
-                                            text: popupRowDelegate.modelData.flag || "🌐"
-                                            font.pixelSize: 16
-                                        }
+                                        width: settingsLangList.width - 4
+                                        height: 38
+                                        radius: 10
+                                        color: isSel
+                                            ? Colors.m3SecondaryContainer
+                                            : (sLangH.hovered ? Colors.m3SurfaceContainerHigh : "transparent")
 
-                                        Rectangle {
-                                            implicitWidth: 34
-                                            implicitHeight: 22
-                                            radius: Config.m3PillRadius(implicitHeight)
-                                            color: Colors.m3SecondaryContainer
+                                        HoverHandler { id: sLangH }
+
+                                        RowLayout {
+                                            anchors.fill: parent
+                                            anchors.leftMargin: 8
+                                            anchors.rightMargin: 8
+                                            spacing: 8
 
                                             Text {
-                                                anchors.centerIn: parent
-                                                text: popupRowDelegate.modelData.code.toUpperCase()
+                                                text: sLangRow.modelData.flag || "🌐"
+                                                font.pixelSize: 15
+                                            }
+
+                                            Text {
+                                                Layout.fillWidth: true
+                                                text: sLangRow.modelData.name || sLangRow.baseCode.toUpperCase()
+                                                font.family: "Google Sans"
+                                                font.pixelSize: 12
+                                                font.weight: sLangRow.isSel ? Font.DemiBold : Font.Medium
+                                                color: sLangRow.isSel ? Colors.m3OnSecondaryContainer : root.textBright
+                                                elide: Text.ElideRight
+                                            }
+
+                                            Text {
+                                                visible: sLangRow.varCount > 1
+                                                text: String(sLangRow.varCount)
+                                                font.family: "Google Sans"
                                                 font.pixelSize: 10
                                                 font.bold: true
-                                                font.family: "Google Sans"
-                                                color: Colors.m3OnSecondaryContainer
+                                                color: sLangRow.isSel ? Colors.m3OnSecondaryContainer : root.textMuted
                                             }
                                         }
 
-                                        Text {
-                                            text: popupRowDelegate.modelData.name || popupRowDelegate.modelData.code
-                                            font.family: "Google Sans"
-                                            font.pixelSize: 12
-                                            font.weight: Font.Medium
-                                            color: popupRowDelegate.isAdded ? root.textMuted : root.textBright
-                                            Layout.fillWidth: true
-                                            elide: Text.ElideRight
-                                        }
-
-                                        Rectangle {
-                                            implicitWidth: 76
-                                            implicitHeight: 26
-                                            radius: Config.m3PillRadius(implicitHeight)
-                                            color: popupRowDelegate.isAdded
-                                                ? "transparent"
-                                                : (addBtnH.hovered ? root.color1 : Colors.m3SecondaryContainer)
-
-                                            HoverHandler { id: addBtnH }
-
-                                            RowLayout {
-                                                anchors.centerIn: parent
-                                                spacing: 4
-
-                                                Text {
-                                                    text: popupRowDelegate.isAdded ? "check" : "add"
-                                                    font.pixelSize: 12
-                                                    font.family: "Material Symbols Rounded"
-                                                    color: popupRowDelegate.isAdded
-                                                        ? root.textMuted
-                                                        : (addBtnH.hovered ? root.foreground : Colors.m3OnSecondaryContainer)
-                                                }
-
-                                                Text {
-                                                    text: popupRowDelegate.isAdded ? I18n.tr("Added") : I18n.tr("Add")
-                                                    font.family: "Google Sans"
-                                                    font.pixelSize: 11
-                                                    font.weight: Font.Medium
-                                                    color: popupRowDelegate.isAdded
-                                                        ? root.textMuted
-                                                        : (addBtnH.hovered ? root.foreground : Colors.m3OnSecondaryContainer)
-                                                }
-                                            }
-
-                                            MouseArea {
-                                                anchors.fill: parent
-                                                cursorShape: popupRowDelegate.isAdded ? Qt.ArrowCursor : Qt.PointingHandCursor
-                                                enabled: !popupRowDelegate.isAdded
-                                                onClicked: KeyboardService.addLayout(popupRowDelegate.modelData.code)
-                                            }
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: keyboardTabCol.selectedPickerBase = sLangRow.baseCode
                                         }
                                     }
+                                }
+                            }
+                        }
 
-                                    MouseArea {
-                                        anchors.fill: parent
-                                        z: -1
-                                        cursorShape: popupRowDelegate.isAdded ? Qt.ArrowCursor : Qt.PointingHandCursor
-                                        enabled: !popupRowDelegate.isAdded
-                                        onClicked: KeyboardService.addLayout(popupRowDelegate.modelData.code)
+                        // Right pane: Variants for selected language
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            radius: 14
+                            color: Colors.m3SurfaceContainerLowest
+                            clip: true
+
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 8
+                                spacing: 6
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    Layout.leftMargin: 6
+                                    Layout.rightMargin: 6
+
+                                    Text {
+                                        text: I18n.tr("Layout variants")
+                                        font.family: "Google Sans"
+                                        font.pixelSize: 10
+                                        font.bold: true
+                                        color: root.textMuted
+                                        Layout.fillWidth: true
+                                    }
+
+                                    Text {
+                                        text: KeyboardService.getLayoutName(keyboardTabCol.effectivePickerBase)
+                                        font.family: "Google Sans"
+                                        font.pixelSize: 10
+                                        font.bold: true
+                                        color: root.color1
+                                    }
+                                }
+
+                                ListView {
+                                    id: settingsVarList
+
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
+                                    spacing: 4
+                                    clip: true
+                                    boundsBehavior: Flickable.StopAtBounds
+                                    model: keyboardTabCol.pickerVariants
+
+                                    ScrollBar.vertical: ScrollBar {
+                                        policy: ScrollBar.AsNeeded
+                                    }
+
+                                    delegate: Rectangle {
+                                        id: popupRowDelegate
+
+                                        required property var modelData
+                                        readonly property string varSpec: String(modelData.spec || "")
+                                        readonly property bool isAdded: KeyboardService.isLayoutActive(varSpec)
+
+                                        width: settingsVarList.width - 4
+                                        height: 44
+                                        radius: 12
+                                        color: popupRowH.hovered
+                                            ? (isAdded ? Colors.m3SurfaceContainerHigh : Colors.m3SecondaryContainer)
+                                            : (isAdded ? "transparent" : Colors.m3SurfaceContainerHigh)
+
+                                        Behavior on color {
+                                            ColorAnimation { duration: 120; easing.type: Easing.OutCubic }
+                                        }
+
+                                        HoverHandler { id: popupRowH }
+
+                                        RowLayout {
+                                            anchors.fill: parent
+                                            anchors.leftMargin: 12
+                                            anchors.rightMargin: 10
+                                            spacing: 10
+
+                                            ColumnLayout {
+                                                Layout.fillWidth: true
+                                                Layout.alignment: Qt.AlignVCenter
+                                                spacing: 1
+
+                                                Text {
+                                                    Layout.fillWidth: true
+                                                    text: popupRowDelegate.modelData.name || popupRowDelegate.varSpec
+                                                    font.family: "Google Sans"
+                                                    font.pixelSize: 12
+                                                    font.weight: Font.Medium
+                                                    color: popupRowDelegate.isAdded ? root.textMuted : root.textBright
+                                                    elide: Text.ElideRight
+                                                }
+
+                                                Text {
+                                                    text: popupRowDelegate.modelData.code
+                                                        ? popupRowDelegate.varSpec
+                                                        : (popupRowDelegate.varSpec + " · " + I18n.tr("Default"))
+                                                    font.family: "Google Sans"
+                                                    font.pixelSize: 10
+                                                    color: root.textMuted
+                                                }
+                                            }
+
+                                            Rectangle {
+                                                implicitWidth: 76
+                                                implicitHeight: 26
+                                                radius: Config.m3PillRadius(implicitHeight)
+                                                color: popupRowDelegate.isAdded
+                                                    ? "transparent"
+                                                    : (addBtnH.hovered ? root.color1 : Colors.m3SecondaryContainer)
+
+                                                HoverHandler { id: addBtnH }
+
+                                                RowLayout {
+                                                    anchors.centerIn: parent
+                                                    spacing: 4
+
+                                                    Text {
+                                                        text: popupRowDelegate.isAdded ? "check" : "add"
+                                                        font.pixelSize: 12
+                                                        font.family: "Material Symbols Rounded"
+                                                        color: popupRowDelegate.isAdded
+                                                            ? root.textMuted
+                                                            : (addBtnH.hovered ? root.foreground : Colors.m3OnSecondaryContainer)
+                                                    }
+
+                                                    Text {
+                                                        text: popupRowDelegate.isAdded ? I18n.tr("Added") : I18n.tr("Add")
+                                                        font.family: "Google Sans"
+                                                        font.pixelSize: 11
+                                                        font.weight: Font.Medium
+                                                        color: popupRowDelegate.isAdded
+                                                            ? root.textMuted
+                                                            : (addBtnH.hovered ? root.foreground : Colors.m3OnSecondaryContainer)
+                                                    }
+                                                }
+
+                                                MouseArea {
+                                                    anchors.fill: parent
+                                                    cursorShape: popupRowDelegate.isAdded ? Qt.ArrowCursor : Qt.PointingHandCursor
+                                                    enabled: !popupRowDelegate.isAdded
+                                                    onClicked: KeyboardService.addLayout(popupRowDelegate.varSpec)
+                                                }
+                                            }
+                                        }
+
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            z: -1
+                                            cursorShape: popupRowDelegate.isAdded ? Qt.ArrowCursor : Qt.PointingHandCursor
+                                            enabled: !popupRowDelegate.isAdded
+                                            onClicked: KeyboardService.addLayout(popupRowDelegate.varSpec)
+                                        }
                                     }
                                 }
                             }
@@ -843,7 +1025,8 @@ ColumnLayout {
                         required property int index
                         readonly property bool isPrimary: index === 0
                         readonly property int totalCount: KeyboardService.activeLayouts.length
-                        readonly property string layoutName: KeyboardService.getLayoutName(modelData)
+                        readonly property var parsedSpec: KeyboardService.parseSpec(modelData)
+                        readonly property string layoutName: KeyboardService.getDisplayName(modelData)
                         readonly property string layoutFlag: KeyboardService.getLayoutFlag(modelData)
 
                         Layout.fillWidth: true
@@ -883,7 +1066,7 @@ ColumnLayout {
                             }
 
                             Rectangle {
-                                implicitWidth: 38
+                                implicitWidth: Math.max(38, activeCodeTxt.implicitWidth + 14)
                                 implicitHeight: 22
                                 radius: Config.m3PillRadius(implicitHeight)
                                 color: layoutCard.isPrimary
@@ -891,12 +1074,35 @@ ColumnLayout {
                                     : Colors.m3SurfaceContainerHigh
 
                                 Text {
+                                    id: activeCodeTxt
+
                                     anchors.centerIn: parent
-                                    text: layoutCard.modelData.toUpperCase()
+                                    text: layoutCard.parsedSpec.base.toUpperCase()
                                     font.pixelSize: 10
                                     font.bold: true
                                     font.family: "Google Sans"
                                     color: layoutCard.isPrimary ? Colors.m3OnSecondaryContainer : root.textColor
+                                }
+                            }
+
+                            Rectangle {
+                                visible: layoutCard.parsedSpec.variant.length > 0
+                                implicitWidth: Math.max(34, activeVarTxt.implicitWidth + 12)
+                                implicitHeight: 22
+                                radius: Config.m3PillRadius(implicitHeight)
+                                color: layoutCard.isPrimary
+                                    ? Qt.alpha(Colors.cfg.primary, 0.22)
+                                    : Qt.alpha(Colors.cfg.primary, 0.14)
+
+                                Text {
+                                    id: activeVarTxt
+
+                                    anchors.centerIn: parent
+                                    text: layoutCard.parsedSpec.variant
+                                    font.pixelSize: 10
+                                    font.bold: true
+                                    font.family: "Google Sans"
+                                    color: Colors.cfg.primary
                                 }
                             }
 

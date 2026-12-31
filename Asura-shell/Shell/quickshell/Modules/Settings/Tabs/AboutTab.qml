@@ -1013,6 +1013,16 @@ ColumnLayout {
                     }
                 }
 
+                SettingButton {
+                    text: I18n.tr("Welcome Guide")
+                    icon: "waving_hand"
+                    variant: "secondary"
+                    compact: true
+                    onClicked: {
+                        OnboardingService.open("");
+                    }
+                }
+
                 Item { Layout.fillWidth: true }
 
                 SettingButton {

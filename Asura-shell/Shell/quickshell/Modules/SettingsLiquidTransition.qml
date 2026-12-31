@@ -54,7 +54,7 @@ PanelWindow {
         return SettingsService.barAnchorFor(screen ? screen.name : "");
     }
     readonly property real screenAlongSpan: isHorizBar ? width : height
-    readonly property int barMode: (Config.cfg && Config.cfg.barMode !== undefined) ? Number(Config.cfg.barMode) : 1
+    readonly property int barMode: (Config.cfg && Config.cfg.barMode !== undefined) ? Number(Config.cfg.barMode) : 0
     readonly property real barAnchorAlong: {
         if (_liveAnchor && _liveAnchor.halfSpan > 1)
             return _clamp(_liveAnchor.centerAlong, 0, screenAlongSpan);

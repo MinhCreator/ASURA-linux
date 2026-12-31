@@ -503,6 +503,18 @@ Item {
         menus.push({
             "isCommand": true,
             "customIcon": true,
+            "id": "cmd_welcome_guide",
+            "name": I18n.tr("Welcome Guide"),
+            "icon": "waving_hand",
+            "badge": "intro",
+            "execute": function() {
+                root.hideLauncher();
+                OnboardingService.open("");
+            }
+        });
+        menus.push({
+            "isCommand": true,
+            "customIcon": true,
             "id": "cmd_gamemode_toggle",
             "name": I18n.tr("Toggle Game Mode"),
             "icon": "gamepad",
@@ -1938,7 +1950,10 @@ Item {
     onFilteredAppsChanged: {
         if (!root.gridMode) {
             selectedIndex = 0;
-            restartItemsIntro();
+            if (root.isSearching) {
+                itemsIntroSequence.stop();
+                introItems = 1;
+            }
         }
     }
 

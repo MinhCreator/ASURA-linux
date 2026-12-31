@@ -281,7 +281,7 @@ Singleton {
             property string barPosition: "top"
             property int barThickness: 36
             property real barIconScale: 1
-            property int barMode: 1
+            property int barMode: 0
             property bool exclusiveMode: true
             property bool autoHide: false
             property real opacity: 1
@@ -358,12 +358,12 @@ Singleton {
             property int barVisualizerGap: 2
             property int barVisualizerSmoothing: 2
             property string wallpaperFolder: "/Pictures/Wallpapers"
-            property string wallpaper: (typeof Quickshell.shellPath === "function") ? Quickshell.shellPath("Assets/Wallpapers/spacex-orbit.jpg").toString().replace(/^file:\/\//, "") : (Quickshell.env("HOME") + "/.local/share/asura/Shell/quickshell/Assets/Wallpapers/spacex-orbit.jpg")
+            property string wallpaper: (typeof Quickshell.shellPath === "function") ? Quickshell.shellPath("Assets/Wallpapers/abstract/indigo.png").toString().replace(/^file:\/\//, "") : (Quickshell.env("HOME") + "/.local/share/asura/Shell/quickshell/Assets/Wallpapers/abstract/indigo.png")
             property var favoriteWallpapers: []
             property var favoritePresets: []
             property string wallpaperAnimation: "wave"
             property real wallpaperAnimationDuration: 1
-            property string scheme: "tonal-spot"
+            property string scheme: "fidelity"
             property int pomodoroWork: 25
             property int pomodoroShortBreak: 5
             property int pomodoroLongBreak: 15
@@ -383,6 +383,7 @@ Singleton {
             property bool autoPowerSaverEnabled: false
             property int autoPowerSaverThreshold: 20
             property bool autoUpdate: true
+            property bool onboardingCompleted: true
             property int configVersion: 1
             property int workspacesCount: 3
             property bool workspacesShowNumbers: true

@@ -567,7 +567,7 @@ Item {
             readonly property string wpPath: modelData ? (modelData.wallpaperCopyPath || modelData.originalWallpaper || "") : ""
             readonly property bool isActiveRice: PresetService.activeThemeId === presetId
             readonly property string presetBarPosition: (modelData && modelData.barPosition) ? modelData.barPosition : (Config.barPosition || "top")
-            readonly property int presetBarMode: (modelData && modelData.barMode !== undefined) ? modelData.barMode : ((Config.cfg && Config.cfg.barMode !== undefined) ? Config.cfg.barMode : 1)
+            readonly property int presetBarMode: (modelData && modelData.barMode !== undefined) ? modelData.barMode : ((Config.cfg && Config.cfg.barMode !== undefined) ? Config.cfg.barMode : 0)
             readonly property var presetActiveCapsules: (modelData && modelData.activeCapsules) ? modelData.activeCapsules : ({ "left": true, "center": true, "right": true })
 
             width: 320

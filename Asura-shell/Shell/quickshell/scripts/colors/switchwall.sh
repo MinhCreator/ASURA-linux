@@ -43,7 +43,7 @@ fi
 # Parse arguments
 IMAGE_PATH=""
 MODE="dark"
-SCHEME="tonal-spot"
+SCHEME="fidelity"
 SEED_COLOR=""
 PALETTE=""
 PRIMARY_SLOT=""
@@ -86,9 +86,9 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-# If no scheme given, default to tonal-spot
+# If no scheme given, default to fidelity
 if [[ -z "$SCHEME" ]]; then
-    SCHEME="tonal-spot"
+    SCHEME="fidelity"
 fi
 
 if [[ -z "$PRIMARY_SLOT" ]] && command -v jq &>/dev/null; then

@@ -35,7 +35,7 @@ ColumnLayout {
                 Config.cfg.colorsAutoGenerate = newState;
                 Config.save();
                 if (Config.cfg.colorsAutoGenerate && Config.cfg.wallpaper)
-                    Colors.generateDynamicColors(Config.cfg.wallpaper, Config.cfg.isDarkMode, Config.cfg.scheme || "tonal-spot");
+                    Colors.generateDynamicColors(Config.cfg.wallpaper, Config.cfg.isDarkMode, Config.cfg.scheme || "fidelity");
                 else if (!Config.cfg.colorsAutoGenerate && Config.cfg.wallpaper)
                     Colors.suggestPaletteFromWallpaper(Config.cfg.wallpaper, Config.cfg.isDarkMode);
             }
@@ -81,7 +81,7 @@ ColumnLayout {
                             id: schemeCurrentText
 
                             anchors.centerIn: parent
-                            text: (Config.cfg.scheme || "tonal-spot")
+                            text: (Config.cfg.scheme || "fidelity")
                             font.family: "Google Sans"
                             font.pixelSize: 9
                             font.bold: true
@@ -105,7 +105,7 @@ ColumnLayout {
                             id: schemePill
 
                             required property string modelData
-                            readonly property bool isSelected: (Config.cfg.scheme || "tonal-spot") === modelData
+                            readonly property bool isSelected: (Config.cfg.scheme || "fidelity") === modelData
 
                             implicitHeight: 30
                             implicitWidth: schemeLabel.implicitWidth + 22
@@ -187,7 +187,7 @@ ColumnLayout {
                     color: root.textMuted
                     wrapMode: Text.WordWrap
                     text: {
-                        var sc = (Config.cfg && Config.cfg.scheme) ? Config.cfg.scheme : "tonal-spot";
+                        var sc = (Config.cfg && Config.cfg.scheme) ? Config.cfg.scheme : "fidelity";
                         switch (sc) {
                         case "neutral":
                             return I18n.tr("Muted low-saturation accents with understated neutral surfaces");

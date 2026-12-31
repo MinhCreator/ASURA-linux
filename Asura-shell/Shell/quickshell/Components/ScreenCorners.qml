@@ -2,29 +2,36 @@ import QtQuick
 import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
+import qs.Services
 
 Scope {
     id: root
 
     required property var screen
-    readonly property int cornerRadius: 20
+    readonly property int cornerRadius: {
+        var winR = Math.max(0, Number(WindowService.rounding || 0));
+        if (winR <= 0)
+            return 0;
+        var gap = Math.max(0, Number(WindowService.gapsOut || 0));
+        return Math.min(36, Math.round(winR + gap));
+    }
     readonly property color cornerColor: "#000000"
     readonly property string screenName: screen ? screen.name : "default"
 
-    // Use 4 tiny corner surfaces (20x20px each) instead of one full-screen
-    // Overlay PanelWindow so we avoid allocating/compositing a full-screen
-    // ARGB swapchain on every monitor.
+    // Use 4 tiny corner surfaces instead of one full-screen Overlay PanelWindow
+    // so we avoid allocating/compositing a full-screen ARGB swapchain on every monitor.
 
     PanelWindow {
         screen: root.screen
+        visible: root.cornerRadius > 0
         WlrLayershell.namespace: "asura-screen-corners-tl-" + root.screenName
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
         exclusionMode: ExclusionMode.Ignore
         exclusiveZone: 0
         color: "transparent"
-        implicitWidth: root.cornerRadius
-        implicitHeight: root.cornerRadius
+        implicitWidth: Math.max(1, root.cornerRadius)
+        implicitHeight: Math.max(1, root.cornerRadius)
         mask: Region {}
 
         anchors {
@@ -68,14 +75,15 @@ Scope {
 
     PanelWindow {
         screen: root.screen
+        visible: root.cornerRadius > 0
         WlrLayershell.namespace: "asura-screen-corners-tr-" + root.screenName
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
         exclusionMode: ExclusionMode.Ignore
         exclusiveZone: 0
         color: "transparent"
-        implicitWidth: root.cornerRadius
-        implicitHeight: root.cornerRadius
+        implicitWidth: Math.max(1, root.cornerRadius)
+        implicitHeight: Math.max(1, root.cornerRadius)
         mask: Region {}
 
         anchors {
@@ -119,14 +127,15 @@ Scope {
 
     PanelWindow {
         screen: root.screen
+        visible: root.cornerRadius > 0
         WlrLayershell.namespace: "asura-screen-corners-bl-" + root.screenName
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
         exclusionMode: ExclusionMode.Ignore
         exclusiveZone: 0
         color: "transparent"
-        implicitWidth: root.cornerRadius
-        implicitHeight: root.cornerRadius
+        implicitWidth: Math.max(1, root.cornerRadius)
+        implicitHeight: Math.max(1, root.cornerRadius)
         mask: Region {}
 
         anchors {
@@ -170,14 +179,15 @@ Scope {
 
     PanelWindow {
         screen: root.screen
+        visible: root.cornerRadius > 0
         WlrLayershell.namespace: "asura-screen-corners-br-" + root.screenName
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
         exclusionMode: ExclusionMode.Ignore
         exclusiveZone: 0
         color: "transparent"
-        implicitWidth: root.cornerRadius
-        implicitHeight: root.cornerRadius
+        implicitWidth: Math.max(1, root.cornerRadius)
+        implicitHeight: Math.max(1, root.cornerRadius)
         mask: Region {}
 
         anchors {

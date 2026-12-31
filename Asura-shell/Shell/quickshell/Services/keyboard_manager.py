@@ -4,15 +4,95 @@ import os
 import re
 import subprocess
 import json
+import xml.etree.ElementTree as ET
 
 ASURA_DIR = os.path.expanduser("~/.config/asura")
 HYPR_USER_FILE = os.path.join(ASURA_DIR, "hypr-user.lua")
 CONFIG_JSON_FILE = os.path.join(ASURA_DIR, "config.json")
 LAYOUTS_JSON_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "keyboard_layouts.json")
+XKB_EVDEV_XML_PATHS = (
+    "/usr/share/X11/xkb/rules/evdev.xml",
+    "/usr/share/X11/xkb/rules/base.xml",
+)
+
+DEFAULT_VARIANT_LABELS = {
+    "br": "Default (ABNT2)",
+    "us": "Default (ANSI)",
+    "gb": "Default (ISO UK)",
+    "pt": "Default (Portugal)",
+    "es": "Default (Spain)",
+    "latam": "Default (Latin America)",
+    "fr": "Default (AZERTY)",
+    "de": "Default (QWERTZ)",
+    "jp": "Default (JIS)",
+}
+
+PREFERRED_VARIANT_ORDER = {
+    "br": ["nodeadkeys", "thinkpad", "nativo", "dvorak"],
+    "us": ["intl", "altgr-intl", "alt-intl", "mac", "colemak", "dvorak", "euro"],
+    "pt": ["nodeadkeys", "mac", "nativo"],
+    "es": ["nodeadkeys", "winkeys", "deadtilde", "dvorak"],
+    "fr": ["oss", "nodeadkeys", "latin9", "bepo", "mac"],
+    "de": ["nodeadkeys", "deadacute", "mac", "neo", "dvorak"],
+}
+
+
+def parse_layout_spec(spec: str) -> tuple[str, str]:
+    """Parse 'us(intl)' -> ('us', 'intl') or 'br' -> ('br', '')."""
+    raw = str(spec or "").strip()
+    if not raw:
+        return ("", "")
+    m = re.match(r"^([A-Za-z0-9_+-]+)\(([^)]*)\)$", raw)
+    if m:
+        return (m.group(1).strip(), m.group(2).strip())
+    return (raw, "")
+
+
+def format_layout_spec(base: str, variant: str = "") -> str:
+    b = str(base or "").strip()
+    v = str(variant or "").strip()
+    if not b:
+        return ""
+    return f"{b}({v})" if v else b
+
+
+def split_layouts_and_variants(specs: list[str]) -> tuple[str, str]:
+    """Convert ['br', 'us(intl)'] -> ('br,us', ',intl') for Hyprland kb_layout & kb_variant."""
+    bases: list[str] = []
+    variants: list[str] = []
+    for item in specs or []:
+        base, var = parse_layout_spec(item)
+        if base:
+            bases.append(base)
+            variants.append(var)
+    if not bases:
+        return ("us", "")
+    layouts_str = ",".join(bases)
+    variants_str = ",".join(variants) if any(variants) else ""
+    return (layouts_str, variants_str)
+
+
+def combine_layouts_and_variants(kb_layout_str: str, kb_variant_str: str) -> list[str]:
+    """Combine Hyprland's kb_layout ('br,us') & kb_variant (',intl') -> ['br', 'us(intl)']."""
+    raw_l = (kb_layout_str or "").strip()
+    raw_v = (kb_variant_str or "").strip()
+    if raw_l == "[[EMPTY]]":
+        raw_l = ""
+    if raw_v == "[[EMPTY]]":
+        raw_v = ""
+    bases = [p.strip() for p in raw_l.split(",") if p.strip()]
+    if not bases:
+        return []
+    variants = [p.strip() for p in raw_v.split(",")] if raw_v else []
+    while len(variants) < len(bases):
+        variants.append("")
+    return [format_layout_spec(bases[i], variants[i]) for i in range(len(bases))]
+
 
 def ensure_asura_dir():
     if not os.path.exists(ASURA_DIR):
         os.makedirs(ASURA_DIR, exist_ok=True)
+
 
 def get_hypr_option(name: str):
     try:
@@ -23,14 +103,108 @@ def get_hypr_option(name: str):
         pass
     return None
 
-def load_layouts_catalog():
+
+def _load_xkb_evdev_catalog(xml_path: str | None = None) -> dict[str, dict]:
+    candidates = [xml_path] if xml_path else list(XKB_EVDEV_XML_PATHS)
+    chosen = next((p for p in candidates if p and os.path.exists(p)), None)
+    if not chosen:
+        return {}
+    result: dict[str, dict] = {}
+    try:
+        tree = ET.parse(chosen)
+        for layout_el in tree.findall(".//layout"):
+            code = (layout_el.findtext("configItem/name") or "").strip()
+            desc = (layout_el.findtext("configItem/description") or "").strip()
+            if not code:
+                continue
+            variants: list[dict] = [
+                {
+                    "code": "",
+                    "spec": code,
+                    "name": DEFAULT_VARIANT_LABELS.get(code, "Default"),
+                }
+            ]
+            seen_vars: set[str] = {""}
+            raw_vars: list[dict] = []
+            for var_el in layout_el.findall("variantList/variant"):
+                vcode = (var_el.findtext("configItem/name") or "").strip()
+                vdesc = (var_el.findtext("configItem/description") or "").strip()
+                if not vcode or vcode in seen_vars:
+                    continue
+                seen_vars.add(vcode)
+                raw_vars.append({
+                    "code": vcode,
+                    "spec": format_layout_spec(code, vcode),
+                    "name": vdesc or vcode,
+                })
+            pref = PREFERRED_VARIANT_ORDER.get(code, [])
+            raw_vars.sort(key=lambda item: (
+                pref.index(item["code"]) if item["code"] in pref else len(pref) + 1,
+                item["name"].lower(),
+            ))
+            variants.extend(raw_vars)
+            result[code] = {
+                "code": code,
+                "name": desc or code.upper(),
+                "variants": variants,
+            }
+    except Exception:
+        return {}
+    return result
+
+
+def load_layouts_catalog(evdev_xml_path: str | None = None):
+    static_list = []
     if os.path.exists(LAYOUTS_JSON_FILE):
         try:
             with open(LAYOUTS_JSON_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
+                static_list = json.load(f)
         except Exception:
-            pass
-    return []
+            static_list = []
+
+    static_by_code = {
+        str(item.get("code", "")).strip().lower(): item
+        for item in static_list
+        if isinstance(item, dict) and item.get("code")
+    }
+    xkb_map = _load_xkb_evdev_catalog(evdev_xml_path)
+
+    catalog = []
+    seen_codes: set[str] = set()
+
+    # Preserve curated static layouts first (keeping flags and popularity)
+    for item in static_list:
+        if not isinstance(item, dict) or not item.get("code"):
+            continue
+        code = str(item["code"]).strip()
+        code_low = code.lower()
+        seen_codes.add(code_low)
+        xkb_entry = xkb_map.get(code) or xkb_map.get(code_low)
+        variants = xkb_entry["variants"] if xkb_entry else [
+            {"code": "", "spec": code, "name": DEFAULT_VARIANT_LABELS.get(code_low, "Default")}
+        ]
+        catalog.append({
+            "code": code,
+            "name": item.get("name") or (xkb_entry["name"] if xkb_entry else code.upper()),
+            "flag": item.get("flag") or "🌐",
+            "isPopular": bool(item.get("isPopular", False)),
+            "variants": variants,
+        })
+
+    # Append any additional system XKB layouts not listed in keyboard_layouts.json
+    for code, xkb_entry in sorted(xkb_map.items(), key=lambda kv: kv[1]["name"].lower()):
+        if code.lower() in seen_codes:
+            continue
+        static_meta = static_by_code.get(code.lower(), {})
+        catalog.append({
+            "code": code,
+            "name": xkb_entry["name"],
+            "flag": static_meta.get("flag") or "🌐",
+            "isPopular": bool(static_meta.get("isPopular", False)),
+            "variants": xkb_entry["variants"],
+        })
+
+    return catalog
 
 def read_config_json():
     if os.path.exists(CONFIG_JSON_FILE):
@@ -192,6 +366,7 @@ def write_hypr_user_blocks(blocks: dict):
 
 def write_hypr_user_file_input(
     layouts_str: str,
+    variants_str: str,
     kb_options: str,
     numlock: bool = False,
     repeat_rate: int = 35,
@@ -230,6 +405,7 @@ def write_hypr_user_file_input(
 
     blocks["input"] = f"""input = {{
     kb_layout = "{layouts_str}",
+    kb_variant = "{variants_str}",
     kb_options = "{kb_options}",
     numlock_by_default = {numlock_str},
     repeat_rate = {repeat_rate},
@@ -257,6 +433,7 @@ def get_settings():
 
     # Query hyprctl options
     kb_layout_opt = get_hypr_option("input:kb_layout")
+    kb_variant_opt = get_hypr_option("input:kb_variant")
     kb_options_opt = get_hypr_option("input:kb_options")
     numlock_opt = get_hypr_option("input:numlock_by_default")
     rate_opt = get_hypr_option("input:repeat_rate")
@@ -276,10 +453,10 @@ def get_settings():
     no_warps_opt = get_hypr_option("cursor:no_warps")
 
     raw_layout_str = (kb_layout_opt.get("str") if kb_layout_opt else "") or ""
-    if not raw_layout_str and "keyboardLayouts" in cfg and isinstance(cfg["keyboardLayouts"], list):
-        layouts = cfg["keyboardLayouts"]
-    else:
-        layouts = [p.strip() for p in raw_layout_str.split(",") if p.strip()]
+    raw_variant_str = (kb_variant_opt.get("str") if kb_variant_opt else "") or ""
+    layouts = combine_layouts_and_variants(raw_layout_str, raw_variant_str)
+    if not layouts and "keyboardLayouts" in cfg and isinstance(cfg["keyboardLayouts"], list):
+        layouts = [str(p).strip() for p in cfg["keyboardLayouts"] if str(p).strip()]
 
     if not layouts:
         layouts = ["us"]
@@ -336,11 +513,11 @@ def apply_settings(payload_str: str):
         print(json.dumps({"status": "error", "message": str(e)}))
         return
 
-    layouts = data.get("layouts", ["us"])
+    layouts = [str(x).strip() for x in (data.get("layouts", ["us"]) or []) if str(x).strip()]
     if not layouts:
         layouts = ["us"]
 
-    layouts_str = ",".join(layouts)
+    layouts_str, variants_str = split_layouts_and_variants(layouts)
     kb_options = data.get("kbOptions", "grp:win_space_toggle")
     numlock = bool(data.get("numlockByDefault", False))
     repeat_rate = int(data.get("repeatRate", 35))
@@ -375,6 +552,7 @@ def apply_settings(payload_str: str):
 hl.config({{
     input = {{
         kb_layout = "{layouts_str}",
+        kb_variant = "{variants_str}",
         kb_options = "{kb_options}",
         numlock_by_default = {numlock_str},
         repeat_rate = {repeat_rate},
@@ -411,7 +589,7 @@ return "ok"
     # Persist in hypr-user.lua
     try:
         write_hypr_user_file_input(
-            layouts_str, kb_options, numlock, repeat_rate, repeat_delay,
+            layouts_str, variants_str, kb_options, numlock, repeat_rate, repeat_delay,
             sensitivity, accel_profile, natural_scroll, left_handed,
             scroll_factor, follow_mouse, tp_natural_scroll,
             tp_disable_typing, tp_tap_to_click, tp_scroll_factor, no_warps

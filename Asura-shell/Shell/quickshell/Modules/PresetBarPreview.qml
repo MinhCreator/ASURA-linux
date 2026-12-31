@@ -6,7 +6,7 @@ Item {
     id: root
 
     property string barPosition: "top"
-    property int barMode: 1 // 0: island, 1: full, 2: capsules
+    property int barMode: 0 // 0: island, 1: full, 2: capsules
     property var activeCapsules: ({ "left": true, "center": true, "right": true })
     property color barBackground: Colors.cfg.surfaceContainer
     property color primaryColor: Colors.cfg.primary

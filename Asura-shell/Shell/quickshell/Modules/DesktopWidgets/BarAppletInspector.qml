@@ -693,7 +693,7 @@ Item {
 
                     delegate: Rectangle {
                         required property var modelData
-                        readonly property bool active: ((Config.cfg && Config.cfg.barMode !== undefined) ? Config.cfg.barMode : 1) === modelData.id
+                        readonly property bool active: ((Config.cfg && Config.cfg.barMode !== undefined) ? Config.cfg.barMode : 0) === modelData.id
                         implicitWidth: modeLbl.implicitWidth + 18
                         height: 30
                         width: implicitWidth

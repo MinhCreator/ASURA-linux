@@ -146,7 +146,7 @@ ColumnLayout {
                 id: screenMockup
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                radius: 10
+                radius: previewScreenCornerRadius
                 color: root.surfaceContainer
                 border.color: Qt.alpha(root.borderCol, 0.25)
                 border.width: 0
@@ -156,6 +156,9 @@ ColumnLayout {
                 readonly property real previewGapsOut: Math.max(0, WindowService.gapsOut * 0.4)
                 readonly property real previewSingleGapsOut: Math.max(0, WindowService.singleWindowGapsOut * 0.4)
                 readonly property real previewRounding: Math.max(0, WindowService.rounding * 0.4)
+                readonly property real previewScreenCornerRadius: WindowService.rounding > 0
+                    ? Math.min(36, Math.round(WindowService.rounding + (previewCard.showSingleWindow ? WindowService.singleWindowGapsOut : WindowService.gapsOut))) * 0.4
+                    : 0
                 readonly property real previewBorder: Math.max(0, WindowService.borderSize)
                 readonly property real previewShadowRange: Math.max(1, WindowService.shadowRange * 0.35)
 

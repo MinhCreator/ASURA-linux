@@ -607,7 +607,9 @@ if args.path is not None:
     except Exception:
         pixel_data = list(image.getdata())
     colors = QuantizeCelebi(pixel_data, 128)
-    argb = Score.score(colors)[0]
+    scored_argbs = Score.score(colors)
+    scored_hcts = [Hct.from_int(c) for c in scored_argbs]
+    argb = scored_argbs[0]
 
     if args.cache is not None:
         with open(args.cache, "w") as file:
@@ -619,6 +621,9 @@ if args.path is not None:
 elif args.color is not None:
     argb = hex_to_argb(args.color)
     hct = Hct.from_int(argb)
+    scored_hcts = [hct]
+else:
+    scored_hcts = []
 
 palette_dict = None
 if args.palette:
@@ -825,6 +830,10 @@ if palette_dict is not None:
 else:
     if args.invert_hue and hct is not None:
         hct = Hct.from_hct((hct.hue + 180.0) % 360.0, hct.chroma, hct.tone)
+        scored_hcts = [
+            Hct.from_hct((c.hue + 180.0) % 360.0, c.chroma, c.tone)
+            for c in scored_hcts
+        ]
 
     if args.scheme and not args.scheme.startswith("scheme-") and args.scheme != "auto":
         args.scheme = f"scheme-{args.scheme}"
@@ -882,9 +891,68 @@ else:
             rgba = generated_hct.to_rgba()
             material_colors[color] = rgba_to_hex(rgba)
 
-    # Differentiate scheme-fidelity, scheme-content, and scheme-rainbow which otherwise
-    # emit nearly identical primary/secondary/surface tokens in stock materialyoucolor.
-    if args.scheme in ("scheme-fidelity", "scheme-content", "scheme-rainbow") and hct is not None:
+    def _hue_distance(a, b):
+        d = abs((a - b) % 360.0)
+        return min(d, 360.0 - d)
+
+    def _pick_fidelity_roles(seed_hct, candidates):
+        pri = seed_hct
+        # On light/dark wallpapers whose largest area is near-white/near-black,
+        # prefer the highest-ranked truly chromatic wallpaper color as primary.
+        if pri.chroma < 12.0:
+            for cand in candidates:
+                if cand.chroma >= 20.0:
+                    pri = cand
+                    break
+
+        pri_h = pri.hue
+        pri_c_src = max(16.0, pri.chroma)
+
+        # Tertiary (GPU / standout accent): pick the highest-ranked real wallpaper
+        # chromatic hue clearly separated from primary (>= 35 deg).
+        ter_h = None
+        ter_c_src = None
+        for cand in candidates:
+            if cand.chroma >= 14.0 and _hue_distance(cand.hue, pri_h) >= 35.0:
+                ter_h = cand.hue
+                ter_c_src = max(24.0, cand.chroma)
+                break
+        if ter_h is None:
+            # Harmonious analogous fallback for monochrome wallpapers / --color seeds
+            # (never synthetic +180 deg opposite that invents alien hues).
+            ter_h = (pri_h + 48.0) % 360.0
+            ter_c_src = max(24.0, pri_c_src * 0.90)
+
+        # Secondary (RAM / supporting accent): pick a real wallpaper hue distinct
+        # from both primary (>= 24 deg) and tertiary (>= 24 deg).
+        sec_h = None
+        sec_c_src = None
+        for cand in candidates:
+            if (
+                cand.chroma >= 12.0
+                and _hue_distance(cand.hue, pri_h) >= 24.0
+                and _hue_distance(cand.hue, ter_h) >= 24.0
+            ):
+                sec_h = cand.hue
+                sec_c_src = max(22.0, cand.chroma)
+                break
+        if sec_h is None:
+            plus_h = (pri_h + 32.0) % 360.0
+            minus_h = (pri_h - 32.0) % 360.0
+            sec_h = plus_h if _hue_distance(plus_h, ter_h) >= _hue_distance(minus_h, ter_h) else minus_h
+            sec_c_src = max(24.0, pri_c_src * 0.72)
+
+        return pri_h, pri_c_src, sec_h, sec_c_src, ter_h, ter_c_src
+
+    def _apply_custom_scheme_overrides(target_palette, scheme_name, seed_hct, candidates, is_dark):
+        if seed_hct is None or scheme_name not in (
+            "scheme-fidelity",
+            "scheme-content",
+            "scheme-rainbow",
+            "scheme-fruit-salad",
+        ):
+            return
+
         def _hct_hex(hue_val, chroma_val, tone_val):
             return rgba_to_hex(
                 Hct.from_hct(hue_val % 360.0, max(0.0, chroma_val), max(0.0, min(100.0, tone_val))).to_rgba()
@@ -901,70 +969,85 @@ else:
                 "surfaceContainerLowest", "surfaceContainerLow", "surfaceContainer",
                 "surfaceContainerHigh", "surfaceContainerHighest",
             ):
-                if sk in material_colors:
-                    orig_tone = Hct.from_int(hex_to_argb(material_colors[sk])).tone
-                    material_colors[sk] = _hct_hex(target_hue, target_chroma, orig_tone)
+                if sk in target_palette:
+                    orig_tone = Hct.from_int(hex_to_argb(target_palette[sk])).tone
+                    target_palette[sk] = _hct_hex(target_hue, target_chroma, orig_tone)
 
-        sh = hct.hue
-        sc = max(16.0, hct.chroma)
+        sh = seed_hct.hue
+        sc = max(16.0, seed_hct.chroma)
 
-        if args.scheme == "scheme-fidelity":
-            pri_c = max(48.0, min(92.0, sc * 1.25))
-            sec_h = (sh + 14.0) % 360.0
-            sec_c = max(30.0, min(56.0, sc * 0.72))
-            ter_h = (sh + 180.0) % 360.0
-            ter_c = max(44.0, min(72.0, sc * 0.95))
-            material_colors["primary"] = _hct_hex(sh, pri_c, 76.0 if darkmode else 42.0)
-            material_colors["onPrimary"] = _on_pair(material_colors["primary"], sh, pri_c)
-            material_colors["primaryContainer"] = _hct_hex(sh, max(38.0, min(80.0, sc * 1.05)), 32.0 if darkmode else 88.0)
-            material_colors["onPrimaryContainer"] = _on_pair(material_colors["primaryContainer"], sh, pri_c)
-            material_colors["secondary"] = _hct_hex(sec_h, sec_c, 76.0 if darkmode else 44.0)
-            material_colors["onSecondary"] = _on_pair(material_colors["secondary"], sec_h, sec_c)
-            material_colors["secondaryContainer"] = _hct_hex(sec_h, sec_c * 0.85, 30.0 if darkmode else 88.0)
-            material_colors["onSecondaryContainer"] = _on_pair(material_colors["secondaryContainer"], sec_h, sec_c)
-            material_colors["tertiary"] = _hct_hex(ter_h, ter_c, 78.0 if darkmode else 42.0)
-            material_colors["onTertiary"] = _on_pair(material_colors["tertiary"], ter_h, ter_c)
-            material_colors["tertiaryContainer"] = _hct_hex(ter_h, ter_c * 0.85, 30.0 if darkmode else 88.0)
-            material_colors["onTertiaryContainer"] = _on_pair(material_colors["tertiaryContainer"], ter_h, ter_c)
-            _retint_surfaces(sh, max(10.0, min(18.0, sc * 0.28)))
+        if scheme_name == "scheme-fidelity":
+            pri_h, pri_c_src, sec_h, sec_c_src, ter_h, ter_c_src = _pick_fidelity_roles(seed_hct, candidates)
+            pri_c = max(48.0, min(92.0, pri_c_src * 1.25))
+            sec_c = max(34.0, min(68.0, sec_c_src * 0.95))
+            ter_c = max(44.0, min(76.0, ter_c_src * 1.05))
+            target_palette["primary"] = _hct_hex(pri_h, pri_c, 76.0 if is_dark else 42.0)
+            target_palette["onPrimary"] = _on_pair(target_palette["primary"], pri_h, pri_c)
+            target_palette["primaryContainer"] = _hct_hex(pri_h, max(38.0, min(80.0, pri_c_src * 1.05)), 32.0 if is_dark else 88.0)
+            target_palette["onPrimaryContainer"] = _on_pair(target_palette["primaryContainer"], pri_h, pri_c)
+            target_palette["secondary"] = _hct_hex(sec_h, sec_c, 76.0 if is_dark else 44.0)
+            target_palette["onSecondary"] = _on_pair(target_palette["secondary"], sec_h, sec_c)
+            target_palette["secondaryContainer"] = _hct_hex(sec_h, sec_c * 0.85, 30.0 if is_dark else 88.0)
+            target_palette["onSecondaryContainer"] = _on_pair(target_palette["secondaryContainer"], sec_h, sec_c)
+            target_palette["tertiary"] = _hct_hex(ter_h, ter_c, 78.0 if is_dark else 42.0)
+            target_palette["onTertiary"] = _on_pair(target_palette["tertiary"], ter_h, ter_c)
+            target_palette["tertiaryContainer"] = _hct_hex(ter_h, ter_c * 0.85, 30.0 if is_dark else 88.0)
+            target_palette["onTertiaryContainer"] = _on_pair(target_palette["tertiaryContainer"], ter_h, ter_c)
+            _retint_surfaces(pri_h, max(10.0, min(18.0, pri_c_src * 0.28)))
 
-        elif args.scheme == "scheme-content":
+        elif scheme_name == "scheme-fruit-salad":
+            # Stock SchemeFruitSalad emits primary and secondary at the exact same hue (dH = 0).
+            # Shift secondary away from primary (and away from tertiary) so CPU/RAM/GPU stay distinct.
+            pri_hct = Hct.from_int(hex_to_argb(target_palette["primary"])) if "primary" in target_palette else Hct.from_hct((sh - 50.0) % 360.0, 42.0, 78.0)
+            ter_hct = Hct.from_int(hex_to_argb(target_palette["tertiary"])) if "tertiary" in target_palette else seed_hct
+            plus_h = (pri_hct.hue + 28.0) % 360.0
+            minus_h = (pri_hct.hue - 28.0) % 360.0
+            sec_h = plus_h if _hue_distance(plus_h, ter_hct.hue) >= _hue_distance(minus_h, ter_hct.hue) else minus_h
+            sec_c = max(32.0, min(48.0, pri_hct.chroma * 0.90))
+            target_palette["secondary"] = _hct_hex(sec_h, sec_c, 78.0 if is_dark else 44.0)
+            target_palette["onSecondary"] = _on_pair(target_palette["secondary"], sec_h, sec_c)
+            target_palette["secondaryContainer"] = _hct_hex(sec_h, sec_c * 0.82, 30.0 if is_dark else 88.0)
+            target_palette["onSecondaryContainer"] = _on_pair(target_palette["secondaryContainer"], sec_h, sec_c)
+
+        elif scheme_name == "scheme-content":
             pri_c = max(20.0, min(36.0, sc * 0.58))
             sec_h = (sh + 32.0) % 360.0
             sec_c = max(18.0, min(30.0, sc * 0.45))
             ter_h = (sh - 34.0) % 360.0
             ter_c = max(22.0, min(36.0, sc * 0.52))
-            material_colors["primary"] = _hct_hex(sh, pri_c, 82.0 if darkmode else 44.0)
-            material_colors["onPrimary"] = _on_pair(material_colors["primary"], sh, pri_c)
-            material_colors["primaryContainer"] = _hct_hex(sh, pri_c * 0.85, 28.0 if darkmode else 90.0)
-            material_colors["onPrimaryContainer"] = _on_pair(material_colors["primaryContainer"], sh, pri_c)
-            material_colors["secondary"] = _hct_hex(sec_h, sec_c, 78.0 if darkmode else 46.0)
-            material_colors["onSecondary"] = _on_pair(material_colors["secondary"], sec_h, sec_c)
-            material_colors["secondaryContainer"] = _hct_hex(sec_h, sec_c * 0.8, 28.0 if darkmode else 90.0)
-            material_colors["onSecondaryContainer"] = _on_pair(material_colors["secondaryContainer"], sec_h, sec_c)
-            material_colors["tertiary"] = _hct_hex(ter_h, ter_c, 80.0 if darkmode else 44.0)
-            material_colors["onTertiary"] = _on_pair(material_colors["tertiary"], ter_h, ter_c)
-            material_colors["tertiaryContainer"] = _hct_hex(ter_h, ter_c * 0.8, 28.0 if darkmode else 90.0)
-            material_colors["onTertiaryContainer"] = _on_pair(material_colors["tertiaryContainer"], ter_h, ter_c)
+            target_palette["primary"] = _hct_hex(sh, pri_c, 82.0 if is_dark else 44.0)
+            target_palette["onPrimary"] = _on_pair(target_palette["primary"], sh, pri_c)
+            target_palette["primaryContainer"] = _hct_hex(sh, pri_c * 0.85, 28.0 if is_dark else 90.0)
+            target_palette["onPrimaryContainer"] = _on_pair(target_palette["primaryContainer"], sh, pri_c)
+            target_palette["secondary"] = _hct_hex(sec_h, sec_c, 78.0 if is_dark else 46.0)
+            target_palette["onSecondary"] = _on_pair(target_palette["secondary"], sec_h, sec_c)
+            target_palette["secondaryContainer"] = _hct_hex(sec_h, sec_c * 0.8, 28.0 if is_dark else 90.0)
+            target_palette["onSecondaryContainer"] = _on_pair(target_palette["secondaryContainer"], sec_h, sec_c)
+            target_palette["tertiary"] = _hct_hex(ter_h, ter_c, 80.0 if is_dark else 44.0)
+            target_palette["onTertiary"] = _on_pair(target_palette["tertiary"], ter_h, ter_c)
+            target_palette["tertiaryContainer"] = _hct_hex(ter_h, ter_c * 0.8, 28.0 if is_dark else 90.0)
+            target_palette["onTertiaryContainer"] = _on_pair(target_palette["tertiaryContainer"], ter_h, ter_c)
             _retint_surfaces(sh, 4.5)
 
-        elif args.scheme == "scheme-rainbow":
+        elif scheme_name == "scheme-rainbow":
             pri_c = max(62.0, min(95.0, sc * 1.35))
             sec_h = (sh + 120.0) % 360.0
             ter_h = (sh + 240.0) % 360.0
-            material_colors["primary"] = _hct_hex(sh, pri_c, 78.0 if darkmode else 44.0)
-            material_colors["onPrimary"] = _on_pair(material_colors["primary"], sh, pri_c)
-            material_colors["primaryContainer"] = _hct_hex(sh, 54.0, 30.0 if darkmode else 90.0)
-            material_colors["onPrimaryContainer"] = _on_pair(material_colors["primaryContainer"], sh, 54.0)
-            material_colors["secondary"] = _hct_hex(sec_h, 56.0, 78.0 if darkmode else 44.0)
-            material_colors["onSecondary"] = _on_pair(material_colors["secondary"], sec_h, 56.0)
-            material_colors["secondaryContainer"] = _hct_hex(sec_h, 44.0, 28.0 if darkmode else 90.0)
-            material_colors["onSecondaryContainer"] = _on_pair(material_colors["secondaryContainer"], sec_h, 44.0)
-            material_colors["tertiary"] = _hct_hex(ter_h, 56.0, 78.0 if darkmode else 44.0)
-            material_colors["onTertiary"] = _on_pair(material_colors["tertiary"], ter_h, 56.0)
-            material_colors["tertiaryContainer"] = _hct_hex(ter_h, 44.0, 28.0 if darkmode else 90.0)
-            material_colors["onTertiaryContainer"] = _on_pair(material_colors["tertiaryContainer"], ter_h, 44.0)
+            target_palette["primary"] = _hct_hex(sh, pri_c, 78.0 if is_dark else 44.0)
+            target_palette["onPrimary"] = _on_pair(target_palette["primary"], sh, pri_c)
+            target_palette["primaryContainer"] = _hct_hex(sh, 54.0, 30.0 if is_dark else 90.0)
+            target_palette["onPrimaryContainer"] = _on_pair(target_palette["primaryContainer"], sh, 54.0)
+            target_palette["secondary"] = _hct_hex(sec_h, 56.0, 78.0 if is_dark else 44.0)
+            target_palette["onSecondary"] = _on_pair(target_palette["secondary"], sec_h, 56.0)
+            target_palette["secondaryContainer"] = _hct_hex(sec_h, 44.0, 28.0 if is_dark else 90.0)
+            target_palette["onSecondaryContainer"] = _on_pair(target_palette["secondaryContainer"], sec_h, 44.0)
+            target_palette["tertiary"] = _hct_hex(ter_h, 56.0, 78.0 if is_dark else 44.0)
+            target_palette["onTertiary"] = _on_pair(target_palette["tertiary"], ter_h, 56.0)
+            target_palette["tertiaryContainer"] = _hct_hex(ter_h, 44.0, 28.0 if is_dark else 90.0)
+            target_palette["onTertiaryContainer"] = _on_pair(target_palette["tertiaryContainer"], ter_h, 44.0)
             _retint_surfaces(sh, 0.0)
+
+    _apply_custom_scheme_overrides(material_colors, args.scheme, hct, scored_hcts, darkmode)
     
     # Extended material
     if darkmode == True:
@@ -1620,6 +1703,7 @@ if template_dirs:
                 ]:
                     g = Hct.from_hct(g.hue, g.chroma * 0.60, g.tone)
                 palette[c] = rgba_to_hex(g.to_rgba())
+        _apply_custom_scheme_overrides(palette, args.scheme, hct, scored_hcts, is_dark)
         # source_color is the seed itself
         palette["source_color"] = argb_to_hex(argb)
         # Extended Material tokens (not in MaterialDynamicColors)

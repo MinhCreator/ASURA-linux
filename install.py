@@ -886,25 +886,28 @@ def setup_asura_config():
         if fallback_wallpapers.exists():
             assets_wallpapers_dir = fallback_wallpapers
 
-    default_wallpaper_path = assets_wallpapers_dir / "spacex-orbit.jpg"
+    default_wallpaper_path = assets_wallpapers_dir / "abstract" / "indigo.png"
 
-    # Copy all default wallpapers to ~/Pictures/Wallpapers for user selection
+    # Copy all default wallpapers (preserving abstract/ and landscape/ subfolders) to ~/Pictures/Wallpapers
     wallpapers_folder = home / "Pictures/Wallpapers"
     wallpapers_folder.mkdir(parents=True, exist_ok=True)
-    dest_wall = wallpapers_folder / "spacex-orbit.jpg"
+    dest_wall = wallpapers_folder / "abstract" / "indigo.png"
 
     if assets_wallpapers_dir.exists():
-        for wall_file in sorted(assets_wallpapers_dir.iterdir()):
+        for wall_file in sorted(assets_wallpapers_dir.rglob("*")):
             if wall_file.is_file():
-                dest_file = wallpapers_folder / wall_file.name
+                rel_path = wall_file.relative_to(assets_wallpapers_dir)
+                dest_file = wallpapers_folder / rel_path
                 if not dest_file.exists():
                     try:
+                        dest_file.parent.mkdir(parents=True, exist_ok=True)
                         shutil.copy2(wall_file, dest_file)
                         print(f"  ✓ Copied default wallpaper to: {dest_file}")
                     except Exception:
                         pass
     elif default_wallpaper_path.exists() and not dest_wall.exists():
         try:
+            dest_wall.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(default_wallpaper_path, dest_wall)
             print(f"  ✓ Copied default wallpaper to: {dest_wall}")
         except Exception:
@@ -952,9 +955,10 @@ def setup_asura_config():
             "alertsPopups": True,
             "colorsAutoGenerate": True,
             "isDarkMode": True,
-            "scheme": "tonal-spot",
+            "scheme": "fidelity",
             "wallpaper": target_default_wall,
-            "recordingsFolder": "~/Videos/Recordings"
+            "recordingsFolder": "~/Videos/Recordings",
+            "onboardingCompleted": False
         }
         config_file.write_text(json.dumps(initial_cfg, indent=2) + "\n")
         print(f"  ✓ Created default Asura config with auto colors enabled: {config_file}")
@@ -1007,7 +1011,7 @@ def setup_asura_config():
                 "bash", str(switchwall_script),
                 "--path", str(default_wallpaper_path),
                 "--mode", "dark",
-                "--scheme", "tonal-spot"
+                "--scheme", "fidelity"
             ], capture_output=True, check=False)
             print("  ✓ Initial theme colors generated successfully.")
         except Exception as e:
@@ -1030,7 +1034,7 @@ def setup_asura_config():
                     if subprocess.run([awww_bin, "query"], capture_output=True).returncode == 0:
                         break
                     time.sleep(0.1)
-                target_wall = wallpapers_folder / "spacex-orbit.jpg"
+                target_wall = wallpapers_folder / "abstract" / "indigo.png"
                 if not target_wall.exists():
                     target_wall = default_wallpaper_path
                 if target_wall.exists():
