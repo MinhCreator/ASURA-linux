@@ -14,8 +14,8 @@ Item {
     property string stageId: "preparing"
     property string stageMessage: ""
     property string errorMessage: ""
-    property string currentVersion: "v1.1.2"
-    property string targetVersion: "v1.1.2"
+    property string currentVersion: "v1.1.3"
+    property string targetVersion: "v1.1.3"
     property string updateBranch: "main"
     property bool isPrimaryMonitor: true
     property real previewStaticCurtain: -1.0
