@@ -410,7 +410,7 @@ def ensure_builtin_default(scope: str = "presets"):
         "colorsAutoGenerate": True
     }
 
-    builtin_revision = 7
+    builtin_revision = 8
     existing_payload = read_json_file(data_path, default=None) if os.path.exists(data_path) else None
     needs_payload_refresh = (
         not isinstance(existing_payload, dict)
