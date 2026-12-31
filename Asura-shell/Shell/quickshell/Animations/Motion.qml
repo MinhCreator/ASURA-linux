@@ -5,11 +5,11 @@ import Quickshell
 import qs.Asura
 
 // Centralized motion tokens for Asura-shell (inspired by Ryoku Motion.qml + Material 3 Expressive).
-// Respects global speed scaling and instant Reduce Motion / Eco Mode cutoff.
+// Respects global speed scaling and instant Reduce Motion / Game Mode cutoff.
 Singleton {
     id: root
 
-    readonly property bool reduce: Config.effectiveReduceMotion || (Config.cfg && Config.cfg.ecoMode === true)
+    readonly property bool reduce: Config.effectiveReduceMotion || Config.gameModeActive
     readonly property real speed: Config.effectiveMotionSpeed
 
     function dur(ms) {

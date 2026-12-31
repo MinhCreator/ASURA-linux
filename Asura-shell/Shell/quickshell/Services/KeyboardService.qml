@@ -114,75 +114,162 @@ Item {
         getSettingsProc.running = true;
     }
 
-    function isLayoutActive(code) {
-        if (!code) return false;
-        var c = code.toLowerCase().trim();
+    function parseSpec(spec) {
+        var raw = String(spec || "").trim();
+        if (!raw)
+            return { "base": "", "variant": "", "spec": "" };
+        var m = raw.match(/^([A-Za-z0-9_+-]+)\(([^)]*)\)$/);
+        if (m) {
+            var b = m[1].trim();
+            var v = m[2].trim();
+            return { "base": b, "variant": v, "spec": v ? (b + "(" + v + ")") : b };
+        }
+        return { "base": raw, "variant": "", "spec": raw };
+    }
+
+    function isLayoutActive(spec) {
+        var target = parseSpec(spec).spec.toLowerCase();
+        if (!target)
+            return false;
         for (var i = 0; i < root.activeLayouts.length; i++) {
-            if (String(root.activeLayouts[i]).toLowerCase().trim() === c) return true;
+            if (parseSpec(root.activeLayouts[i]).spec.toLowerCase() === target)
+                return true;
         }
         return false;
     }
 
-    function getLayoutObject(code) {
-        if (!code) return null;
-        var c = code.toLowerCase().trim();
+    function getLayoutObject(spec) {
+        var parsed = parseSpec(spec);
+        var baseLow = parsed.base.toLowerCase();
+        if (!baseLow)
+            return null;
         for (var i = 0; i < root.allAvailableLayouts.length; i++) {
-            if (root.allAvailableLayouts[i].code.toLowerCase() === c) {
+            if (String(root.allAvailableLayouts[i].code || "").toLowerCase() === baseLow) {
                 return root.allAvailableLayouts[i];
             }
         }
         return {
-            "code": code,
-            "name": code.toUpperCase(),
-            "flag": "🌐"
+            "code": parsed.base,
+            "name": parsed.base.toUpperCase(),
+            "flag": "🌐",
+            "variants": [
+                { "code": "", "spec": parsed.base, "name": "Default" }
+            ]
         };
     }
 
-    function getLayoutName(code) {
-        var obj = getLayoutObject(code);
-        return obj ? obj.name : (code ? code.toUpperCase() : "");
+    function getVariantsFor(baseCode) {
+        var obj = getLayoutObject(baseCode);
+        if (obj && Array.isArray(obj.variants) && obj.variants.length > 0)
+            return obj.variants;
+        var parsed = parseSpec(baseCode);
+        if (!parsed.base)
+            return [];
+        return [{ "code": "", "spec": parsed.base, "name": "Default" }];
     }
 
-    function getLayoutFlag(code) {
-        var obj = getLayoutObject(code);
+    function getVariantCode(spec) {
+        return parseSpec(spec).variant;
+    }
+
+    function getVariantName(spec) {
+        var parsed = parseSpec(spec);
+        if (!parsed.base)
+            return "";
+        var vars = getVariantsFor(parsed.base);
+        var vLow = parsed.variant.toLowerCase();
+        for (var i = 0; i < vars.length; i++) {
+            if (String(vars[i].code || "").toLowerCase() === vLow)
+                return vars[i].name || parsed.variant;
+        }
+        return parsed.variant;
+    }
+
+    function getLayoutName(spec) {
+        var parsed = parseSpec(spec);
+        var obj = getLayoutObject(parsed.base);
+        return obj ? obj.name : (parsed.base ? parsed.base.toUpperCase() : "");
+    }
+
+    function getDisplayName(spec) {
+        var parsed = parseSpec(spec);
+        var baseName = getLayoutName(parsed.base);
+        if (!parsed.variant)
+            return baseName;
+        var varName = getVariantName(parsed.spec);
+        if (varName && varName.toLowerCase().indexOf(baseName.toLowerCase()) !== -1)
+            return varName;
+        return baseName + " (" + (varName || parsed.variant) + ")";
+    }
+
+    function getLayoutFlag(spec) {
+        var obj = getLayoutObject(spec);
         return obj ? obj.flag : "🌐";
     }
 
-    function addLayout(code) {
-        if (!code || isLayoutActive(code)) return;
+    function addLayout(spec) {
+        var norm = parseSpec(spec).spec;
+        if (!norm || isLayoutActive(norm))
+            return;
         var updated = root.activeLayouts.slice();
-        updated.push(code.trim());
+        updated.push(norm);
         root.activeLayouts = updated;
         root.primaryLayout = updated[0];
         root.queueApply();
     }
 
-    function removeLayout(code) {
-        if (root.activeLayouts.length <= 1) return; // Prevent removing last layout
+    function removeLayout(spec) {
+        if (root.activeLayouts.length <= 1)
+            return; // Prevent removing last layout
+        var target = parseSpec(spec).spec.toLowerCase();
         var updated = [];
         for (var i = 0; i < root.activeLayouts.length; i++) {
-            if (root.activeLayouts[i].toLowerCase() !== code.toLowerCase()) {
+            if (parseSpec(root.activeLayouts[i]).spec.toLowerCase() !== target) {
                 updated.push(root.activeLayouts[i]);
             }
         }
+        if (updated.length === 0)
+            return;
         root.activeLayouts = updated;
         root.primaryLayout = updated[0];
         root.queueApply();
     }
 
-    function makePrimary(code) {
-        if (!code || root.activeLayouts.length === 0) return;
-        var c = code.toLowerCase().trim();
-        if (root.activeLayouts[0].toLowerCase() === c) return; // Already primary
+    function makePrimary(spec) {
+        var norm = parseSpec(spec).spec;
+        if (!norm || root.activeLayouts.length === 0)
+            return;
+        var target = norm.toLowerCase();
+        if (parseSpec(root.activeLayouts[0]).spec.toLowerCase() === target)
+            return; // Already primary
 
-        var updated = [code];
+        var updated = [norm];
         for (var i = 0; i < root.activeLayouts.length; i++) {
-            if (root.activeLayouts[i].toLowerCase() !== c) {
+            if (parseSpec(root.activeLayouts[i]).spec.toLowerCase() !== target) {
                 updated.push(root.activeLayouts[i]);
             }
         }
         root.activeLayouts = updated;
-        root.primaryLayout = code;
+        root.primaryLayout = norm;
+        root.queueApply();
+    }
+
+    // Replaces the current primary slot with `spec` (preserving any secondary layouts)
+    // so trying variants in the Welcome Guide doesn't pile up stale layouts.
+    function setPrimaryLayout(spec) {
+        var norm = parseSpec(spec).spec;
+        if (!norm)
+            return;
+        var target = norm.toLowerCase();
+        if (root.activeLayouts.length > 0 && parseSpec(root.activeLayouts[0]).spec.toLowerCase() === target)
+            return;
+        var updated = [norm];
+        for (var i = 1; i < root.activeLayouts.length; i++) {
+            if (parseSpec(root.activeLayouts[i]).spec.toLowerCase() !== target)
+                updated.push(root.activeLayouts[i]);
+        }
+        root.activeLayouts = updated;
+        root.primaryLayout = norm;
         root.queueApply();
     }
 

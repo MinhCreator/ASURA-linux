@@ -992,6 +992,10 @@ def main():
     p_shortcuts.add_argument("action", nargs="?", default="toggle", help="Action to execute (default: toggle)")
     p_shortcuts.set_defaults(func=lambda args: ipc_call("shortcuts", args.action))
 
+    p_welcome = subparsers.add_parser("welcome", aliases=["intro"], help="Open or toggle the Asura Welcome Guide")
+    p_welcome.add_argument("action", nargs="?", default="open", choices=["open", "close", "toggle"], help="Action to execute (default: open)")
+    p_welcome.set_defaults(func=lambda args: ipc_call("onboarding", args.action))
+
     p_toggle = subparsers.add_parser("toggle", help="Toggle an Asura shell module")
     p_toggle.add_argument("target", help="Module target name (e.g. launcher, controlpanel, wallpaper)")
     p_toggle.set_defaults(func=lambda args: ipc_call(args.target, "toggle"))

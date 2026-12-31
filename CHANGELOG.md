@@ -2,6 +2,29 @@
 
 All notable changes to **ASURA Linux** are documented in this file.
 
+## [1.1.3] - 2026-12-30
+
+### Added
+- **Interactive Material Design 3 Onboarding Wizard (`OnboardingWindow.qml` / `OnboardingService.qml`):** Added a 9-step first-boot welcome guide (`asura welcome` / `asura intro`, also launchable from Settings → About and the Launcher) covering Language selection, XKB Keyboard Layout & Variants with live test field, Timezone & Clock format, Light/Dark & Wallpaper appearance, Window Layout guide, Universal Launcher showcase with 6 real lossless-captured GIF demos (`apps`, `calc`, `convert`, `toggles`, `emoji`, `tools`), expanded Essential Shortcuts, an interactive `Super + /` shortcuts challenge (with 15s automatic unlock fallback), and Finish summary.
+- **XKB Keyboard Layout Variants (`keyboard_manager.py`, `KeyboardTab.qml`, `StepKeyboard.qml`):** Parsed `/usr/share/X11/xkb/rules/evdev.xml` to provide full two-pane Language → Variant selection (e.g., `br(abnt2)`, `us(intl)`, `us(altgr-intl)`) persisted cleanly to Hyprland `kb_layout` / `kb_variant` (`input.lua`, `window_manager.py`) and covered by `tests/test_keyboard_manager.py`.
+- **Auto-Hiding Context Indicators Bar Applet (`ContextIndicators.qml`, `ContextMenu.qml`, `context_status.py`):** Minimalist bar applet that automatically appears only when microphone, camera (PipeWire link correlation + `/proc/*/fd` V4L2 detection), or screen sharing is active, with click-to-inspect popout and `tests/test_context_status.py`.
+- **Bundled Wallpaper Subfolders (`abstract/` & `landscape/`):** Organized default wallpapers into `Assets/Wallpapers/abstract/` (10 Material 3 expressive wallpapers in English) and `Assets/Wallpapers/landscape/` (8 classic wallpapers), with recursive subfolder copy in `install.py` and `wallpaper_list.py`.
+- **Color Scheme Regression Tests (`tests/test_color_schemes.py`):** Automated validation of multi-color extraction and CPU/RAM/GPU hue separation across bundled wallpapers.
+
+### Changed
+- **New Default Appearance (`Asura Default` revision 7):**
+  - Default wallpaper changed to `abstract/indigo.png`.
+  - Default dynamic color scheme changed to **`fidelity`**, upgraded in `generate_colors_material.py` to extract real secondary and tertiary accents directly from `QuantizeCelebi` / `Score.score()` (eliminating synthetic `+180°` opposite hues on GPU indicators and separating CPU/RAM/GPU cleanly, plus hue separation in `fruit-salad`).
+  - Default bar mode changed to **Island (`barMode: 0`)** alongside updated default bar applets and dock layout.
+- **Implicit Concentric Screen Corners (`ScreenCorners.qml`, `WindowsTab.qml`):** Screen corner overlay radius now dynamically follows `min(36, WindowService.rounding + WindowService.gapsOut)` (hiding cleanly at `0px` without `0x0` Wayland buffers) and mirrors live in the Windows Settings preview.
+- **Unified Buffed Game Mode (`gamemode.sh`, `Config.qml`):** Merged legacy Eco Mode into Game Mode (disabling Hyprland animations, blur, and shadows without altering power profiles or saved user blur settings) and removed unused legacy `GeneralTab.qml`.
+- **Settings Reorganization & Scheme Order:** Moved Clock & Time Format and Desktop & System Paths into **General management**, and standardized Color Scheme ordering (`tonal-spot`, `fidelity`, `vibrant`, `neutral`, `expressive`, `fruit-salad`, `rainbow`, `monochrome`).
+
+### Fixed
+- Fixed `LiquidSurface.qml` bottom and right bar background rendering by passing `root.x` and `root.y` explicitly into local rect bindings.
+- Fixed black subfolder breadcrumb text caused by unqualified `isLast` `ReferenceError` in `WallpaperSelector.qml` and `WallpaperPickerModal.qml`.
+- Removed per-keystroke list-intro restart (`restartItemsIntro()`) in `AppLauncher.qml` that caused search results to flicker on every typed character.
+
 ## [1.1.2] - 2026-12-28
 
 ### Added

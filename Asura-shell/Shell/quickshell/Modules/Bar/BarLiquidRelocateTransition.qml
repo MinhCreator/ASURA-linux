@@ -17,7 +17,7 @@ PanelWindow {
     required property var screen
     property string fromEdge: "top"
     property string toEdge: "left"
-    property int barMode: 1
+    property int barMode: 0
     property real widthStages: 0.85
     property real barOpacity: Config.effectiveBarOpacity
 

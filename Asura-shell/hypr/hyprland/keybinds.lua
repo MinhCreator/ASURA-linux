@@ -32,13 +32,20 @@ if check_file ~= nil then
     io.close(check_file)
     hl.config({
         animations = { enabled = false },
-        decoration = { blur = { enabled = false } }
+        decoration = {
+            blur = { enabled = false },
+            shadow = { enabled = false }
+        }
     })
 else
     local blur_on = (vars.blurEnabled ~= nil) and vars.blurEnabled or true
+    local shadow_on = (vars.shadowEnabled ~= nil) and vars.shadowEnabled or true
     hl.config({
         animations = { enabled = true },
-        decoration = { blur = { enabled = blur_on } }
+        decoration = {
+            blur = { enabled = blur_on },
+            shadow = { enabled = shadow_on }
+        }
     })
 end
 

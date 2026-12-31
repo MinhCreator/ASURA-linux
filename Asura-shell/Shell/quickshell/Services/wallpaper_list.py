@@ -39,20 +39,26 @@ def get_wallpapers(folder):
 
     # Fallback to default wallpapers if target folder is currently empty
     assets_wallpapers_dir = os.path.join(home, '.local/share/asura/Shell/quickshell/Assets/Wallpapers')
-    assets_default = os.path.join(assets_wallpapers_dir, 'spacex-orbit.jpg')
+    assets_default = os.path.join(assets_wallpapers_dir, 'abstract', 'indigo.png')
     if not files and os.path.exists(assets_wallpapers_dir):
-        for item in sorted(os.listdir(assets_wallpapers_dir)):
-            src_f = os.path.join(assets_wallpapers_dir, item)
-            if os.path.isfile(src_f):
-                dest_f = os.path.join(target, item)
+        for root_dir, _dirs, filenames in os.walk(assets_wallpapers_dir):
+            rel_dir = os.path.relpath(root_dir, assets_wallpapers_dir)
+            for item in sorted(filenames):
+                src_f = os.path.join(root_dir, item)
+                dest_dir = target if rel_dir == '.' else os.path.join(target, rel_dir)
+                dest_f = os.path.join(dest_dir, item)
                 try:
-                    shutil.copy2(src_f, dest_f)
+                    os.makedirs(dest_dir, exist_ok=True)
+                    if not os.path.exists(dest_f):
+                        shutil.copy2(src_f, dest_f)
                     files.append(dest_f)
                 except Exception:
                     files.append(src_f)
     elif not files and os.path.exists(assets_default):
-        dest = os.path.join(target, 'spacex-orbit.jpg')
+        dest_dir = os.path.join(target, 'abstract')
+        dest = os.path.join(dest_dir, 'indigo.png')
         try:
+            os.makedirs(dest_dir, exist_ok=True)
             shutil.copy2(assets_default, dest)
             files.append(dest)
         except Exception:

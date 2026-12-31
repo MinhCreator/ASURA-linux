@@ -111,6 +111,8 @@ Item {
             return 400;
         case "power":
             return 236;
+        case "context":
+            return 320;
         default:
             return 360;
         }
@@ -132,6 +134,8 @@ Item {
             return 468;
         case "power":
             return 236;
+        case "context":
+            return 220;
         case "brightness":
             return 210;
         case "controlpanel":
@@ -172,6 +176,8 @@ Item {
             return slotPower.loader;
         case "clock":
             return slotClock.loader;
+        case "context":
+            return slotContext.loader;
         case "volume":
             return slotVolume.loader;
         case "brightness":
@@ -695,6 +701,15 @@ Item {
                 persistent: true
                 sourceComponent: Component {
                     ClockMenu {}
+                }
+            }
+
+            MenuSlot {
+                id: slotContext
+                menuId: "context"
+                persistent: true
+                sourceComponent: Component {
+                    ContextMenu {}
                 }
             }
 

@@ -325,7 +325,7 @@ Singleton {
     // -------------------------------------------------------------------------
     function realBarExtent() {
         var thick = Config.effectiveBarThickness;
-        var mode = (Config.cfg && Config.cfg.barMode !== undefined) ? Config.cfg.barMode : 1;
+        var mode = (Config.cfg && Config.cfg.barMode !== undefined) ? Config.cfg.barMode : 0;
         var floatGap = (mode === 0 || mode === 2) ? 6 : 0;
         return thick + floatGap;
     }
@@ -538,7 +538,7 @@ Singleton {
             "kind": "asura_diy_state",
             "widgets": snapshotWidgets(),
             "barPosition": Config.barPosition,
-            "barMode": (Config.cfg && Config.cfg.barMode !== undefined) ? Config.cfg.barMode : 1,
+            "barMode": (Config.cfg && Config.cfg.barMode !== undefined) ? Config.cfg.barMode : 0,
             "barApplets": {
                 "left": _deepCloneJson(BarAppletService.leftApplets || []),
                 "center": _deepCloneJson(BarAppletService.centerApplets || []),

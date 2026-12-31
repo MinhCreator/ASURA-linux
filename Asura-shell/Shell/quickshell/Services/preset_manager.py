@@ -107,7 +107,7 @@ PRESET_MODULE_KEYS = {
         "nightLightEndHour", "nightLightEndMinute"
     ],
     "power": [
-        "ecoMode", "autoPowerSaverEnabled", "autoPowerSaverThreshold"
+        "autoPowerSaverEnabled", "autoPowerSaverThreshold"
     ],
     "input": [
         "keyboardLayouts", "keyboardSwitchOption", "keyboardNumlockByDefault",
@@ -190,10 +190,10 @@ def is_builtin_id(item_id, scope: str = "presets") -> bool:
 
 
 def get_default_wallpaper_path() -> str:
-    bundled = os.path.normpath(os.path.join(_SCRIPT_DIR, "..", "Assets", "Wallpapers", "spacex-orbit.jpg"))
+    bundled = os.path.normpath(os.path.join(_SCRIPT_DIR, "..", "Assets", "Wallpapers", "abstract", "indigo.png"))
     if os.path.exists(bundled):
         return bundled
-    user_wp = os.path.expanduser("~/Pictures/Wallpapers/spacex-orbit.jpg")
+    user_wp = os.path.expanduser("~/Pictures/Wallpapers/abstract/indigo.png")
     if os.path.exists(user_wp):
         return user_wp
     return bundled
@@ -211,14 +211,14 @@ def build_default_appearance_config() -> dict:
         "blurEnabled": True,
         "blurStrength": "3",
         "theme": "ocean",
-        "scheme": "tonal-spot",
+        "scheme": "fidelity",
         "isDarkMode": True,
         "colorsAutoGenerate": True,
         "primarySlot": "base0D",
         "barPosition": "top",
         "barThickness": 36,
         "barIconScale": 1,
-        "barMode": 1,
+        "barMode": 0,
         "widthS": 0.85,
         "exclusiveMode": True,
         "autoHide": False,
@@ -251,6 +251,8 @@ def build_default_appearance_config() -> dict:
         "barHoverMenusEnabled": False,
         "clockFormat": "time_calendar",
         "clock24h": False,
+        "clockTimeFirst": False,
+        "clockWorldClocks": [],
         "weekStartsOnMonday": False,
         "hardwareHidePercent": False,
         "hardwareShowAbsolute": False,
@@ -262,7 +264,7 @@ def build_default_appearance_config() -> dict:
         "dockPosition": "bottom",
         "dockVisibilityMode": "dodge",
         "dockMonitorMode": "primary",
-        "dockShowLauncher": False,
+        "dockShowLauncher": True,
         "dockLauncherPosition": "start",
         "dockShowRunningUnpinned": True,
         "dockMagnification": True,
@@ -295,7 +297,6 @@ def build_default_system_config() -> dict:
         "nightLightStartMinute": 0,
         "nightLightEndHour": 6,
         "nightLightEndMinute": 0,
-        "ecoMode": False,
         "autoPowerSaverEnabled": False,
         "autoPowerSaverThreshold": 20,
         "defaultApps": {},
@@ -313,7 +314,7 @@ def build_default_system_config() -> dict:
 
 DEFAULT_BAR_APPLETS = {
     "left": [
-        {"id": "left-1", "type": "launcher", "category": "general_icons", "visible": True},
+        {"id": "left-power", "type": "power", "category": "general_icons", "visible": True, "hasBackground": False},
         {"id": "left-2", "type": "workspaces", "category": "general_icons", "visible": True, "hasBackground": False},
         {"id": "left-cpu", "type": "cpu", "category": "status_capsule", "visible": True},
         {"id": "left-ram", "type": "ram", "category": "status_capsule", "visible": True},
@@ -324,12 +325,13 @@ DEFAULT_BAR_APPLETS = {
         {"id": "center-1", "type": "player", "category": "general_icons", "visible": True, "hasBackground": False}
     ],
     "right": [
-        {"id": "right-1", "type": "clock", "category": "general_icons", "visible": True, "hasBackground": False},
+        {"id": "right-context", "type": "context", "category": "general_icons", "visible": True, "hasBackground": False},
+        {"id": "right-brightness", "type": "brightness", "category": "status_capsule", "visible": True},
         {"id": "right-3", "type": "volume", "category": "status_capsule", "visible": True, "hasBackground": True},
         {"id": "right-bluetooth", "type": "bluetooth", "category": "status_capsule", "visible": True},
         {"id": "right-wifi", "type": "wifi", "category": "status_capsule", "visible": True},
         {"id": "right-6", "type": "battery", "category": "status_capsule", "visible": True, "hasBackground": True},
-        {"id": "right-7", "type": "power", "category": "general_icons", "visible": True, "hasBackground": False}
+        {"id": "right-1", "type": "clock", "category": "general_icons", "visible": True, "hasBackground": False}
     ]
 }
 
@@ -401,14 +403,14 @@ def ensure_builtin_default(scope: str = "presets"):
         "backgroundColor": DEFAULT_COLORS["background"],
         "primarySlot": DEFAULT_COLORS["primarySlot"],
         "barPosition": default_cfg.get("barPosition", "top"),
-        "barMode": default_cfg.get("barMode", 1),
+        "barMode": default_cfg.get("barMode", 0),
         "activeCapsules": {"left": True, "center": True, "right": True},
         "theme": default_cfg.get("theme", "ocean"),
         "isDarkMode": True,
         "colorsAutoGenerate": True
     }
 
-    builtin_revision = 5
+    builtin_revision = 7
     existing_payload = read_json_file(data_path, default=None) if os.path.exists(data_path) else None
     needs_payload_refresh = (
         not isinstance(existing_payload, dict)
@@ -627,7 +629,7 @@ def list_items(scope: str = "presets"):
             bw = p_full.get("barApplets") or p_full.get("barWidgets") or {}
             p.setdefault("primarySlot", p_full.get("colors", {}).get("primarySlot") or cfg.get("primarySlot") or "base0D")
             p.setdefault("barPosition", cfg.get("barPosition") or "top")
-            p.setdefault("barMode", cfg.get("barMode", 1) if "barMode" in cfg else 1)
+            p.setdefault("barMode", cfg.get("barMode", 0) if "barMode" in cfg else 0)
             p.setdefault("activeCapsules", {
                 "left": check_zone_active(bw.get("left")) if "left" in bw else True,
                 "center": check_zone_active(bw.get("center")) if "center" in bw else True,
@@ -770,7 +772,7 @@ def save_item(name, item_id=None, selected_modules=None, scope: str = "presets")
         "originalWallpaper": raw_wp if include_wallpaper else "",
         "theme": config_data.get("theme", "ocean"),
         "colorsAutoGenerate": config_data.get("colorsAutoGenerate", True),
-        "scheme": config_data.get("scheme", "tonal-spot"),
+        "scheme": config_data.get("scheme", "fidelity"),
         "isDarkMode": config_data.get("isDarkMode", True),
         "primarySlot": primary_slot,
         "primaryColor": primary_col,
@@ -778,7 +780,7 @@ def save_item(name, item_id=None, selected_modules=None, scope: str = "presets")
         "surfaceColor": surface_col,
         "backgroundColor": bg_col,
         "barPosition": config_data.get("barPosition") or "top",
-        "barMode": config_data.get("barMode", 1) if "barMode" in config_data else 1,
+        "barMode": config_data.get("barMode", 0) if "barMode" in config_data else 0,
         "activeCapsules": {
             "left": check_zone_active(bw_preview.get("left")) if "left" in bw_preview else True,
             "center": check_zone_active(bw_preview.get("center")) if "center" in bw_preview else True,
@@ -1017,7 +1019,7 @@ def apply_item(item_id, selected_modules=None, scope: str = "presets"):
         applied_color_state = {
             "colorsAutoGenerate": bool(current_cfg.get("colorsAutoGenerate", True)),
             "theme": str(current_cfg.get("theme", "") or ""),
-            "scheme": str(current_cfg.get("scheme", "tonal-spot") or "tonal-spot"),
+            "scheme": str(current_cfg.get("scheme", "fidelity") or "fidelity"),
             "isDarkMode": bool(current_cfg.get("isDarkMode", True)),
             "wallpaper": str(current_cfg.get("wallpaper", "") or ""),
             "primarySlot": str(primary_slot or current_cfg.get("primarySlot", "base0D") or "base0D"),

@@ -26,8 +26,8 @@ PanelWindow {
 
     readonly property string defaultWallpaperUrl: {
         var p = (typeof Quickshell.shellPath === "function")
-            ? Quickshell.shellPath("Assets/Wallpapers/spacex-orbit.jpg").toString()
-            : (Quickshell.env("HOME") + "/.local/share/asura/Shell/quickshell/Assets/Wallpapers/spacex-orbit.jpg");
+            ? Quickshell.shellPath("Assets/Wallpapers/abstract/indigo.png").toString()
+            : (Quickshell.env("HOME") + "/.local/share/asura/Shell/quickshell/Assets/Wallpapers/abstract/indigo.png");
         return p.startsWith("file://") ? p : ("file://" + p);
     }
 

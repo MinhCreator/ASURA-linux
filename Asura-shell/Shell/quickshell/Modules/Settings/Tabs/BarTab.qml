@@ -72,7 +72,7 @@ ColumnLayout {
                 icon: "dock"
                 title: I18n.tr("Bar Display Style")
                 hint: I18n.tr("Switch between single continuous bar, floating island or individual applet capsules")
-                currentValue: Config.cfg ? Config.cfg.barMode : 1
+                currentValue: Config.cfg ? Config.cfg.barMode : 0
                 model: [{
                     "id": 1,
                     "label": I18n.tr("Full Screen"),

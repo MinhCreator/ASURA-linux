@@ -35,7 +35,7 @@ ColumnLayout {
                 Config.cfg.colorsAutoGenerate = newState;
                 Config.save();
                 if (Config.cfg.colorsAutoGenerate && Config.cfg.wallpaper)
-                    Colors.generateDynamicColors(Config.cfg.wallpaper, Config.cfg.isDarkMode, Config.cfg.scheme || "tonal-spot");
+                    Colors.generateDynamicColors(Config.cfg.wallpaper, Config.cfg.isDarkMode, Config.cfg.scheme || "fidelity");
                 else if (!Config.cfg.colorsAutoGenerate && Config.cfg.wallpaper)
                     Colors.suggestPaletteFromWallpaper(Config.cfg.wallpaper, Config.cfg.isDarkMode);
             }
@@ -81,7 +81,7 @@ ColumnLayout {
                             id: schemeCurrentText
 
                             anchors.centerIn: parent
-                            text: (Config.cfg.scheme || "tonal-spot")
+                            text: (Config.cfg.scheme || "fidelity")
                             font.family: "Google Sans"
                             font.pixelSize: 9
                             font.bold: true
@@ -99,13 +99,13 @@ ColumnLayout {
                     spacing: 6
 
                     Repeater {
-                        model: ["tonal-spot", "neutral", "monochrome", "vibrant", "expressive", "fidelity", "content", "rainbow", "fruit-salad"]
+                        model: ["tonal-spot", "fidelity", "vibrant", "neutral", "expressive", "fruit-salad", "rainbow", "monochrome"]
 
                         delegate: Rectangle {
                             id: schemePill
 
                             required property string modelData
-                            readonly property bool isSelected: (Config.cfg.scheme || "tonal-spot") === modelData
+                            readonly property bool isSelected: (Config.cfg.scheme || "fidelity") === modelData
 
                             implicitHeight: 30
                             implicitWidth: schemeLabel.implicitWidth + 22
@@ -177,6 +177,39 @@ ColumnLayout {
 
                     }
 
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    Layout.topMargin: 2
+                    font.family: "Google Sans"
+                    font.pixelSize: 10
+                    color: root.textMuted
+                    wrapMode: Text.WordWrap
+                    text: {
+                        var sc = (Config.cfg && Config.cfg.scheme) ? Config.cfg.scheme : "fidelity";
+                        switch (sc) {
+                        case "neutral":
+                            return I18n.tr("Muted low-saturation accents with understated neutral surfaces");
+                        case "monochrome":
+                            return I18n.tr("Pure grayscale palette with crisp black-and-white contrast");
+                        case "vibrant":
+                            return I18n.tr("Bold high-energy accents with deeply tinted surfaces");
+                        case "expressive":
+                            return I18n.tr("Playful shifted secondary and tertiary hues for creative contrast");
+                        case "fidelity":
+                            return I18n.tr("High-chroma accents faithful to the wallpaper with tinted surfaces");
+                        case "content":
+                            return I18n.tr("Calm editorial palette with soft analogous accents");
+                        case "rainbow":
+                            return I18n.tr("Neutral surfaces paired with vibrant triadic multi-hue accents");
+                        case "fruit-salad":
+                            return I18n.tr("Playful contrasting accent rotation inspired by fresh color pairs");
+                        case "tonal-spot":
+                        default:
+                            return I18n.tr("Balanced Material You harmony suited for everyday readability");
+                        }
+                    }
                 }
 
             }

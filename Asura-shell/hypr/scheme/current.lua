@@ -1,5 +1,5 @@
 return {
-    image = (os.getenv("HOME") or "/home/lucas") .. "/.local/share/asura/Shell/quickshell/Assets/Wallpapers/spacex-orbit.jpg",
+    image = (os.getenv("HOME") or "/home/lucas") .. "/.local/share/asura/Shell/quickshell/Assets/Wallpapers/abstract/indigo.png",
 
     inverse_primary = "40637B",
 

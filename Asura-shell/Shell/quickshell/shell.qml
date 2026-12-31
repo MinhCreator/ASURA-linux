@@ -17,6 +17,7 @@ import qs.Modules.DesktopWidgets
 import qs.Modules.Dock
 import qs.Modules.Launcher
 import qs.Modules.LockScreen
+import qs.Modules.Onboarding
 import qs.Modules.OSD
 import qs.Services
 
@@ -696,6 +697,17 @@ ShellRoot {
 
             screen: modelData
             isPrimaryMonitor: Quickshell.screens.length === 0 || modelData === Quickshell.screens[0]
+        }
+    }
+
+    Variants {
+        model: Quickshell.screens
+
+        OnboardingWindow {
+            required property var modelData
+
+            screen: modelData
+            isPrimaryMonitor: root._matchesTargetMonitor(OnboardingService.targetMonitor, modelData)
         }
     }
 
