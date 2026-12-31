@@ -231,7 +231,7 @@ class PresetAndThemeIsolationTestCase(unittest.TestCase):
         mutated["dockPosition"] = "left"
         mutated["desktopWidgets"] = [{"id": "dw_1", "type": "clock", "x": 0.5, "y": 0.3, "scale": 1.1, "rotation": 15, "mode": "stacked", "options": {"use24h": True}}]
         mutated["nightLightTemp"] = 5100
-        mutated["ecoMode"] = True
+        mutated["autoPowerSaverEnabled"] = True
         pm.write_json_file(self.config_file, mutated)
 
         res_t = pm.apply_item(pm.DEFAULT_THEME_ID, scope="themes")
@@ -246,14 +246,14 @@ class PresetAndThemeIsolationTestCase(unittest.TestCase):
         self.assertEqual(after_theme["desktopWidgets"], [])
         # Non-appearance keys untouched by theme
         self.assertEqual(after_theme["nightLightTemp"], 5100)
-        self.assertEqual(after_theme["ecoMode"], True)
+        self.assertEqual(after_theme["autoPowerSaverEnabled"], True)
 
         # 4. Apply default preset -> restores full system defaults including bar applets
         res_p = pm.apply_item(pm.DEFAULT_PRESET_ID, scope="presets")
         self.assertEqual(res_p["status"], "ok")
         after_preset = pm.read_json_file(self.config_file)
         self.assertEqual(after_preset["nightLightTemp"], 3500)
-        self.assertEqual(after_preset["ecoMode"], False)
+        self.assertEqual(after_preset["autoPowerSaverEnabled"], False)
         self.assertEqual(after_preset["autoPowerSaverThreshold"], 20)
         restored_bar = pm.read_json_file(self.bar_widgets_file)
         self.assertTrue(len(restored_bar.get("left", [])) > 0)
